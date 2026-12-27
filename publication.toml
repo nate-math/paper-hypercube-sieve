@@ -125,8 +125,20 @@ scope = "For pairwise coprime moduli and for systems of prime powers, any discre
 status = "prose"
 
 [[claim]]
-result = "Sharp rate for independent marginals up to order k"
-scope = "For arbitrary Bernoulli marginals the gap at no hits is O(φ^(−k)) times the independent hit probability. Both signs attained up to absolute constant factors by k-wise independent laws. Sharpness on integer intervals is open."
+result = "Poisson polynomial gap"
+scope = "The shifted Charlier kernel, orthogonality, exact transfer of a square to the gap, lower bound for the kernel and upper estimate for the gap with any tilt u ≥ 1. Includes the golden-ratio choice and bounds on coefficients for transferring to an interval."
+status = "checked"
+declarations = ["HypercubeSieve.Counts.Poly.newton", "HypercubeSieve.Counts.binomial_mean", "HypercubeSieve.Counts.ch_orthogonal", "HypercubeSieve.Counts.normalized_sq", "HypercubeSieve.Counts.bracket", "HypercubeSieve.Counts.gap_formula", "HypercubeSieve.Counts.value_integral", "HypercubeSieve.Counts.Saddle.kernel_floor", "HypercubeSieve.Counts.Saddle.estimate", "HypercubeSieve.Counts.tilted_gap", "HypercubeSieve.Counts.golden_gap", "HypercubeSieve.Counts.Small.coeff_le", "HypercubeSieve.Counts.poisson_bounds"]
+
+[[claim]]
+result = "Upper bound at no successes under limited independence"
+scope = "On every finite law, for any finite family of events matching the product probabilities of intersections through order k ≥ 1, absolute error at no successes is at most 64 exp(13) times the product hit probability times φ^(−k). Includes the finite estimate in terms of relative errors on intersections, the Poisson count construction and thinning."
+status = "checked"
+declarations = ["HypercubeSieve.Counts.Represents.add_counts", "HypercubeSieve.Counts.Input.lift", "HypercubeSieve.Counts.Lift.compare", "HypercubeSieve.Counts.Trials.transfer", "HypercubeSieve.Counts.Trials.precise", "HypercubeSieve.Counts.Trials.bounded", "HypercubeSieve.Counts.no_success"]
+
+[[claim]]
+result = "Sharpness at no successes"
+scope = "Both signs attained up to absolute constant factors by k-wise independent laws with equal marginals. Sharpness on integer intervals is open."
 status = "prose"
 
 [[claim]]

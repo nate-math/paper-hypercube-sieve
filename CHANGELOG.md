@@ -82,3 +82,8 @@
 
 - Removed polynomial losses in both directions from the golden-ratio bound. Used a shifted Charlier kernel for the upper bound and a Laurent series for a perturbation of either sign. Added exact checks for these methods.
 - Obtained constant-factor bounds on both relative discrepancies through the cube-root transition and a sharper sufficient condition for rare survivors on intervals. Recorded the prior transition and moderate-deviation results of Chen and separated them from the new estimates away from the transition.
+
+### Golden-ratio upper bound in Lean
+
+- Proved orthogonality of the Charlier polynomials, constructed the kernel and the polynomial bounds, and estimated their gap uniformly. The proof handles the endpoint with no initial zeros.
+- Constructed the conditional count distributions and their moments, including thinning. Proved the relative hit error for arbitrary finite events with matching intersections through order $k$. No hypothesis about a Poisson estimate or a polynomial approximation enters the final theorem.
