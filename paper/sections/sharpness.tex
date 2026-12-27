@@ -1,0 +1,202 @@
+\section{Sharpness of the range}\label{sec:sharpness}
+
+Allow the residues $\{0,1,4\}$ modulo $7$ and $\{0,3,6,7,10\}$
+modulo $11$, with no other restrictions. The periodic density is
+$15/77$. Of the $30$ integers from $7$ through $36$, eleven survive.
+Of the $30$ from $44$ through $73$, only $50$ survives. The two lists
+have a simple origin. Starting at zero, take the first three multiples
+of $11$ modulo $7$ and the first five multiples of $7$ modulo $11$.
+The survivors are precisely $n\equiv11j+7\ell\pmod{77}$ with
+$0\le j<3$ and $0\le\ell<5$. At frequency $1/77$ the phase
+$n/77$ therefore splits as $j/7+\ell/11$ modulo one.
+
+\subsection{One large Fourier coefficient}
+\begin{proposition}\label{prop:one-frequency}
+Let $q_1,\ldots,q_k$ be pairwise coprime integers in $[2,Y]$ with
+$M=\prod_i q_i\ge2X$. There is a single system using these moduli
+and two intervals $I_+,I_-$ of length $X$ such that
+\begin{equation}\label{eq:both-signs}
+       F_{I_+}-F\ge\frac{2}{\pi^{k+1}},
+       \qquad F-F_{I_-}\ge\frac{2}{\pi^{k+1}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $L_i=M/q_i$ and $h_i=\lfloor q_i/2\rfloor$. Allow exactly
+the residues $L_i j\bmod q_i$ with $0\le j<h_i$. Every integer
+modulo $M$ has a unique representation
+\[
+ n\equiv\sum_{i=1}^k L_i j_i\pmod M,\qquad 0\le j_i<q_i.
+\]
+Indeed, reduction modulo $q_i$ removes the other terms and $L_i$
+is invertible there. Thus $n$ survives precisely when every $j_i<h_i$.
+Since $n/M\equiv\sum_i j_i/q_i\pmod1$, we obtain
+\begin{align*}
+ |\wh f(1/M)|
+ &=\prod_{i=1}^k\left|\frac1{q_i}
+               \sum_{j=0}^{h_i-1}\ee(-j/q_i)\right|\\
+ &=\prod_{i=1}^k\frac{\sin(\pi h_i/q_i)}{q_i\sin(\pi/q_i)}
+ \ \ge\ \pi^{-k}.
+\end{align*}
+For even $q_i$ the numerator is one. For odd $q_i$ the ratio
+simplifies to $1/(2q_i\sin(\pi/(2q_i)))$. In either case
+$\sin t\le t$ for $t\ge0$ gives the lower bound.
+
+Now view the error as a function of the left endpoint,
+\[
+ G(a)=\frac1X\sum_{r=0}^{X-1}f(a+r)-F.
+\]
+It has mean zero over $a\bmod M$. At frequency $1/M$, translation
+by $r$ multiplies the coefficient of $f$ by $\ee(r/M)$. Hence
+\[
+ |\wh G(1/M)|=|\wh f(1/M)|\,
+       \frac{\sin(\pi X/M)}{X\sin(\pi/M)}
+       \ge \pi^{-k}\frac{2}{\pi},
+\]
+using $\sin t\ge2t/\pi$ for $0\le t\le\pi/2$ in the numerator.
+
+To obtain both signs, choose $\phi$ so that
+$\E_a G(a)\cos(2\pi a/M+\phi)=|\wh G(1/M)|$.
+The weights $1\pm\cos(2\pi a/M+\phi)$ are nonnegative and each
+has mean one. The corresponding weighted means of $G$ are therefore
+$|\wh G(1/M)|$ and $-|\wh G(1/M)|$. The maximum and minimum of
+$G$ give \eqref{eq:both-signs}.
+\end{proof}
+
+We can also keep the periodic density bounded away from zero.
+Suppose the $q_i$ are odd and $2q_i\le Y$. Use tests modulo $2q_i$
+that allow all odd integers and apply the original exclusions on even
+integers. As each residue modulo $M$ occurs with both parities in
+a period of length $2M$, the new density is
+$(1+F)/2\in[1/2,3/4]$, where $F=\prod_i h_i/q_i$. At frequency
+$1/M$ the odd integers contribute zero and the even integers
+contribute $\wh f(1/M)/2$. The same interval argument gives both
+signs with lower bound $1/\pi^{k+1}$.
+
+\subsection{Using several harmonics}
+The same half-block tests yield nearly twice the guaranteed error
+as $k$ grows. For clarity let $D_0=\min(\max G,-\min G)$, with
+both extrema taken over $a\bmod M$.
+
+\begin{proposition}\label{prop:harmonics}
+For the system in Proposition~\ref{prop:one-frequency}, uniformly
+in the pairwise coprime moduli and $1\le X\le M/2$,
+\[
+             D_0\ge\frac{4}{\pi^{k+1}}\bigl(1-O(k^{-2})\bigr)
+                      \qquad(k\to\infty).
+\]
+\end{proposition}
+\begin{proof}
+Choose $1\le H<M$ and put $\theta=\pi/(H+2)$.
+Normalize $v_j\propto\sin((j+1)\theta)$, $0\le j\le H$,
+so that $\sum v_j^2=1$. Consider the nonnegative polynomial
+\[
+ K(t)=\left|\sum_{j=0}^H v_j\ee(jt)\right|^2
+     =1+2\sum_{r=1}^H c_r\cos(2\pi rt),\qquad
+ c_r=\sum_{j=0}^{H-r}v_jv_{j+r}.
+\]
+Then $0\le c_r\le1$ by Cauchy--Schwarz. With $v_{-1}=v_{H+1}=0$,
+multiply $v_{j-1}+v_{j+1}=2\cos\theta\,v_j$ by $v_j$ and sum
+to get $c_1=\cos\theta$.
+
+Choose $t$ so that $\ee(t)\wh G(1/M)=|\wh G(1/M)|$.
+Average $G(a)$ against $K(t-a/M)$ and $-G(a)$ against
+$K(t+1/2-a/M)$. Both weights have mean one since $H<M$.
+In each average the first harmonic contributes
+$2c_1|\wh G(1/M)|$, giving
+\[
+ D_0\ge \frac{4\cos\theta}{\pi^{k+1}}
+                    -2\sum_{r=2}^H c_r|\wh G(r/M)|.
+\]
+At frequency $r/M$ the window factor is at most one in modulus.
+The Chinese remainder calculation above gives a local factor
+bounded by $1/2$ by counting terms. When $q_i\ge2r$ it is at most
+\[
+ \frac{|\sin(\pi r h_i/q_i)|}{q_i\sin(\pi r/q_i)}
+                               \le\frac1{2r}.
+\]
+For $k\ge16$ take $H=\lfloor k/8\rfloor$. At most $2H$ of the
+distinct moduli are below $2H$. Thus for $2\le r\le H$,
+$|\wh G(r/M)|\le4^{-k}2^{2H}$. After division by $4/\pi^{k+1}$
+the total loss from these terms is
+$O(H(2^{1/4}\pi/4)^k)$, exponentially small. Finally
+$1-\cos\theta=O(k^{-2})$.
+\end{proof}
+
+\subsection{Choosing the moduli}
+Write $\rho=\log X/\log Y$. For $3\log X\le Y\le X$ and $X$
+sufficiently large, choose
+\[
+ k=\left\lceil\frac{\log(2X)}{\log(Y/2)}\right\rceil
+\]
+distinct primes in $(Y/2,Y]$. The prime number theorem gives
+$(1+o(1))Y/(2\log Y)$ choices, enough since
+$k\le(1+o(1))\rho+1$ and $Y\ge3\log X$. Their product exceeds
+$2X$, so Proposition~\ref{prop:one-frequency} gives
+\begin{equation}\label{eq:prime-lower}
+              \Delta(X,Y)\ge\Delta_{\rm pr}(X,Y)\ge 2\pi^{-(k+1)}.
+\end{equation}
+For the variant with density in $[1/2,3/4]$, take primes in
+$(Y/4,Y/2]$ and replace $\log(Y/2)$ by $\log(Y/4)$ in the formula
+for $k$. There are enough primes when $Y\ge6\log X$ and $X$ is large.
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+If $\log Y=o(\sqrt{\log X})$, Corollary~\ref{thm:uniform} applies
+eventually for each fixed $A>0$. In the other direction, whenever
+$\log Y\ge c\sqrt{\log X}$ for a fixed $c>0$, we have
+\[
+ k=\rho+O\left(1+\frac{\log X}{(\log Y)^2}\right)=\rho+O_c(1).
+\]
+Since $\rho\le (\log Y)/c^2$, \eqref{eq:prime-lower} gives
+\begin{equation}\label{eq:power-obstruction}
+ \Delta(X,Y)\gg_c \exp(-(\log\pi)\rho)
+                       \ge Y^{-(\log\pi)/c^2}.
+\end{equation}
+If this range occurs along a subsequence, the estimate
+$\Delta(X,Y)\ll_A Y^{-A}$ fails there for every $A>(\log\pi)/c^2$.
+This proves the equivalence. If
+$\log Y/\sqrt{\log X}\to\infty$, then $\rho=o(\log Y)$, giving
+$Y^A\Delta(X,Y)\to\infty$ for every fixed $A>0$.
+
+For $Y=X^\delta$ we can take $k=\lfloor1/\delta\rfloor+1$,
+since then $(Y/2)^k>2X$ for large $X$. The lower bound in
+\eqref{eq:prime-lower} is now a positive constant. All the lower
+bounds in this proof use only prime moduli.
+
+For fixed $r$, Theorem~\ref{thm:main} gives $\Delta_r=o(1)$ if
+$\rho\to\infty$. Otherwise $Y\ge X^\delta$ along a subsequence
+for some fixed $\delta>0$. Monotonicity in $Y$ and the prime
+construction give a positive lower bound on this subsequence.
+\end{proof}
+
+\subsection{Size of the error}
+On the boundary $Y=\exp(c\sqrt{\log X})$,
+\eqref{eq:power-obstruction} rules out a uniform $O(Y^{-A})$
+bound when $c>\sqrt{(\log\pi)/A}$. Corollary~\ref{thm:uniform}
+gives it for $c<\sqrt{\bstar/(2A)}$. The best constant remains open.
+
+\begin{corollary}\label{cor:rate}
+For sufficiently large $X$ and $3\log X\le Y\le X$, there are
+absolute constants $c_1,c_2>0$ such that
+\[
+       e^{-c_2\rho}\ll\Delta_{\rm pr}(X,Y)\le\Delta_r(X,Y)
+                   \ll_r e^{-c_1\rho}
+\]
+for each fixed $r\ge1$. Under \eqref{eq:general} with
+$\gamma=0.148$ the same bounds hold for $\Delta(X,Y)$
+with absolute implied constants.
+\end{corollary}
+\begin{proof}
+For the prime lower bound use \eqref{eq:prime-lower} and
+$k=O(\rho)$, uniformly for $Y\ge3\log X$. The upper bound follows
+from Theorem~\ref{thm:main} with $c_1=0.148$. For fixed $r$ and
+$\rho<C_\gamma H_r^2$ we use $\Delta_r\le1$, increasing the
+implied constant by a factor depending only on $r$.
+\end{proof}
+
+For unrestricted moduli, is $\rho\to\infty$ alone sufficient
+for $\Delta(X,Y)=o(1)$? The argument here needs
+\eqref{eq:general} to bound the norms in \eqref{eq:factor}.
+The lower bounds use freely chosen residue sets and impose no
+corresponding restriction on the cycle families of
+Section~\ref{sec:apps}.

@@ -1,6 +1,18 @@
-# Reproduction
+# Reproduction and scope
 
-List the commands, tool versions, exact inputs and expected outputs for
-each computational claim. Include checksums and stable public references
-for large inputs. To include permitted small scripts or datasets in a Hexagon
-deposit, put them in `paper/anc/` and list them in `paper.ancillary`.
+Run `make check` with Python 3.12 and assertions enabled, or run the three scripts in [paper/anc](../paper/anc) directly. They use the standard library, fixed inputs and no external data. From an extracted Hexagon source archive use `python3 anc/first_hit.py`, `python3 anc/identities.py` and `python3 anc/check_sieve_harmonics.py`. These are consistency checks on finite examples.
+
+- **first_hit.py** brackets the positive root between 0.296460 and 0.296461 by rational series bounds. The exhaustive three-bit run covers 6,859 ordered triples, 130,321 nonempty free sets with assignments, 72,096 histories and 16,416 multigroup cases. The six-bit sample gives 120, 79,800, 26,680 and 14,150 respectively. Expect 27,216 order restrictions, 600 divisor inequalities, 4,092 factored components and 25,200 intervals. The test mask is rational. The smooth norm estimate requires proof.
+- **identities.py** checks 15,552 tree labellings, 3,744 residue and cutoff pairs, both cycle identities and 1,906 system and length pairs for the two signs.
+- **check_sieve_harmonics.py** checks 823 window and degree pairs in nine hard-coded families with floating-point tolerances. The four displayed ratios round to 0.877885, 1.486128, 1.779006 and 1.971465.
+
+## Lean
+
+Use elan with the committed toolchain and Lake manifest. Mathlib v4.36.0 resolves to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Run `make cache` on a fresh checkout, then `make verify`. For Lean alone run `(cd lean && lake build)`. Compare [publication.toml](../publication.toml) with the types and dependencies in `build/lean-audit.txt` and the inventory in `build/coverage.json`.
+
+[Range.lean](../lean/Paper/Range.lean) contains the earlier argument. The sequence-level theorem `ProgressionSieve.intervalRange` quantifies over integer starts and arbitrary forbidden sets grouped by modulus. Its two explicit inputs remain unproved.
+
+1. `ProjectionInput` gives uniform data at every allowed cutoff for both sides of the old comparison. In particular, `Encoded` requires restriction estimates and a limit. `Blocks` requires the covariance expansion and an orthogonal extraction. The data also contain estimates connecting the abstract masses to actual errors and interval means.
+2. `WaveInput` gives actual prime systems and waves at the necessary scales. Their centered values, correlation and local lower bounds are part of the data. [Factors.lean](../lean/Paper/Factors.lean) proves sine inequalities separately.
+
+These hypotheses are theorem arguments. An axiom report cannot discharge them. This earlier proof does not supply the new weighted restriction lemma, cutoff, squared comparison or improved rate. The inventory distinguishes independent checked subresults from the conditional implication.

@@ -1,0 +1,101 @@
+\section{One cutoff for each witnessing progression}\label{sec:cutoff}
+
+Let $Q>1$, $0<\delta<1$ and $L=Q^{1-\delta}$. We need a
+family of operators $\mathcal S_q$ indexed by the test moduli. Each operator
+must preserve a function on every class modulo $q$ on which the
+function is constant. We also want $\mathcal S_q$ to retain every frequency
+of order at most $L$ and to remove orders above $YQ$.
+The next construction makes the transition smooth enough to
+control all the operators together.
+
+\begin{lemma}\label{lem:cutoff}
+Suppose $\omega(q_i)\le r$, $r\ge1$, and put
+\[
+ \eta=\frac{\log Y}{\log Q},\qquad
+ \lambda=\frac{2H_r}{\delta}\sqrt{\eta}.
+\]
+If $\lambda\le1/4$, there exists a function $\psi$ equal to one
+on $(-\infty,1-\delta]$ and zero on $[1,\infty)$ such that
+\begin{equation}\label{eq:factor}
+ A(q,d):=\psi\left(\frac{\log(d/\gcd(d,q))}{\log Q}\right)
+       =v_q\cdot w_d,\qquad
+ \|v_q\|,\|w_d\|\le2,\qquad w_d=0\quad(d>YQ).
+\end{equation}
+Here $q$ ranges over test moduli, $d$ over positive integers,
+and the vectors are real and finite-dimensional.
+\end{lemma}
+
+\begin{proof}
+Let $\psi(u)$ be the probability that
+$1-\delta+\sum_{j=1}^r Z_j\ge u$, where the $Z_j$ are independent
+uniform variables on $[0,\delta/(jH_r)]$. The widths sum to
+$\delta$, giving the two flat parts of the cutoff.
+
+Use one coordinate for every $h$ dividing at least one test
+modulus. For $s=\omega(h)$ set
+\[
+ B_h=\left(\frac{2H_r}{\delta\sqrt\eta}\right)^s
+                 s!\prod_{\ell\mid h,\ \ell\ {\rm prime}}
+                              \frac{\log\ell}{\log Q}.
+\]
+In particular $B_1=1$. Put $v_q(h)=\one_{\{h\mid q\}}\sqrt{B_h}$.
+Set $w_d(h)=0$ unless $h\mid d$, in which case set
+\[
+ w_d(h)= B_h^{-1/2}
+       \sum_{a\mid h}\mu_{\rm Mob}(h/a)
+                         \psi\left(\frac{\log(d/a)}{\log Q}\right),
+\]
+where $\mu_{\rm Mob}$ is the M\"obius function. The shared
+coordinates are precisely the divisors of $\gcd(d,q)$.
+M\"obius inversion gives the inner product in \eqref{eq:factor}.
+Any nonzero summand requires $d<aQ\le YQ$.
+
+The sum defining $\sqrt{B_h}\,w_d(h)$ is a mixed difference of
+$\psi$ starting at $\log(d/h)/\log Q$, with one step
+$\log\ell/\log Q$ per distinct prime divisor $\ell$ of $h$.
+This follows by writing $a=h/b$ and retaining squarefree $b$.
+In the convolution defining $\psi$, apply one difference to
+each of the first $s$ uniform densities. Translating a uniform
+density of width $l$ by $t>0$ changes it in $L^1$ norm by
+$2\min(1,t/l)$. The remaining factors are probability densities
+and a bounded step function. Thus
+\[
+ \big|\sqrt{B_h}\,w_d(h)\big|
+   \le \left(\frac{2H_r}{\delta}\right)^s s!
+      \prod_{\ell\mid h,\ \ell\ {\rm prime}}\frac{\log\ell}{\log Q}
+   = B_h\eta^{s/2}.
+\]
+
+To sum these bounds, observe that for any positive integer $u$,
+\[
+ s!\sum_{\substack{h\mid u\\\omega(h)=s}}
+       \ \prod_{\ell\mid h,\ \ell\ {\rm prime}}\log\ell
+             \le(\log u)^s .
+\]
+Indeed, in the power of $\sum_{\ell\mid u}v_\ell(u)\log\ell$
+over primes, the terms with distinct indices on expansion give
+exactly the left side. Each exponent $v_\ell(u)$ counts the
+positive choices for the exponent of $\ell$ in $h$. For $s=0$
+both sides mean one. Apply this with $u=q\le Y$ and then with
+$u=d\le YQ$. Using $|w_d(h)|^2\le B_h\eta^s$ gives
+\[
+ \|v_q\|^2\le\sum_{s\ge0}\lambda^s,\qquad
+ \|w_d\|^2\le\sum_{s\ge0}\big(\lambda(1+\eta)\big)^s .
+\]
+Since $\lambda\le1/4$ implies $\eta\le1$, both norms are at most two.
+\end{proof}
+
+Define $\mathcal S_q$ by the multiplier $A(q,d_\theta)$ at frequency $\theta$.
+On the class $n=a+qj$ the character $\ee(n\theta)$ becomes
+$\ee(a\theta)\ee(jq\theta)$, whose order in $j$ is
+$d_\theta/\gcd(d_\theta,q)$. Hence characters collapsing to
+the same frequency on the class receive the same multiplier.
+Restricting $\mathcal S_q V$ to the class is exactly the result of
+applying the cutoff to the restriction of $V$. In particular
+\begin{equation}\label{eq:constant}
+   V\equiv c\ \text{on a class modulo }q
+       \quad\Longrightarrow\quad \mathcal S_q V\equiv c\ \text{there}.
+\end{equation}
+This includes $c=0$. For example, if $q=6$, orders 4 and 12
+both reduce to order 2 on the progression. Cutting off by their
+original orders could separate terms that cancel on the class.

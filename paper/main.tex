@@ -1,26 +1,69 @@
 \documentclass[11pt,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9.45in,centering]{geometry}
 \usepackage{amssymb,mathtools}
-\usepackage[letterpaper,left=1in,right=1.45in,marginparwidth=1in]{geometry}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\title{Paper Hypercube Sieve}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174866}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A uniform sieve for arbitrary systems of congruences},
+ pdfauthor={Nathan M. Nichols},
+ pdfsubject={Interval densities for unions of residue classes with bounded moduli}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RZ}{\mathbb R/\Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\bstar}{\beta_*}
+\newcommand{\Norm}[1]{\left\|#1\right\|}
+\title[A uniform sieve for systems of congruences]{A uniform sieve for arbitrary systems of congruences}
 \author{Nathan M. Nichols}
-\date{}
+\date{27 December 2026}
+\keywords{Sieve methods, arithmetic progressions, Fourier concentration,
+decision lists, switching lemma}
 \begin{document}
 \begin{abstract}
-We count the cells of a square by adding a row and a column at each step.
+For each modulus at most $Y$, forbid an arbitrary set of residues.
+Let $p$ be the density of their union over a common period, and let
+$p_I$ be its density on any interval of $X$ consecutive integers.
+Writing $\rho=\log X/\log Y$, we prove
+$|p_I-p|\ll p\exp(-0.148\rho)$ once $\rho$ exceeds a sufficiently
+large multiple of $(1+\log(1+\log Y))^2$. If each modulus has at most
+a fixed number of distinct prime factors, this threshold is constant.
+For arbitrary tests the worst absolute error is $O_A(Y^{-A})$
+for every fixed $A>0$ exactly when $\log Y=o(\sqrt{\log X})$.
+The upper bound assigns a vector to the first test that hits.
+A weighted count of restrictions bounds the Fourier spectrum of
+this vector. Random labels on prime-power digit trees convert
+Boolean degree into character order. A smooth cutoff on each
+witnessing progression then compares interval and periodic means
+without a loss for the number of tests. Combining the two
+approximations in a squared error gives the same rate in both
+directions.
 \end{abstract}
 \maketitle
-\begin{theorem}
-For every natural number \(n\),
-\[
-  \sum_{j=0}^{n-1} (2j+1) = n^2.
-\]
-\end{theorem}
-\begin{proof}
-At \(n=0\) the sum is empty. To pass from \(n\) to \(n+1\),
-add a row of \(n\) cells, a column of \(n\) cells and one corner.
-The increase is \(2n+1\), as required.
-\end{proof}
+\input{sections/introduction}
+\input{sections/boolean}
+\input{sections/encoding}
+\input{sections/cutoff}
+\input{sections/intervals}
+\input{sections/counts}
+\input{sections/applications}
+\input{sections/sharpness}
+\section*{AI disclosure}
+This research was developed in collaboration with ChatGPT (OpenAI),
+which contributed to the proofs, the exposition and the computational checks.
 \input{references}
 \end{document}

@@ -1,0 +1,25 @@
+\subsection{A free cutoff for short lists}\label{sec:counts}
+For a small number of distinct moduli we can use a sharp cutoff
+at any order $Q\ge1$. No lower bound on $\rho$ is needed.
+
+\begin{corollary}\label{thm:quant}
+Let $m\ge1$ be the number of distinct test moduli. For $Q\ge1$ and
+$0<\beta<\bstar$, put $T=YQ$, $D=T^2\log(2T)/X$. Then
+\[
+    |F_I-F|\ll_\beta D\min(F,p)+(1+D)mp\,Q^{-\beta/\log Y}.
+\]
+\end{corollary}
+\begin{proof}
+Index the coordinates by distinct test moduli and take $v_q$ to
+be the corresponding unit vector. Put
+$w_d(q)=\one_{\{d/\gcd(d,q)\le Q\}}$. This multiplier retains all
+orders at most $Q$ and respects \eqref{eq:constant} by the same
+restriction argument as in Section~\ref{sec:cutoff}. We have
+$w_d=0$ for $d>YQ$ and $\|w_d\|\le\sqrt m$. Apply
+Proposition~\ref{prop:comparison} with $L=Q$ and $B=\sqrt m$.
+\end{proof}
+
+For instance, if $p>0$ and $D=o(1)$, the relative error for the
+hits is $o(1)$ as soon as $mQ^{-\beta/\log Y}=o(1)$.
+The smooth cutoff avoids the factor $m$ when $\rho$ is sufficiently
+large compared with $H_r^2$.

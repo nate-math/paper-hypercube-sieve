@@ -1,5 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite the paper version corresponding to this release."
-title: "Paper Hypercube Sieve"
+message: "Please cite the manuscript and identify the revision used."
+title: "A uniform sieve for arbitrary systems of congruences"
 authors:
-  - name: "Nathan M. Nichols"
+  - given-names: "Nathan M."
+    family-names: "Nichols"
+type: software
+preferred-citation:
+  type: manuscript
+  title: "A uniform sieve for arbitrary systems of congruences"
+  authors:
+    - given-names: "Nathan M."
+      family-names: "Nichols"

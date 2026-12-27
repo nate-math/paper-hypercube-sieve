@@ -1,0 +1,176 @@
+\section{The interval problem}\label{sec:intro}
+
+Suppose one excludes the multiples of $6$ and the multiples of $10$.
+The two exclusions overlap at the multiples of $30$, so the surviving
+proportion is $1-1/6-1/10+1/30=23/30$. Now change the second exclusion
+to $1\bmod 10$. Every integer in this class is odd, whereas every
+multiple of $6$ is even. The overlap disappears and the proportion
+falls to $22/30$. Even with the same moduli and the same number of
+excluded residues, the answer depends on how the residues agree at
+the shared prime $2$.
+
+For a large system we separate two questions. What proportion survives
+over a full period? How accurately does this proportion describe a
+given interval, possibly much shorter than the period? We address the
+second question uniformly, keeping all the dependence in the answer
+to the first.
+
+Let $2\le Y\le X$, with $X$ an integer, and let $I$ be any $X$
+consecutive integers. For each $1\le q\le Y$ choose a set
+$\Omega_q\subseteq\Z/q\Z$, possibly empty. Put
+\[
+ f(n)=\prod_{q\le Y}\big(1-\one_{\Omega_q}(n\bmod q)\big),
+ \qquad F=\E f,\qquad F_I=\E_I f.
+\]
+Here $\E$ averages over any common period of the functions involved,
+and $\E_I$ averages over $I$. All logarithms are natural.
+
+A \emph{test} is a condition $n\bmod q_i\in S_i$, where
+$S_i\subseteq\Z/q_i\Z$ and $1\le q_i\le Y$. We also allow a finite
+ordered list of such tests with repetitions. A test \emph{hits} when
+its condition holds. Grouping by modulus gives the sets $\Omega_q$
+above. Write
+\[
+ U=1-f,\qquad p=\E U=1-F,\qquad p_I=\E_I U=1-F_I,\qquad
+ \rho=\frac{\log X}{\log Y}.
+\]
+Thus $p$ counts the proportion hit at least once, regardless of
+multiplicity. For a positive integer $r$ set $H_r=\sum_{j=1}^r1/j$.
+Let $\omega(q)$ count distinct prime divisors, with $\omega(1)=0$.
+Let $\bstar=0.296460\ldots$ be the unique positive solution of
+\[
+                 e^{4\bstar}-2e^{2\bstar}+e^{\bstar}=1.
+\]
+
+\begin{theorem}[Interval comparison]\label{thm:main}
+Fix $0<\gamma<\bstar/2$. There is a constant $C_\gamma$ such that,
+if $\omega(q_i)\le r$ for every test, $r\ge1$, then
+\begin{equation}\label{eq:main}
+ \rho\ge C_\gamma H_r^2\quad\Longrightarrow\quad
+ |F_I-F|=|p_I-p|\le C_\gamma p e^{-\gamma\rho}.
+\end{equation}
+In particular the estimate holds for arbitrary systems as soon as
+\begin{equation}\label{eq:general}
+     \rho\ge C'_\gamma \big(1+\log(1+\log Y)\big)^2.
+\end{equation}
+\end{theorem}
+
+Indeed $2^{\omega(q)}\le q$, so for the last assertion take
+$r=\lceil\log Y/\log 2\rceil$ and use $H_r\le1+\log r$.
+For example, one may take $\gamma=0.148$. The estimate is relative
+to the \emph{hit} probability. For the survivors the error
+is additive.
+
+To see why this distinction matters, suppose that only $0$ is
+allowed at each modulus. Write $M=\lcm(1,\ldots,\lfloor Y\rfloor)$
+and take $I=\{1,\ldots,M-1\}$. Then $F=1/M$ and $F_I=0$.
+The relative error in $F$ is one. This example satisfies
+\eqref{eq:general} for large $Y$. Indeed, for $k=\lfloor Y\rfloor$
+each $\binom{k}{j}$ divides $M$, since the formula for its valuation
+at a prime has at most $\lfloor\log k/\log p'\rfloor$ summands
+at that prime $p'$, each zero or one. Hence $M\ge 2^k/(k+1)$.
+
+\begin{corollary}[Fixed powers]\label{thm:uniform}
+Let $A>0$. For any fixed $0<c<\sqrt{\bstar/(2A)}$,
+\begin{equation}\label{eq:uniform}
+      \log Y\le c\sqrt{\log X}
+       \quad\Longrightarrow\quad |F_I-F|\ll_{A,c}pY^{-A}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+We have $\rho\ge(\log Y)/c^2$. For sufficiently large $Y$ this
+implies \eqref{eq:general}. Take $Ac^2<\gamma<\bstar/2$.
+For bounded $Y$ a nonempty union has $p\ge1/Y$, and the empty case
+is exact.
+\end{proof}
+
+\subsection{How far can the moduli grow?}
+Let $\Delta(X,Y)$ be the supremum of $|F_I-F|$ over systems and
+intervals. Let $\Delta_r$ restrict the systems to $\omega(q_i)\le r$
+and $\Delta_{\rm pr}$ to prime moduli alone.
+
+\begin{theorem}[Range of the sieve]\label{thm:range}
+Let $2\le Y=Y(X)\le X$ as $X\to\infty$. Then
+\[
+ \Delta(X,Y)\ll_A Y^{-A}\ \text{for every fixed }A>0
+ \quad\Longleftrightarrow\quad
+ \log Y=o(\sqrt{\log X}).
+\]
+If $\log Y/\sqrt{\log X}\to\infty$, then $Y^A\Delta(X,Y)\to\infty$
+for every fixed $A>0$. For each fixed $0<\delta\le1$,
+$\liminf_{X\to\infty}\Delta(X,X^\delta)>0$.
+All these assertions hold also for $\Delta_{\rm pr}$.
+For each fixed $r\ge1$,
+\[
+ \Delta_r(X,Y)=o(1)\quad\Longleftrightarrow\quad
+                       \log Y=o(\log X).
+\]
+\end{theorem}
+
+These are two different scales. For example, take
+$Y=\exp((\log X)^{3/4})$. Equation~\eqref{eq:general} holds
+eventually, so the worst error tends to zero. Yet no fixed power
+saving in $Y$ is possible. Section~\ref{sec:sharpness} proves
+Theorem~\ref{thm:range} and gives matching exponential orders
+in $\rho$ over a wide range.
+
+\subsection{Why keep the first hit?}
+An order $d$ character, restricted to a class modulo $q$, has
+order $d/\gcd(d,q)$ in the progression variable. A smooth cutoff
+in this smaller order preserves a function that is constant on
+the class. This fact lets one use the certainty that $U=1$ on a
+witnessing class, even if the witness changes with the integer.
+
+The difficulty is to pay for all these different cutoffs.
+If $U_i$ indicates that $i$ is the first hit, the $U_i$ have
+disjoint supports and sum to $U$. But smoothing them separately
+can destroy disjointness. Adding the errors by Cauchy--Schwarz
+then costs a factor equal to the number of tests.
+We instead write the cutoff at $(q,d)$ as an inner product
+$v_q\cdot w_d$ of two bounded vectors. Give each integer the label
+$v_{q_i}$ of its first hit and zero on a miss. The Fourier
+coefficient of the sum of the smoothed indicators is then a single
+inner product involving the Fourier coefficient of this label.
+The norm estimate can be made before summing over frequencies.
+
+The final step uses the two kinds of information a hit provides.
+Write $W$ for this sum of smoothed first-hit indicators. On a miss
+we have $W=0$. On a hit we can smooth the whole union using
+\emph{any} witnessing progression and obtain exactly one there.
+The difference between these two smoothings is small in mean
+square. Since $W$ vanishes off the union, we have the identity
+\[
+ p_I=2\Re\E_I W-\E_I|W|^2+\E_I|U-W|^2.
+\]
+The first two means are accessible by frequency spacing. The last
+term is already a squared error, so neither direction of the
+comparison costs a square root.
+
+Sections~\ref{sec:boolean} and~\ref{sec:encoding} bound the Fourier
+spectrum of any bounded first-hit label. Sections~\ref{sec:cutoff}
+and~\ref{sec:intervals} construct the vectors and prove
+Theorem~\ref{thm:main}. Section~\ref{sec:apps} treats sparse lists,
+weighted tests, graphs on primes and digit dynamics.
+Section~\ref{sec:counts} records bounds with a free cutoff for
+systems with few tests.
+
+\subsection{Related work}
+Helfgott~\cite{Helfgott} asked for sieve bounds with composite,
+possibly noncoprime moduli. Ruzsa~\cite{Ruzsa} studied extremal
+questions for sets of excluded divisors. S\'ark\"ozy~\cite{Sarkozy}
+treated the arithmetic large sieve for several families of composite
+moduli. Our objective is a comparison with the actual periodic density
+for a prescribed system. Its usefulness as an upper bound depends on
+what can be proved about that density.
+
+The Boolean argument uses the restriction encoding familiar from
+H{\aa}stad's switching lemma~\cite{Hastad,ODonnell} and from work on
+decision lists by Lovett, Wu and Zhang~\cite{LWZ}. We keep the
+squared coefficient cost of each unsuccessful branch. The support
+constraint and first-hit decomposition are related to the method
+of Bazzi~\cite{Bazzi} and the observation of Wigderson recorded
+by Razborov~\cite{Razborov}. The progression cutoff and its use
+with vector labels arose in parallel work on Erd\H os problem 25.
+We give the argument here in full. The comparison concerns a fixed
+system on an interval. In the original density question the active
+list can change with the integer being tested.

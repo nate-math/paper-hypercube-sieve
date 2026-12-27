@@ -1,0 +1,172 @@
+\section{Comparison with an interval}\label{sec:intervals}
+
+We use the following elementary spacing estimate. It also applies
+to inner products of vector polynomials by summing the scalar
+bounds and applying Cauchy--Schwarz over the coordinates.
+
+\begin{lemma}\label{lem:spacing}
+Let $P$ and $H$ be finite sums of rational frequencies with reduced
+denominators at most $T\ge2$. With $\|P\|_2^2=\E |P|^2$ we have
+\[
+ \left|\E_I P\overline H-\E P\overline H\right|
+       \ll \frac{T^2\log(2T)}{X}\|P\|_2\|H\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+List all frequencies of both sums without repetitions. Distinct
+frequencies have distance at least $T^{-2}$ modulo one, by putting
+their difference over a common denominator. For $\theta\ne\phi$,
+the finite geometric sum gives
+\[
+     |\E_I\ee((\theta-\phi)n)|
+                \le \frac{1}{2X\|\theta-\phi\|_{\RZ}},
+ \qquad \|x\|_{\RZ}=\min_{k\in\Z}|x-k|.
+\]
+Starting at $\theta$, the $j$th frequency on either side within a
+half-circle is at distance at least $j/T^2$. Summing the displayed
+bound gives $O(T^2\log(2T)/X)$ in each row of the off-diagonal
+matrix, and likewise in each column. The diagonal cancels on
+subtracting the periodic mean.
+
+Let $K_{\theta\phi}=|\E_I\ee((\theta-\phi)n)|$ off the diagonal
+and $K_{\theta\theta}=0$. Write $a_\theta,b_\phi$ for the coefficients
+of $P,H$, inserting zeros for missing frequencies. The absolute
+difference of the two means is at most
+\[
+ \sum_{\theta,\phi}K_{\theta\phi}|a_\theta b_\phi|
+ \le \left(\sum_{\theta,\phi}K_{\theta\phi}|a_\theta|^2\right)^{1/2}
+     \left(\sum_{\theta,\phi}K_{\theta\phi}|b_\phi|^2\right)^{1/2}.
+\]
+Apply the row bound to the first factor and the column bound to
+the second, then use Parseval.
+\end{proof}
+
+
+For a linear average one can save another factor of $\sqrt T$.
+Indeed the geometric sum bound and Cauchy--Schwarz give
+\begin{equation}\label{eq:linear}
+ |\E_I P-\E P|\ll X^{-1}\|P\|_2
+       \left(\sum_{2\le d\le T}\sum_{1\le a\le d/2}
+                      \frac{d^2}{a^2}\right)^{1/2}
+       \ll X^{-1}T^{3/2}\|P\|_2,
+\end{equation}
+pairing opposite arcs and dropping the coprimality condition.
+
+\subsection{A comparison for any factored cutoff}
+The next proposition isolates the cost of choosing a cutoff.
+The only property of a witnessing progression used here is
+\eqref{eq:constant}.
+
+\begin{proposition}\label{prop:comparison}
+Suppose $1\le L\le T$, $T\ge Y$ and for each test modulus $q$
+we have an operator $\mathcal S_q$ satisfying \eqref{eq:constant}.
+Its multiplier at order $d$ is $v_q\cdot w_d$, equal to one
+for $d\le L$, with
+\[
+ \|v_q\|\le1,\qquad \|w_d\|\le B,\qquad w_d=0\quad(d>T),
+ \qquad B\ge1 .
+\]
+For $0<\beta<\bstar$ put
+\[
+       D=\frac{T^2\log(2T)}{X},\qquad R=L^{-\beta/\log Y}.
+\]
+Then
+\begin{equation}\label{eq:comparison}
+ |F_I-F|\ll_\beta D\min(F,p)+(1+D)p B^2 R .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We can assume $p>0$, so $p\ge1/Y$. Let $U_i$ indicate the first
+hit at test $i$, and form
+\[
+      G=\sum_i v_{q_i}U_i,\qquad
+      W=\sum_i \mathcal S_{q_i}U_i,\qquad P=\Pi_L U.
+\]
+Each $U_i$ vanishes on every class outside the hit set of its
+own test. By \eqref{eq:constant} the summand $\mathcal S_{q_i}U_i$
+does too. Thus $W=0$ on every miss. Its mean is $p$.
+On orders at most $L$ its coefficients equal those of $P$,
+since every multiplier is one there. On higher orders
+\begin{equation}\label{eq:sum}
+     \wh W(\theta)=\sum_i (w_{d_\theta}\cdot v_{q_i})\wh U_i(\theta)
+                   =w_{d_\theta}\cdot\wh G(\theta).
+\end{equation}
+Thus the sum over tests takes place before we square the norm.
+By \eqref{eq:tail},
+\begin{equation}\label{eq:Wtail}
+   \|W-P\|_2^2\le B^2\|(1-\Pi_L)G\|_2^2\ll_\beta p B^2 R,
+   \qquad \|U-P\|_2^2\ll_\beta pR .
+\end{equation}
+In particular $\|U-W\|_2^2\ll_\beta pB^2R$ over a period.
+
+\smallskip
+\noindent\emph{Controlling the same squared error on the interval.}
+Form the vector polynomial $Z$ with Fourier coefficients
+$w_{d_\theta}\wh U(\theta)$ for $d_\theta>L$ and zero otherwise.
+By \eqref{eq:Wtail}, $\|Z\|_2^2\le B^2\|U-P\|_2^2\ll_\beta p B^2R$.
+For every test modulus $q$,
+\[
+                         \mathcal S_q U=P+v_q\cdot Z.
+\]
+At a hit choose a witnessing test. The union indicator is
+identically one on the corresponding class, so \eqref{eq:constant}
+gives $|1-P|=|v_q\cdot Z|\le\|Z\|$ at that integer.
+On a miss $U=W=0$. Consequently on \emph{all} integers,
+\[
+          |U-W|^2\le 2|W-P|^2+2\|Z\|^2 .
+\]
+Both terms on the right are squared norms of polynomials with
+orders at most $T$. Lemma~\ref{lem:spacing} therefore gives
+\begin{equation}\label{eq:local}
+ \E_I|U-W|^2\ll (1+D)(\|W-P\|_2^2+\|Z\|_2^2)
+             \ll_\beta (1+D)p B^2R.
+\end{equation}
+
+\smallskip
+\noindent\emph{Comparing the means.}
+Since $UW=W$ and $U^2=U$, we have two pointwise identities,
+\[
+ f=|1-W|^2-|U-W|^2,\qquad
+ U=2\Re W-|W|^2+|U-W|^2.
+\]
+In each, the last term costs $O_\beta((1+D)pB^2R)$ by
+\eqref{eq:Wtail} and \eqref{eq:local}. In the first identity,
+Lemma~\ref{lem:spacing} applied to $1-W$ costs
+$O(D)\|1-W\|_2^2=O_\beta(D(F+pB^2R))$.
+This proves \eqref{eq:comparison} with $F$ in place of the minimum.
+
+For the second identity, $\|W\|_2^2\ll_\beta p(1+B^2R)$, so the
+quadratic term costs $O_\beta(Dp(1+B^2R))$. The linear term costs
+at most the same by \eqref{eq:linear}, since $Tp\ge1$ gives
+\[
+ X^{-1}T^{3/2}\sqrt{p(1+B^2R)}
+     \le X^{-1}T^2p(1+B^2R).
+\]
+Now use $|p_I-p|=|F_I-F|$ and take the better bound.
+\end{proof}
+
+\subsection{Applying the smooth cutoff}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The empty union gives equality. Otherwise $p\ge 1/Y$.
+Choose parameters, depending only on $\gamma$, with
+\[
+ 0<\beta<\bstar,\qquad 0<u<1/2,\qquad 0<\delta<1,\qquad
+                   \beta u(1-\delta)>\gamma .
+\]
+This is possible since $\gamma<\bstar/2$. Take
+$Q=X^u$, $L=Q^{1-\delta}$ and $T=YQ$.
+Since $\eta=1/(u\rho)$, the assumption $\rho\ge C_\gamma H_r^2$
+makes Lemma~\ref{lem:cutoff} applicable for
+$C_\gamma\ge64/(u\delta^2)$. Dividing its $v_q$ by two and
+doubling its $w_d$ gives $B=4$ in Proposition~\ref{prop:comparison}.
+Here $R=\exp(-\beta u(1-\delta)\rho)\le e^{-\gamma\rho}$.
+
+It suffices to check $D\ll_\gamma e^{-\gamma\rho}$.
+Writing $a=1-2u>0$, we have $D\ll X^{-a+2/\rho}\log(2X)$.
+Take $C_\gamma\ge4/a$ and $\log Y\ge4\gamma/a$. Then
+$D\ll_\gamma X^{-a/4}\le e^{-\gamma\rho}$, as required.
+For the excluded bounded values of $Y$, a bounded common period
+gives $|F_I-F|\ll_\gamma X^{-1}$. This is $O_\gamma(p e^{-\gamma\rho})$
+since $p\ge 1/Y$ and $\gamma<\log 2\le\log Y$.
+\end{proof}

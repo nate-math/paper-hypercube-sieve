@@ -1,0 +1,145 @@
+\section{Consequences and examples}\label{sec:apps}
+
+\subsection{Few residues per modulus}
+A small number of moduli with many prime factors need not determine
+the range of the theorem. We may first discard the tests on those
+moduli and pay for them directly.
+
+\begin{corollary}\label{cor:sparse}
+Let $s\ge1$ and suppose $|\Omega_q|\le s$ for every $q\le Y$.
+For $0<\gamma<\bstar/2$, if
+\[
+ \rho\ge C_\gamma
+    \bigl(1+\log(1+\log s+\log(1+\log Y))\bigr)^2,
+\]
+then $|F_I-F|\ll_\gamma e^{-\gamma\rho}$.
+For one class per modulus and large $Y$, it suffices that
+$\rho\ge C'_\gamma(1+\log\log\log Y)^2$.
+\end{corollary}
+\begin{proof}
+Take $r=\lceil(\rho+\log s+2\log(1+\log Y))/\log 2\rceil$
+and discard the tests with $\omega(q)>r$. A single class costs
+at most $1/q$ over the period and at most $1/q+1/X\le2/q$
+on the interval. The combined cost is at most
+\[
+ 3s\,2^{-r}\sum_{q\le Y}\frac{\tau(q)}{q}
+       \le 3s\,2^{-r}(1+\log Y)^2 \le 3 e^{-\rho},
+\]
+since $2^{\omega(q)}\le\tau(q)=\sum_{d\mid q}1$ and one may
+sum over $q=ab$. For the retained moduli we have
+\[
+ H_r\ll 1+\log(1+\log s+\log(1+\log Y))+\log(1+\rho).
+\]
+Since $\log^2(1+\rho)=o(\rho)$, taking the constant in the
+hypothesis sufficiently large ensures the condition in
+Theorem~\ref{thm:main}. Apply that theorem with $p\le1$ and
+add the discarded cost.
+\end{proof}
+
+\subsection{Weighted tests}
+\begin{corollary}\label{cor:weights}
+Let $W_i$ be a finite list of functions from $\Z$ to $[0,1]$
+with periods $q_i\le Y$. Put $V=\prod_i W_i$.
+Under the conditions of Theorem~\ref{thm:main} on the $q_i$,
+\[
+ |\E_I V-\E V|\le C_\gamma(1-\E V)e^{-\gamma\rho}.
+\]
+In particular this applies to $t^N$ for $0\le t\le1$, where
+$N$ counts hits with multiplicity and $0^0=1$.
+\end{corollary}
+\begin{proof}
+Choose independent uniform $u_i$ in $[0,1]$. Test $i$ forbids the
+residues where $W_i(n)<u_i$. The probability of surviving all tests
+at $n$ is $V(n)$. Average \eqref{eq:main} over the $u_i$, including
+the factor $p$, whose average is $1-\E V$. For $t^N$ take $W_i$
+equal to $t$ on a hit of test $i$ and one elsewhere.
+\end{proof}
+
+\subsection{A graph on primes}
+Let $G$ be any simple graph on a finite set $\mathcal P$ of primes
+at most $\sqrt Y$. We count integers for which no edge $\{p,r\}$
+has both endpoints dividing the integer. For each edge we forbid
+$n\equiv0\pmod{pr}$. Edges incident to one vertex share a prime, with
+no bound on how often it occurs. Since $\omega(pr)=2$, for any fixed
+$0<\gamma<\bstar/2$ the proportion of such integers in $I$ is
+\[
+ \prod_{p\in\mathcal P}(1-1/p)
+   \sum_{\substack{S\subseteq\mathcal P\\ S\ \mathrm{independent\ in}\ G}}
+       \ \prod_{p\in S}\frac{1}{p-1}
+       +O_\gamma(e^{-\gamma\rho}).
+\]
+This follows for large $\rho$ by Theorem~\ref{thm:main}, and
+for bounded $\rho$ by increasing the implied constant.
+Indeed the prime divisibility events are independent over a period
+of length $\prod_{p\in\mathcal P}p$. The probability that
+$\{p\in\mathcal P:p\mid n\}=S$ is
+\[
+ \prod_{p\in S}\frac1p\prod_{p\in\mathcal P\setminus S}(1-1/p)
+ =\prod_{p\in\mathcal P}(1-1/p)\prod_{p\in S}\frac1{p-1}.
+\]
+Summing over the independent sets gives the periodic density. If
+there are no edges, the sum in the interval formula factors as
+$\prod_{p\in\mathcal P}(1+1/(p-1))$, cancelling the prefactor.
+The error is uniform in the graph.
+
+\subsection{Small periodic densities}
+\begin{corollary}\label{cor:rare}
+Suppose $Y\to\infty$ and $F=Y^{-\kappa+o(1)}$ for a fixed $\kappa>0$.
+If $\log Y\le c\sqrt{\log X}$ for a fixed
+$0<c<\sqrt{\bstar/(2\kappa)}$, then uniformly in $I$,
+\[
+                         F_I=(1+o(1))F .
+\]
+\end{corollary}
+\begin{proof}
+Choose $A>\kappa$ close enough to $\kappa$ that the
+strict inequality for $c$ still holds with $A$ replacing $\kappa$.
+Apply Corollary~\ref{thm:uniform} and use $pY^{-A}=o(F)$.
+\end{proof}
+
+\subsection{Cycle exclusions in digit dynamics}
+Write $S_b$ for the sum of squares of the base-$b$ digits.
+A base is happy if every positive integer eventually reaches $1$
+under iteration of $S_b$. A nontrivial cycle therefore excludes
+a base. The propagation of cycles along arithmetic progressions
+was studied by Lorenzini et al.~\cite{IntegerDynamics}.
+
+For instance, take $b=17k+8$ with $k\ge0$. The two integers
+\[
+        u=(5k+3)b+(3k+2),\qquad v=(2k+1)b+(9k+5)
+\]
+have legal two-digit expansions since the largest digit is
+$9k+5<17k+8$. Their leading digits give $u>v$. Direct expansion gives
+\[
+ (5k+3)^2+(3k+2)^2=v,\qquad
+ (2k+1)^2+(9k+5)^2=u.
+\]
+Thus one test rules out every base $8\bmod 17$. This test alone
+leaves the constant proportion $16/17$ of bases. To obtain a bound
+of density zero by this method we need a family of tests whose
+surviving proportion tends to zero.
+
+Suppose that for each $Y$ we have a list of congruence tests with
+moduli at most $Y$. We evaluate the tests on all integers to define
+$F$ and $F_I$. We require that every hit at a base $b\ge Y$
+certifies a nontrivial cycle. If $F=Y^{-\kappa+o(1)}$ for a fixed $\kappa>0$, then the
+number of happy bases in any interval of $X$ consecutive positive
+integers is
+\[
+ \ll_\alpha X\exp(-\alpha\sqrt{\log X})
+ \qquad\left(0<\alpha<\sqrt{\bstar\kappa/2}\right).
+\]
+Indeed choose $c$ strictly between $\alpha/\kappa$ and
+$\sqrt{\bstar/(2\kappa)}$ and take $Y=\exp(c\sqrt{\log X})$.
+There are at most $Y$ smaller bases and at most $XF_I$ surviving
+candidates in the remaining range. By Corollary~\ref{cor:rare},
+\[
+ XF_I\le (1+o(1))XF
+       = X\exp\big((-c\kappa+o(1))\sqrt{\log X}\big).
+\]
+Since $c\kappa>\alpha$ and $Y=X^{o(1)}$, both contributions are
+$o(X\exp(-\alpha\sqrt{\log X}))$.
+
+The periodic density hypothesis requires a separate analysis of the
+cycle families. This implication provides no pointwise exclusion of
+all surviving bases.

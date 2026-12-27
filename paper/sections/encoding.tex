@@ -1,0 +1,165 @@
+\section{From bit blocks to exact periods}\label{sec:encoding}
+
+Work on $\Z/M\Z$, where $M$ is a common multiple of all test moduli.
+The dual group is $\Theta_M=(M^{-1}\Z)/\Z$. With $\ee(x)=\exp(2\pi ix)$,
+our normalization is
+\[
+ \wh f(\theta)=\frac1M\sum_{n\bmod M} f(n)\ee(-n\theta),\qquad
+ f(n)=\sum_{\theta\in\Theta_M}\wh f(\theta)\ee(n\theta).
+\]
+Enlarging the period by an integer factor adds only zero coefficients.
+Write $d_\theta$ for the order of $\theta$, that is, its reduced
+denominator. Under the Chinese remainder decomposition, a character factors over
+the prime powers $\ell^e\parallel M$. Its local order at $\ell$ is
+$\ell^{v_\ell(d_\theta)}$, since the local orders are pairwise coprime and
+their product is $d_\theta$.
+
+Give each congruence test a vector of norm at most one and write
+$G(n)$ for the vector assigned to the first hit, with $G(n)=0$ on
+a miss. Take Fourier coefficients in the complexification, using
+the Euclidean norm there.
+
+\begin{theorem}[First-hit moment]\label{thm:moment}
+For $0<\beta<\bstar$,
+\begin{equation}\label{eq:moment}
+ \sum_{\theta\in\Theta_M}\Norm{\wh G(\theta)}^2
+          d_\theta^{\beta/\log Y}\le K_\beta p .
+\end{equation}
+The bound is independent of the number of tests and the dimension
+of the vector space.
+\end{theorem}
+
+We represent a residue $n$ by a bit string $x$ using random
+labels. With the labels fixed, a test modulo $q$ reads about
+$L\log q$ bits for a scale $L$ of our choice. This allows us to
+apply Lemma~\ref{lem:boolean}. Averaging over the labels then
+converts the Walsh degree weight into a character order weight.
+
+\subsection{Random labels on a tree}
+For each $\ell^e\parallel M$ fix a positive integer $b_\ell$. A bit string
+$x$ consists, at $\ell$, of $e$ consecutive blocks of $b_\ell$ bits each.
+Use disjoint coordinates at different primes. For every nonempty
+prefix of whole blocks at $\ell$ choose an independent uniform label
+in $\{0,\ldots,\ell-1\}$. Labels at distinct primes are also independent.
+Writing $\lambda_\ell$ for the labelling, put
+\[
+ n_\ell(x)=\sum_{j=1}^e \ell^{j-1}
+              \lambda_\ell(x_{\ell,1},\ldots,x_{\ell,j})\pmod{\ell^e}.
+\]
+The Chinese remainder theorem determines $n(x)\bmod M$ from these
+local values. For a fixed $x$, averaging over the labels makes $n(x)$
+uniform. For fixed labels we make no assertion of uniformity.
+
+For $d\mid M$, let $J_d$ be the set of bit positions in the first
+$v_\ell(d)$ blocks at each prime $\ell$. Thus the number of bits is
+\[
+                 B(d)=|J_d|=\sum_{\ell\mid M}v_\ell(d)b_\ell.
+\]
+Then $n(x)\bmod d$ depends only on $J_d$. For example, a test modulo
+$12$ uses two blocks at $2$ and one at $3$. A label on the second
+level at $2$ depends on both blocks. This dependence ensures that
+once two paths separate, their later labels are independent even if
+their subsequent blocks agree.
+
+\begin{lemma}[Averaged Walsh spectrum]\label{lem:identity}
+Let $f$ be any complex function on $\Z/M\Z$ and let
+$g(x)=f(n(x))$. For every real $z$,
+\begin{equation}\label{eq:identity}
+ \E_\lambda\sum_S|\wh g(S)|^2z^{|S|}
+  =\sum_{\theta\in\Theta_M}|\wh f(\theta)|^2
+                        \left(\frac{1+z}{2}\right)^{B(d_\theta)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix paths $x,y$ and frequencies $\theta,\phi\in\Theta_M$.
+Consider the local characters of $\theta$ and $\phi$ at a prime
+power $\ell^e\parallel M$. Let $j$ be the number of initial blocks
+that $x$ and $y$ share at $\ell$. Their arguments $n_\ell(x),n_\ell(y)$ have the
+same uniform residue modulo $\ell^j$. Conditional on this residue they
+are independent uniform lifts modulo $\ell^e$, allowing the degenerate
+case $j=e$. If either local character has order greater than $\ell^j$,
+its average over the lifts is zero. Otherwise both characters descend
+to $\Z/\ell^j\Z$. On this quotient the average of their product, with
+the second conjugated, is one if they coincide and zero otherwise.
+
+The two characters coincide at every prime precisely when
+$\theta=\phi$. In that case the order condition at $\ell$ reads
+$v_\ell(d_\theta)\le j$. Thus $x$ and $y$ must share at least the
+first $v_\ell(d_\theta)$ blocks at each prime, which is exactly
+agreement on $J_{d_\theta}$. By independence across primes,
+\[
+ \E_\lambda\,\ee(\theta n(x)-\phi n(y))
+ =\one_{\{\theta=\phi\}}\one_{\{x|_{J_{d_\theta}}=y|_{J_{d_\theta}}\}}.
+\]
+The equality concerns the input blocks. Two independent labels may
+coincide by chance, which is already included in the fibre average.
+
+Expand $f$ in characters. Only equal frequencies survive the
+label average, so
+\[
+ \E_\lambda g(x)\overline{g(y)}
+   =\sum_{\theta\in\Theta_M}|\wh f(\theta)|^2
+     \one_{\{x|_{J_{d_\theta}}=y|_{J_{d_\theta}}\}}.
+\]
+To extract the Walsh coefficients, use
+\[
+ \one_{\{x|_J=y|_J\}}=
+    \prod_{i\in J}\frac{1+(-1)^{x_i+y_i}}{2}
+    =2^{-|J|}\sum_{U\subseteq J}\chi_U(x)\chi_U(y)
+\]
+for each $J=J_{d_\theta}$, where $\chi_U(x)=(-1)^{\sum_{i\in U}x_i}$.
+Multiply the expansion of the label
+average by $\chi_S(x)\chi_S(y)$ and average over independent uniform
+$x,y$. Orthogonality gives the coefficient identity
+\begin{equation}\label{eq:coefficient}
+ \E_\lambda|\wh g(S)|^2
+ =\sum_{\theta:\,S\subseteq J_{d_\theta}}
+                2^{-B(d_\theta)}|\wh f(\theta)|^2.
+\end{equation}
+Multiply by $z^{|S|}$ and sum over $S$. For each $\theta$ the factor
+multiplying $|\wh f(\theta)|^2$ is
+\[
+ 2^{-B(d_\theta)}\sum_{S\subseteq J_{d_\theta}}z^{|S|}
+       =\left(\frac{1+z}{2}\right)^{B(d_\theta)},
+\]
+which proves \eqref{eq:identity}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moment}]
+Take a real parameter $L>0$ and choose
+\[
+ b_\ell=\lceil L\log \ell\rceil,\qquad
+ w=\left\lceil (L+1/\log 2)\log Y\right\rceil .
+\]
+For $d\mid M$ we have
+\[
+ L\log d\le B(d)\le L\log d+\sum_{\ell\mid d}v_\ell(d)
+                    \le (L+1/\log 2)\log d.
+\]
+Fix the tree labels. For each test list its accepting assignments
+on its $B(q_i)\le w$ bits as consecutive terms, giving them all the
+vector of the test. Keep the original test order. The first matching
+term now gives exactly $G(n(x))$. For each fixed $x$ the random
+residue is uniform, so the expected fraction $\nu$ matching any term
+is $p$. Apply Lemma~\ref{lem:boolean}, average over the tree labels,
+and use \eqref{eq:identity} on each component at $z=1+2\beta/w$.
+This yields
+\[
+ \sum_\theta\Norm{\wh G(\theta)}^2(1+\beta/w)^{B(d_\theta)}
+       \le K_\beta p .
+\]
+For fixed $M,Y$ let $L\to\infty$. Since $B(d)/w\to\log d/\log Y$,
+each weight tends to $d^{\beta/\log Y}$. The sum is finite.
+\end{proof}
+
+Write $\Pi_L$ for projection onto orders at most $L\ge1$,
+and put $\|G\|_2^2=\E\|G(n)\|^2$. For labels of norm at most $B$,
+Parseval and rescaling give
+\begin{equation}\label{eq:tail}
+ \|(1-\Pi_L)G\|_2^2\le B^2 K_\beta p\,L^{-\beta/\log Y}.
+\end{equation}
+With the scalar label one this applies to $U$ and also to the
+discarded part of $f=1-U$, since the constant is retained.
+The estimate concerns a full period. We next build a cutoff which
+also respects a local witness for a hit.

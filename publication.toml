@@ -1,40 +1,105 @@
 [paper]
-sources = ["main.tex", "references.tex"]
-ancillary = []
+sources = [
+  "main.tex", "references.tex",
+  "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
+  "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex",
+  "sections/applications.tex", "sections/sharpness.tex",
+]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py"]
 
 [lean]
 module = "Paper"
 
-# Replace this example with the claims in your manuscript.
-# Use prose or computational for claims without a Lean proof.
-# Conditional claims also need assumptions = ["Unproved lemma"].
 [[claim]]
-result = "Sum of the first n odd numbers"
-scope = "All natural numbers n"
+result = "Interval comparison and fixed powers"
+scope = "Every test list on an integer interval, with the harmonic threshold and any rate below β*/2"
+status = "prose"
+
+[[claim]]
+result = "Range of the sieve"
+scope = "All-powers equivalence, divergence above that range, fixed positive powers of X and bounded prime rank"
+status = "prose"
+
+[[claim]]
+result = "Weighted restriction lemma"
+scope = "Hilbert-valued decision lists, with the squared failure factor"
+status = "prose"
+
+[[claim]]
+result = "Averaged Walsh identity and first-hit moment"
+scope = "Full prime-power order via random tree labels and the limit in the block size"
+status = "prose"
+
+[[claim]]
+result = "Smooth progression cutoff"
+scope = "Divisor expansion and simultaneous row and column norm estimates"
+status = "prose"
+
+[[claim]]
+result = "Spacing and squared-error comparison"
+scope = "From a factored cutoff to the two-sided relative hit bound, including the sharp cutoff corollary"
+status = "prose"
+
+[[claim]]
+result = "Applications"
+scope = "Sparse residues, weighted tests, graph avoidance, rare survivors and the implication for cycle exclusions under a periodic density hypothesis"
+status = "prose"
+
+[[claim]]
+result = "Half-block lower bounds"
+scope = "CRT construction, one and several harmonics, prime selection and exponential order"
+status = "prose"
+
+[[claim]]
+result = "Earlier all-powers equivalence"
+scope = "Arbitrary integer starts and grouped tests on sequences of scales, either all moduli or only primes. Does not give the new exponential estimate."
+status = "conditional"
+declarations = ["ProgressionSieve.intervalRange"]
+assumptions = [
+  "ProjectionInput supplies UpperData and LowerData uniformly, including the restriction bound, tree covariance, orthogonality, block limits, spectral errors and spacing comparisons.",
+  "WaveInput supplies grouped prime tests, scale selection and a centered wave on actual gaps with the required correlation and factor estimates.",
+]
+
+[[claim]]
+result = "Examples and finite identities"
+scope = "Counts modulo 30 and 77, digit bounds and both cycle equations for 17k+8, first-hit sum, period and thinning identity"
 status = "checked"
-declarations = ["oddSum_square"]
+declarations = ["ProgressionSieve.overlap", "ProgressionSieve.twoWindows", "ProgressionSieve.cycle", "ProgressionSieve.firstIdentity", "ProgressionSieve.period_miss", "ProgressionSieve.thinning"]
+
+[[claim]]
+result = "Schur bound"
+scope = "Real nonnegative matrix with prescribed row and column sum bounds on a finite set"
+status = "checked"
+declarations = ["ProgressionSieve.schur"]
+
+[[claim]]
+result = "Trigonometric estimates"
+scope = "Half-block sine ratio, interval sine ratio for 2X ≤ M, and local upper bound for harmonics up to q/2"
+status = "checked"
+declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_lower", "ProgressionSieve.harmonic_upper"]
+
+[[claim]]
+result = "Finite consistency checks"
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and a numerical harmonic check. Inputs and limits in verification/README.md."
+status = "computational"
 
 [hexagon]
-title = "Paper Hypercube Sieve"
-abstract = ""
-subject = ""
-mscCodes = []
+title = "A uniform sieve for arbitrary systems of congruences"
+abstract = "We compare the density of a union of residue classes on any interval of X integers with its density over a common period. For moduli at most Y with at most r distinct prime factors, the relative error for hits is exponentially small in log X / log Y once this ratio exceeds an absolute multiple of the square of the r-th harmonic number. We determine the range of simultaneous savings of all fixed powers of Y."
+subject = "Number Theory"
+mscCodes = ["11N35", "11B25", "42A16"]
 crossListSubjects = []
-tags = []
-authors = [{name = "Nathan M. Nichols" }]
+tags = ["sieve methods", "congruences", "decision lists"]
+authors = [{name = "Nathan M. Nichols"}]
 submittingContributorIndex = 0
 sponsorName = "Nathan M. Nichols"
 license = ""
-# Text origin options are human, mixed and no-human-author-claimed.
 authorshipMode = ""
-# Set all, some or none based on what a human has checked and understood.
 humanUnderstanding = ""
-provenance = ""
-aiSystems = []
-# Record changes and the version-specific proof URL here.
+provenance = "Developed with assistance from ChatGPT (OpenAI) in mathematical arguments, writing, computations and Lean. Formal verification is partial. The paper records its scope."
+aiSystems = ["ChatGPT (OpenAI)"]
 comments = ""
 formalizations = []
-# Review afresh before each submission.
 correctnessConfirmed = false
 communityInterestConfirmed = false
 citationsConfirmed = false

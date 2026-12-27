@@ -1,6 +1,15 @@
-# Contributions
+# Contributions and lineage
 
-Describe the mathematical contributions of the people and tools involved.
-Record the parts checked by a human separately from Lean verification.
-Use the public summary in `publication.toml` for Hexagon. Only include
-material that may be publicly distributed in this repository.
+Nathan M. Nichols is the named author. The source manuscript reports collaboration with ChatGPT (OpenAI) on proofs, exposition and computational checks. Codex (OpenAI) prepared this migration and the verification inventory. Formal and computational checks are documented separately from any human review.
+
+The migration used the following immutable source revisions. These identifiers preserve the history of the work. The paper and checks can be read and built without the research checkouts.
+
+| Source | Revision | Contribution |
+| --- | --- | --- |
+| Progression sieve, first-hit edition | `2665cd16a4e53f2f6d773b5ca5e6c139a068329b` | Ten TeX files and two Python scripts. Only author spelling changed in the original TeX. |
+| Earlier progression sieve, Lean edition, and harmonic supplement | same snapshot | Extracted Lean declarations from the literate source, omitting TeX and print commands, and included the separate sine proofs and harmonic experiment. |
+| Sieve transfer work on Erdős problem 25 | `fd1bcb24c08a635a0f2bc9098b546b6ab88235e2` | Earlier development of the first-hit moment, progression cutoff and limitations of that method. |
+
+The publication project began at revision `85e98c0cca5f45dc8dee58820783e60a9a9ef7b5`. See [the version history](../CHANGELOG.md) for later changes.
+
+The author must assess the history, understanding of the proofs, final attribution, rights, licensing and deposit declarations for the version under consideration. No such review is inferred from a build or an axiom report.

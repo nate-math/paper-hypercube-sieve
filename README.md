@@ -1,69 +1,28 @@
-# Paper Hypercube Sieve
+# A uniform sieve for arbitrary systems of congruences
 
-Nathan M. Nichols
+**Nathan M. Nichols** · Working manuscript
 
-Replace the example with a precise statement of the result, its hypotheses
-and the limits of the verification. Add a link to each public version in
-[the changelog](CHANGELOG.md). Update `CITATION.cff` with the final contributor
-list and a publication citation.
+For each modulus at most $Y$, forbid any set of residue classes. Let $p$ be the periodic proportion hit, and let $p_I$ be the proportion hit on any $X$ consecutive integers. Put $2\le Y\le X$, $\rho=\log X/\log Y$. If each modulus has at most $r$ distinct prime factors and $H_r=\sum_{j\le r}1/j$, the manuscript proves
 
-## Write and verify the paper
+$$|p_I-p|\ll p\exp(-0.148\rho)\qquad(\rho\ge C H_r^2).$$
 
-Edit [the manuscript](paper/main.tex) and [references](paper/references.tex)
-directly. Keep [publication.toml](publication.toml) in sync with the source
-files and claim list. If you change the title, also update the manuscript,
-this README and `CITATION.cff`.
+The error is relative to the hits and additive for the survivors. The paper gives the precise range of simultaneous savings of all fixed powers of $Y$. For bounded $r$, the worst absolute error tends to zero exactly when $Y=X^{o(1)}$. Sufficiency for unrestricted moduli at this last scale remains open in this draft.
 
-Use `make paper` to compile the declared sources. For a quick TeX-only build,
-run `(cd paper && latexmk -pdf -outdir=../build main.tex)`.
+[Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 
-For each `[[claim]]`, describe the result and the precise scope of the proof.
-Use `prose` for a written argument or `computational` for an experiment.
-Document computations in [the reproduction notes](verification/README.md).
-If all results fall into these categories, remove the sample declaration
-and leave [lean/Paper.lean](lean/Paper.lean) empty. Verification skips Lean.
+The main estimate has a written proof. The earlier Lean range theorem requires `ProjectionInput` and `WaveInput`. The inventory lists independent formal results and finite checks separately.
 
-For `checked` or `conditional` results, list the qualified Lean names in
-`declarations`. Add `assumptions` for any conditional result. Install elan,
-keep the toolchain and Lake manifest pinned, and run `(cd lean && lake build)`
-to check Lean independently. The included example uses only Std. Inspect
-the types and axioms reported by `make verify` against the manuscript.
+## Build
 
-For a generated manuscript, add the generator and its consistency check to
-the Makefile. For example, a paper using `lean-to-latex-html` can generate
-`paper/main.tex` from an annotated Lean source. Review and commit generated
-sources before running a release. The packaging commands use the files
-listed in `publication.toml`.
+Install GNU Make, Python 3.12, pdfLaTeX (including AMS, Latin Modern, mathtools, geometry, microtype, xcolor and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9).
 
-## Prepare a release
+```sh
+uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@50e8233d83cbbc036c02cfafa91309887499b0d9'
+make cache
+make paper
+make verify
+make arxiv
+make hexagon
+```
 
-Install [math-publish](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9)
-and pdfLaTeX. Run `make` to build the paper and check the declared claims.
-Review the source list when adding sections, figures or bibliography inputs.
-
-| Command | Local output |
-| --- | --- |
-| `make verify` | `build/coverage.json` |
-| `make arxiv` | `build/arxiv.zip` |
-| `make hexagon` | `build/hexagon.zip` |
-| `make release` | Both archives and `build/release.json` at a clean commit |
-| `make plan` | Local Hexagon metadata and fingerprint after reviewing declarations |
-
-## Submit or revise
-
-Review [the deposit terms](https://hexagonmath.org/about). Describe the
-contributions in [provenance](provenance/README.md) and complete the text
-origin, human understanding, rights, citations and license fields for
-this version. Use the paper or per-version comments for a GitHub link to
-a specific public proof commit. A link to a private checkout will not
-help a reader. Record the commit containing the proof before linking it
-from the final manuscript.
-
-After local review, follow the [authenticated steps](https://github.com/nate-math/math-publish#hexagon)
-from a trusted checkout. Use `math-publish hexagon preview` for a new work
-and `math-publish hexagon revise` for a later version. Inspect the remote
-preview and declarations with `math-publish hexagon review`. Only the
-separate `submit` command sends a draft for moderation. Keep submission
-credentials and private receipts out of Git. Tag the submitted commit
-once the public version is known and record the correspondence in
-`CHANGELOG.md`.
+Edit the TeX directly. `make check` runs the computations. `make verify` also builds and audits the declared Lean proofs. `make release` checks a clean revision and builds both local archives. The arXiv archive contains the TeX only. The Hexagon archive includes the scripts. No command above submits the paper. Author declarations and licensing remain open for review.
