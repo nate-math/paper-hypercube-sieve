@@ -36,7 +36,13 @@ distance at least $j/T^2$. The absolute off-diagonal row sums
 are $O(T^4\sum_{j\ge1}j^{-2}/H)=O(T^2)$.
 Using $2|ab|\le |a|^2+|b|^2$ on the coefficients and Parseval,
 the weighted sum of $|P|^2$ is $(X+O(T^2))\|P\|_2^2$.
-The two weights give the result after division by $X$.
+For an explicit constant put $H=\lceil T^2\rceil$.
+In each direction scale the positive distances by $H$, writing
+$t=Hu$. The scaled distances on a half-circle start at least at
+one and differ by at least one. Since
+$1/(4t^2)\le 1/t-1/(t+1)$, each direction contributes at most
+$H$ to the row sum. With the change in mass of at most $H$,
+this proves the assertion with $3H/X$ in place of the implicit bound.
 \end{proof}
 
 For a linear average one can save another factor of $\sqrt T$.
@@ -146,7 +152,18 @@ Lemma~\ref{lem:spacing} controls the centered square, and
  |p_I-p|\ll DF(p+2e)+D(pF+2e)+(1+D)e
           \ll DpF+(1+D)e.
 \]
-This proves \eqref{eq:comparison}. The small quantity $e$ enters
+In fact, writing $D_0=3\lceil T^2\rceil/X$, the finite bound is
+\begin{equation}\label{eq:finite}
+  |p_I-p|\le 3D_0 pF+(2+8D_0)\,2B^2 K_\beta pR.
+\end{equation}
+To check constants, apply the same reciprocal sum to the row at
+frequency zero, where the scaled distances start at $H/T\ge T$.
+The sum of squared geometric sums on the nonzero frequencies is
+at most $2H^2/T$. Thus $|\E_I W-p|\le D_0\|W\|_2^2$, using
+$\|W\|_2^2\ge1/T$. Also $e\le2B^2 K_\beta pR$ and both means
+of $(U-W)^2$ lie in $[0,2(1+D_0)e]$. Substitution in
+\eqref{eq:center} gives \eqref{eq:finite} and hence
+\eqref{eq:comparison}. The small quantity $e$ enters
 to the first power because the remainder in \eqref{eq:center} is
 already a square.
 \end{proof}

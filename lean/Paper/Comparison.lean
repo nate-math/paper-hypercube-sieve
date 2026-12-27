@@ -72,28 +72,31 @@ theorem Witness.mean_charge (h : Witness U W P Z) (s : Finset α) :
 
 /-- Comparison of two samples. The three spacing inequalities are needed
 only for W and two nonnegative quadratic polynomials. -/
-theorem squareComparison (h : Witness U W P Z) (hs : s.Nonempty) (ht : t.Nonempty)
+theorem squareComparisonMap {κ : Type*} {t : Finset κ} (a : κ → α)
+    (h : Witness U W P Z) (hs : s.Nonempty) (ht : t.Nonempty)
     (hp : (𝔼 x ∈ s, U x) = p) (hw : (𝔼 x ∈ s, W x) = p)
     (hd : 0 ≤ D)
-    (linear : |(𝔼 x ∈ t, W x) - p| ≤ D * (𝔼 x ∈ s, (W x)^2))
-    (square : |(𝔼 x ∈ t, (W x - p)^2) - (𝔼 x ∈ s, (W x - p)^2)| ≤
+    (linear : |(𝔼 x ∈ t, W (a x)) - p| ≤ D * (𝔼 x ∈ s, (W x)^2))
+    (square : |(𝔼 x ∈ t, (W (a x) - p)^2) - (𝔼 x ∈ s, (W x - p)^2)| ≤
       D * (𝔼 x ∈ s, (W x - p)^2))
-    (boundary : (𝔼 x ∈ t, budget W P Z x) ≤ (1+D) * (𝔼 x ∈ s, budget W P Z x)) :
-    |(𝔼 x ∈ t, U x) - p| ≤
+    (boundary : (𝔼 x ∈ t, budget W P Z (a x)) ≤ (1+D) * (𝔼 x ∈ s, budget W P Z x)) :
+    |(𝔼 x ∈ t, U (a x)) - p| ≤
       3 * D * (p * (1-p)) + (2 + 8 * D) * (𝔼 x ∈ s, budget W P Z x) := by
+  have hm : Witness (fun x => U (a x)) (fun x => W (a x))
+      (fun x => P (a x)) (fun x => Z (a x)) := fun x => h (a x)
   have h0 : 0 ≤ p := hp ▸ expect_nonneg fun x _ => by
     rcases h x with ⟨a,_⟩ | ⟨a,_⟩ <;> simp [a]
   have h1 : p ≤ 1 := hp ▸ expect_le hs fun x _ => by
     rcases h x with ⟨a,_⟩ | ⟨a,_⟩ <;> simp [a]
   let e := 𝔼 x ∈ s, budget W P Z x
   let r := 𝔼 x ∈ s, (U x - W x)^2
-  let r' := 𝔼 x ∈ t, (U x - W x)^2
+  let r' := 𝔼 x ∈ t, (U (a x) - W (a x))^2
   have he : 0 ≤ e := expect_nonneg fun _ _ => by unfold budget; positivity
   have hr : 0 ≤ r := expect_nonneg fun _ _ => sq_nonneg _
   have hr' : 0 ≤ r' := expect_nonneg fun _ _ => sq_nonneg _
   have hu : r ≤ 2 * e := h.mean_charge s
   have hu' : r' ≤ 2 * ((1+D) * e) :=
-    (h.mean_charge t).trans (mul_le_mul_of_nonneg_left boundary (by norm_num))
+    (hm.mean_charge t).trans (mul_le_mul_of_nonneg_left boundary (by norm_num))
   have error : |r' - r| ≤ 2 * ((1+D) * e) :=
     abs_le.mpr ⟨by linarith [mul_nonneg hd he], by linarith⟩
   have mass : (𝔼 x ∈ s, (W x)^2) = p + r := by
@@ -106,10 +109,10 @@ theorem squareComparison (h : Witness U W P Z) (hs : s.Nonempty) (ht : t.Nonempt
     rw [hp, hw] at hz
     unfold r
     linarith
-  have iden : (𝔼 x ∈ t, U x) - p =
-      2 * (1-p) * ((𝔼 x ∈ t, W x) - p) -
-      ((𝔼 x ∈ t, (W x - p)^2) - (𝔼 x ∈ s, (W x - p)^2)) + (r' - r) := by
-    rw [h.center ht p, var]
+  have iden : (𝔼 x ∈ t, U (a x)) - p =
+      2 * (1-p) * ((𝔼 x ∈ t, W (a x)) - p) -
+      ((𝔼 x ∈ t, (W (a x) - p)^2) - (𝔼 x ∈ s, (W x - p)^2)) + (r' - r) := by
+    rw [hm.center ht p, var]
     unfold r'
     ring
   have hlin := mul_le_mul_of_nonneg_left linear
@@ -122,5 +125,18 @@ theorem squareComparison (h : Witness U W P Z) (hs : s.Nonempty) (ht : t.Nonempt
   rw [mass, var]
   change _ ≤ 3 * D * (p * (1-p)) + (2 + 8 * D) * e
   linarith [mul_le_mul_of_nonneg_left hu hd, mul_nonneg (mul_nonneg hd h0) hr]
+
+/-- Comparison of two samples. The three spacing inequalities are needed
+only for W and two nonnegative quadratic polynomials. -/
+theorem squareComparison (h : Witness U W P Z) (hs : s.Nonempty) (ht : t.Nonempty)
+    (hp : (𝔼 x ∈ s, U x) = p) (hw : (𝔼 x ∈ s, W x) = p)
+    (hd : 0 ≤ D)
+    (linear : |(𝔼 x ∈ t, W x) - p| ≤ D * (𝔼 x ∈ s, (W x)^2))
+    (square : |(𝔼 x ∈ t, (W x - p)^2) - (𝔼 x ∈ s, (W x - p)^2)| ≤
+      D * (𝔼 x ∈ s, (W x - p)^2))
+    (boundary : (𝔼 x ∈ t, budget W P Z x) ≤ (1+D) * (𝔼 x ∈ s, budget W P Z x)) :
+    |(𝔼 x ∈ t, U x) - p| ≤
+      3 * D * (p * (1-p)) + (2 + 8 * D) * (𝔼 x ∈ s, budget W P Z x) :=
+  squareComparisonMap id h hs ht hp hw hd linear square boundary
 
 end HypercubeSieve

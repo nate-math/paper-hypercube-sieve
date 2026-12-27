@@ -45,7 +45,13 @@ declarations = ["HypercubeSieve.Cutoff.kernel_left", "HypercubeSieve.Cutoff.kern
 
 [[claim]]
 result = "Spacing and arithmetic realization of the squared-error comparison"
-scope = "From a factored cutoff to the two-sided relative hit bound, including the sharp cutoff corollary"
+scope = "Intervals at any start and of any positive length. An explicit spacing loss 3 ceil(T²)/X, the arithmetic support and witness identities, the squared polynomial envelope, general comparison and a fully instantiated smooth cutoff estimate. The exponent selection is separate."
+status = "checked"
+declarations = ["HypercubeSieve.Cyclic.on_progression", "HypercubeSieve.Cyclic.op_constant", "HypercubeSieve.Resolution.witness", "HypercubeSieve.Resolution.envelope", "HypercubeSieve.Spacing.square", "HypercubeSieve.Spacing.linear_square", "HypercubeSieve.Resolution.compare", "HypercubeSieve.System.smooth_compare"]
+
+[[claim]]
+result = "Sharp cutoff for short lists"
+scope = "Dependence on the number of distinct moduli at a free cutoff"
 status = "prose"
 
 [[claim]]

@@ -36,3 +36,8 @@
 ## Smooth cutoff
 
 - Proved the factorization in Lean using harmonic running averages, a telescoping identity on chains, and the exact logarithm of the restricted character order. Simplified the weights to depend on the row scale alone. The normalized column norm is at most two under the sufficient condition $32 H_r^2\log Y\le\delta^2\log Q$.
+
+## Finite interval comparison
+
+- Proved the restriction and support properties, polynomial estimates and elementary spacing bounds in Lean. The comparison allows repeated residues in a sample, so intervals may exceed the period. Added the explicit finite estimate to the paper.
+- Proved the arithmetic estimate with the smooth factors directly, independently of the two earlier range inputs.
