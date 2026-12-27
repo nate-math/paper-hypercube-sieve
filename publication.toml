@@ -4,8 +4,9 @@ sources = [
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex",
   "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
+  "sections/coprime.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py"]
 
 [lean]
 module = "Paper"
@@ -91,6 +92,16 @@ scope = "Weighted component moment for product measures, pointwise sandwich boun
 status = "prose"
 
 [[claim]]
+result = "Sharper coprime sieve"
+scope = "For pairwise coprime moduli and for systems of prime powers, any discrepancy rate below log φ. Exponentially small relative error for survivors when −log F ≤ (1/2−ε)ρ."
+status = "prose"
+
+[[claim]]
+result = "Sharp rate for independent marginals up to order k"
+scope = "For arbitrary Bernoulli marginals the gap at no hits is at most a polynomial in k times φ^(−k) times the independent hit probability. Both signs attained up to polynomial factors by k-wise independent laws. Sharpness on integer intervals is open."
+status = "prose"
+
+[[claim]]
 result = "Examples and finite identities"
 scope = "Counts modulo 30 and 77, digit bounds and both cycle equations for 17k+8, first-hit sum, period and thinning identity"
 status = "checked"
@@ -110,7 +121,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product sandwiches, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product sandwiches, paired-root sandwiches, signed moment perturbations, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]
@@ -126,8 +137,8 @@ sponsorName = "Nathan M. Nichols"
 license = ""
 authorshipMode = ""
 humanUnderstanding = ""
-provenance = "Developed with assistance from ChatGPT (OpenAI) in mathematical arguments, writing, computations and Lean. Formal verification is partial. The paper records its scope."
-aiSystems = ["ChatGPT (OpenAI)"]
+provenance = "Developed with assistance from ChatGPT and Codex (OpenAI) in mathematical arguments, writing, computations and Lean. Formal verification is partial. The paper records its scope."
+aiSystems = ["ChatGPT (OpenAI)", "Codex (OpenAI)"]
 comments = ""
 formalizations = []
 correctnessConfirmed = false

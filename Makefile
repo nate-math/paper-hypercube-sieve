@@ -32,5 +32,6 @@ check:
 	python3 paper/anc/check_sieve_harmonics.py
 	python3 paper/anc/profile.py
 	python3 paper/anc/products.py
+	python3 paper/anc/coprime.py
 
 verify release: check

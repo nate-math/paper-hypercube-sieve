@@ -57,3 +57,8 @@
 
 - Proved both all-powers equivalences, the divergence results, positive lower limits and the bounded-rank criterion in Lean for the actual suprema.
 - Replaced the old conditional range argument with the same integer-window conclusion without either mathematical input. Retained the elementary definitions and examples in Tests.lean. The complete migration remains available at `b620764`.
+
+### Coprime systems and limited independence
+
+- Proved a uniform estimate for the probability of no successes under limited independence. The golden ratio gives the sharp exponential rate for both signs, up to polynomial factors. Added exact finite tests of the polynomial and moment arguments.
+- Transferred the bound to pairwise coprime tests and systems of prime powers, with relative error for rare survivors down to the stated half-logarithmic threshold. No claim of optimality on integer intervals is made.

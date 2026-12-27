@@ -10,6 +10,8 @@ The error is relative to the hits and additive for the survivors. The paper give
 
 The same method gives explicit polynomial sandwiches for width-$w$ DNF formulas. For fixed relative error, $O(w\log^2(2w))$-wise uniformity suffices regardless of the number of terms. See [bounded independence](paper/sections/products.tex).
 
+For [coprime tests](paper/sections/coprime.tex), including every system of prime powers after grouping, the paper proves every rate below the logarithm of the golden ratio. The corresponding rate under limited independence is sharp. The best rate on integer intervals remains open.
+
 [Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 
 Lean checks the interval theorem and its fixed-power corollary, from residue sets to the exponential rate. [Sieve.lean](lean/Paper/Sieve.lean) states the bounds for arbitrary integer starts and common periods. The [range theorem](lean/Paper/Range.lean) and the [bounded-rank criterion](lean/Paper/Subpower.lean) are also proved. The new proofs construct the arithmetic estimates and obstructing prime systems directly. The inventory lists independent formal results and finite checks separately.
