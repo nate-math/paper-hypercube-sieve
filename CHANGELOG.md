@@ -24,20 +24,20 @@
 - Generalized the restriction estimate to arbitrary acceptance sets and bit weights with a multiplicative budget. Formalized the complete face-sum inequality in Lean, including the construction of the first accepting index, the recursion and both factors in the cost of a failure.
 - Replaced the block-size limit with one independent additive shift per prime-power level. Retained the equivalent digit-tree argument. Added an exact comparison on the same systems.
 
-## Fourier order in Lean
+### Fourier order in Lean
 
 - Proved cyclic Fourier inversion and Parseval, the exact average of mixed differences, the divisibility and logarithmic cost identities, the first-hit moment and the squared spectral tail. The proof handles arbitrary periodic tests and complex Hilbert-space labels.
 
-## Bounded independence
+### Bounded independence
 
 - Constructed upper and lower polynomials for width-limited unions of events under arbitrary finite product laws. On uniform bits parity substitution doubles the moment exponent. For DNF formulas with fixed error the sufficient independence order is now logarithmic in size times the square of its iterated logarithm.
 - Added pointwise exact checks of the polynomials, a parity lower bound, comparisons with the statements of Razborov, Tal and Alekseev et al., and the additional sources to both archive manifests.
 
-## Smooth cutoff
+### Smooth cutoff
 
 - Proved the factorization in Lean using harmonic running averages, a telescoping identity on chains, and the exact logarithm of the restricted character order. Simplified the weights to depend on the row scale alone. The normalized column norm is at most two under the sufficient condition $32 H_r^2\log Y\le\delta^2\log Q$.
 
-## Finite interval comparison
+### Finite interval comparison
 
 - Proved the restriction and support properties, polynomial estimates and elementary spacing bounds in Lean. The comparison allows repeated residues in a sample, so intervals may exceed the period. Added the explicit finite estimate to the paper.
 - Proved the arithmetic estimate with the smooth factors directly, independently of the two earlier range inputs.
@@ -52,3 +52,8 @@
 
 - Replaced the phase choice in the two-sign proof with a bound by the two extremes. Proved the exact CRT factorization and the corresponding estimates on actual integer windows in Lean.
 - Extended the elementary prime construction to $Y\ge(3/2)\log X$ with the same asymptotic factor count. Formalized the selection using Chebyshev estimates. The optional prime number theorem variant is in prose.
+
+### Unconditional range theorem
+
+- Proved both all-powers equivalences, the divergence results, positive lower limits and the bounded-rank criterion in Lean for the actual suprema.
+- Replaced the old conditional range argument with the same integer-window conclusion without either mathematical input. Retained the elementary definitions and examples in Tests.lean. The complete migration remains available at `b620764`.

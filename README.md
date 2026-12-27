@@ -12,7 +12,7 @@ The same method gives explicit polynomial sandwiches for width-$w$ DNF formulas.
 
 [Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 
-Lean checks the interval theorem and its fixed-power corollary, from residue sets to the exponential rate. [Sieve.lean](lean/Paper/Sieve.lean) states the bounds for arbitrary integer starts and common periods. The earlier Lean range theorem requires `ProjectionInput` and `WaveInput`. The inventory lists independent formal results and finite checks separately.
+Lean checks the interval theorem and its fixed-power corollary, from residue sets to the exponential rate. [Sieve.lean](lean/Paper/Sieve.lean) states the bounds for arbitrary integer starts and common periods. The [range theorem](lean/Paper/Range.lean) and the [bounded-rank criterion](lean/Paper/Subpower.lean) are also proved. The new proofs construct the arithmetic estimates and obstructing prime systems directly. The inventory lists independent formal results and finite checks separately.
 
 ## Build
 

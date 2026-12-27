@@ -12,12 +12,16 @@ Run `make check` with Python 3.12 and assertions enabled, or run the five script
 
 Use elan with the committed toolchain and Lake manifest. Mathlib v4.36.0 resolves to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Run `make cache` on a fresh checkout, then `make verify`. For Lean alone run `(cd lean && lake build)`. Compare [publication.toml](../publication.toml) with the types and dependencies in `build/lean-audit.txt` and the inventory in `build/coverage.json`.
 
-[Range.lean](../lean/Paper/Range.lean) contains the earlier argument. The sequence-level theorem `ProgressionSieve.intervalRange` quantifies over integer starts and arbitrary forbidden sets grouped by modulus. Its two explicit inputs remain unproved.
+The new [Range.lean](../lean/Paper/Range.lean) proves the original integer-window statement `ProgressionSieve.intervalRange` with just a scale sequence and a Boolean flag for prime-only lists. It uses the same definition of a gap as the migration. [Tests.lean](../lean/Paper/Tests.lean) retains the earlier elementary definitions and examples.
 
-1. `ProjectionInput` gives uniform data at every allowed cutoff for both sides of the old comparison. In particular, `Encoded` requires restriction estimates and a limit. `Blocks` requires the covariance expansion and an orthogonal extraction. The data also contain estimates connecting the abstract masses to actual errors and interval means.
-2. `WaveInput` gives actual prime systems and waves at the necessary scales. Their centered values, correlation and local lower bounds are part of the data. [Factors.lean](../lean/Paper/Factors.lean) proves sine inequalities separately.
+### What happened to the conditional proof?
 
-These hypotheses are theorem arguments. An axiom report cannot discharge them. This earlier proof does not supply the new weighted restriction lemma, cutoff, squared comparison or improved rate. The inventory distinguishes independent checked subresults from the conditional implication.
+The migration commit `b620764` records the old proof. The only use of its mathematical framework in the new proof is through elementary definitions and independently proved identities. Two old inputs deserve particular attention when comparing the versions.
+
+1. `ProjectionInput` supplied uniform data at every allowed cutoff for both sides of the comparison. In particular, `Encoded` required restriction estimates and a limit. `Blocks` required the covariance expansion and an orthogonal extraction. The data also contained estimates connecting the abstract masses to actual errors and interval means.
+2. `WaveInput` supplied prime systems and waves at the necessary scales. Their centered values, correlation and local lower bounds were part of the data.
+
+Those inputs were theorem arguments, invisible to the list of foundational axioms. The current proof bypasses both interfaces. The old conditional implication remains in Git history. To inspect it, use `git show b620764:lean/Paper/Range.lean`.
 
 ## Centered comparison
 
@@ -66,3 +70,9 @@ Start with [Sieve.lean](../lean/Paper/Sieve.lean). The four statements use ordin
 [Box.lean](../lean/Paper/Box.lean) proves bijectivity of the CRT coordinates. [ProductWave.lean](../lean/Paper/ProductWave.lean) gives an equality of complex numbers at every frequency, with the sign convention chosen to give a positive phase on the right. [First.lean](../lean/Paper/First.lean) connects the elementary sine inequalities to actual geometric sums. [Oscillation.lean](../lean/Paper/Oscillation.lean) transfers Fourier coefficients to translated interval averages and bounds each nonzero-frequency magnitude by both signed extremes.
 
 [Residues.lean](../lean/Paper/Residues.lean) constructs lists with one test per integer modulus up to m, using the empty forbidden set for each unused modulus. The comparison uses the period m factorial and arbitrary integer starts. [Delta.lean](../lean/Paper/Delta.lean) takes the supremum over these grouped systems and all starts. Inserting zero has no effect for any of the families considered. [Primes.lean](../lean/Paper/Primes.lean), [Length.lean](../lean/Paper/Length.lean) and [Lower.lean](../lean/Paper/Lower.lean) choose the primes and prove the exponential lower estimates. The proof uses Mathlib’s bounds on Chebyshev functions and requires no prime distribution hypothesis.
+
+## Range theorem
+
+[DeltaUpper.lean](../lean/Paper/DeltaUpper.lean) takes suprema of the uniform upper bounds, including the initial range at fixed rank. [Boundary.lean](../lean/Paper/Boundary.lean) treats any sequence of lengths tending to infinity with moduli bounds between two and the interval length. It proves the lower obstruction at every index sufficiently far out where the square-root boundary is reached, with coefficient log π. This allows oscillating sequences.
+
+[AllPowers.lean](../lean/Paper/AllPowers.lean) proves the equivalences using Mathlib’s large-O and little-o relations. The divergence statements mean convergence to positive infinity. [Subpower.lean](../lean/Paper/Subpower.lean) proves an explicit obstruction with $\lfloor1/\delta\rfloor+1$ factors and deduces the two positive lower limits and the exact vanishing criterion at bounded rank. The statement `necessary_all` is one direction of the unrestricted question.

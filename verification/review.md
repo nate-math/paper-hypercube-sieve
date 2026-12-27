@@ -16,7 +16,7 @@ This is an AI-assisted reconstruction of the arguments in the migration at `b620
 
 The cutoff lower bounds for uniform matrix factorizations allow the masks to depend on the rows. The related maximal lower bounds still use arbitrary test functions even when only genuine hits are allowed. On a witnessing class the smoothed union itself equals one. Thus those constructions do not supply counterexamples to the unrestricted discrepancy conjecture. An exponential multiplier without compact support has no finite order bound to which the interval spacing argument applies. Truncating it in the original order can separate frequencies that must cancel on a witnessing class.
 
-The original range proof in Lean uses the two additional mathematical inputs described in [the verification notes](README.md). The printed theorems and the manuscript have different scopes. See [the claim inventory](../publication.toml) for their current status.
+The original range proof in Lean uses the two additional mathematical inputs described in [the verification notes](README.md). The replacement constructs both upper and lower bounds and proves the same integer-window statement without those inputs. See [the claim inventory](../publication.toml) for their current status.
 
 ## New half-block profile
 

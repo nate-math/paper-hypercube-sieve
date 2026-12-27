@@ -24,8 +24,9 @@ declarations = ["HypercubeSieve.fixed_power", "HypercubeSieve.sieve_power"]
 
 [[claim]]
 result = "Range of the sieve"
-scope = "All-powers equivalence, divergence above that range, fixed positive powers of X and bounded prime rank"
-status = "prose"
+scope = "X tending to infinity with 2 ≤ Y ≤ X. Supremum over all grouped residue sets and integer starts. All-powers equivalence for arbitrary systems and for prime moduli alone, divergence above that range, positive lower limits at fixed powers of X, and vanishing iff log Y = o(log X) for every fixed rank bound at least one. Includes the equivalent formulation quantifying over lists directly."
+status = "checked"
+declarations = ["HypercubeSieve.delta_power", "HypercubeSieve.delta_general", "HypercubeSieve.delta_rank", "ProgressionSieve.Scales.obstruction", "ProgressionSieve.Scales.power_limit", "ProgressionSieve.Scales.range_primes", "ProgressionSieve.Scales.range_all", "ProgressionSieve.Scales.divergence_primes", "ProgressionSieve.Scales.divergence", "ProgressionSieve.Scales.fixed_lower", "ProgressionSieve.Scales.positive_liminf_primes", "ProgressionSieve.Scales.positive_liminf", "ProgressionSieve.Scales.vanishing_rank", "ProgressionSieve.Scales.vanishing_primes", "ProgressionSieve.Scales.necessary_all", "ProgressionSieve.intervalRange"]
 
 [[claim]]
 result = "Weighted restriction lemma"
@@ -88,16 +89,6 @@ status = "prose"
 result = "Bounded independence and DNF sandwiching"
 scope = "Weighted component moment for product measures, pointwise sandwich bounds for arbitrary unions of width-w events and the size corollary, with a parity lower bound"
 status = "prose"
-
-[[claim]]
-result = "Earlier all-powers equivalence"
-scope = "Arbitrary integer starts and grouped tests on sequences of scales, either all moduli or only primes. Does not give the new exponential estimate."
-status = "conditional"
-declarations = ["ProgressionSieve.intervalRange"]
-assumptions = [
-  "ProjectionInput supplies UpperData and LowerData uniformly, including the restriction bound, tree covariance, orthogonality, block limits, spectral errors and spacing comparisons.",
-  "WaveInput supplies grouped prime tests, scale selection and a centered wave on actual gaps with the required correlation and factor estimates.",
-]
 
 [[claim]]
 result = "Examples and finite identities"

@@ -21,3 +21,5 @@ Codex contributed the centered two-sample estimate, the interval weight argument
 The finite-product and bounded-independence application, parity substitution, explicit sandwiching polynomials and their computational checks were developed by Codex in the publication repository. The author has not yet reviewed the novelty assessment.
 
 The uniform upper bounds in the new Lean development were derived directly from the arithmetic comparison. They use the elementary definitions of integer tests and averages in the earlier development. Neither of its two conditional analytic inputs enters the proof.
+
+Codex formalized the prime half-block systems, replaced the two-sign weighting argument with a direct bound by the extremes, and proved prime selection using elementary Chebyshev estimates. It used those systems and the new upper estimates to prove the sequence-level range and the bounded-rank criterion. The earlier conditional proof is preserved in the migration and in all revisions through `8c604d3`.

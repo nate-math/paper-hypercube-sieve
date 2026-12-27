@@ -1,7 +1,7 @@
 module
 
 public import Paper.Powers
-public import Paper.Range
+public import Paper.Tests
 
 /-!
 # From lists of residue sets to the cyclic theorem
