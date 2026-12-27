@@ -12,7 +12,7 @@ The same method gives explicit polynomial sandwiches for width-$w$ DNF formulas.
 
 [Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 
-Lean checks the weighted decision-list estimate, the Fourier moment and its squared tail bound, the smooth cutoff factorization and the full finite interval estimate at any admissible cutoff. The asymptotic choice of parameters is given in the article. The earlier Lean range theorem requires `ProjectionInput` and `WaveInput`. The inventory lists independent formal results and finite checks separately.
+Lean checks the interval theorem and its fixed-power corollary, from residue sets to the exponential rate. [Sieve.lean](lean/Paper/Sieve.lean) states the bounds for arbitrary integer starts and common periods. The earlier Lean range theorem requires `ProjectionInput` and `WaveInput`. The inventory lists independent formal results and finite checks separately.
 
 ## Build
 

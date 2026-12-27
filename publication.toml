@@ -11,9 +11,16 @@ ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics
 module = "Paper"
 
 [[claim]]
-result = "Interval comparison and fixed powers"
-scope = "Every test list on an integer interval, with the harmonic threshold and any rate below β*/2"
-status = "prose"
+result = "Interval comparison"
+scope = "Every finite list of positive integer moduli and sets of forbidden residues, every positive common period and every integer start. The constant precedes all system data. Includes the certified bracket for β*, the harmonic threshold for every 0 < γ < β*/2, the rate 0.148 and the unrestricted log-log threshold. The bound is relative to the proportion hit."
+status = "checked"
+declarations = ["HypercubeSieve.betaStar_bounds", "HypercubeSieve.betaStar_eq", "HypercubeSieve.good_iff", "HypercubeSieve.System.period_compare", "HypercubeSieve.interval", "ProgressionSieve.miss_gap", "HypercubeSieve.sieve", "HypercubeSieve.sieve148", "HypercubeSieve.sieve_general"]
+
+[[claim]]
+result = "Fixed powers"
+scope = "For A > 0 and 0 < c < sqrt(β*/(2A)), uniformly for log Y ≤ c sqrt(log X). Includes arbitrary systems, all common periods, repeated tests, empty unions and bounded Y."
+status = "checked"
+declarations = ["HypercubeSieve.fixed_power", "HypercubeSieve.sieve_power"]
 
 [[claim]]
 result = "Range of the sieve"
@@ -51,8 +58,9 @@ declarations = ["HypercubeSieve.Cyclic.on_progression", "HypercubeSieve.Cyclic.o
 
 [[claim]]
 result = "Sharp cutoff for short lists"
-scope = "Dependence on the number of distinct moduli at a free cutoff"
-status = "prose"
+scope = "Any Q ≥ 1. The explicit estimate charges the cardinality of the image of the modulus list, allowing repetitions and with no threshold on ρ."
+status = "checked"
+declarations = ["HypercubeSieve.Resolution.sharp", "HypercubeSieve.System.sharp_compare"]
 
 [[claim]]
 result = "Abstract centered squared-error comparison"

@@ -7,3 +7,5 @@ public import Paper.Decision
 public import Paper.Moment
 public import Paper.Resolution
 public import Paper.Finite
+public import Paper.Sieve
+public import Paper.Sharp

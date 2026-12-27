@@ -41,3 +41,9 @@
 
 - Proved the restriction and support properties, polynomial estimates and elementary spacing bounds in Lean. The comparison allows repeated residues in a sample, so intervals may exceed the period. Added the explicit finite estimate to the paper.
 - Proved the arithmetic estimate with the smooth factors directly, independently of the two earlier range inputs.
+
+### Uniform interval theorem in Lean
+
+- Proved the exponential estimate for every rate below half the bracketed threshold, including 0.148, and deduced the unrestricted sufficient condition and fixed-power corollary. The same constant works for all starts, test lists, ranks and scales.
+- Connected finite sets of forbidden residues to the cyclic estimates, including negative starts, arbitrary positive common periods and unused moduli.
+- Checked the separate free-cutoff bound in Lean, charging only distinct moduli.
