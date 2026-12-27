@@ -21,9 +21,9 @@ subject = ""
 mscCodes = []
 crossListSubjects = []
 tags = []
-authors = [{name = "Nathan Myles Nichols" }]
+authors = [{name = "Nathan M. Nichols" }]
 submittingContributorIndex = 0
-sponsorName = "Nathan Myles Nichols"
+sponsorName = "Nathan M. Nichols"
 license = ""
 # Text origin options are human, mixed and no-human-author-claimed.
 authorshipMode = ""

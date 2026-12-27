@@ -1,6 +1,6 @@
 # Paper Hypercube Sieve
 
-Nathan Myles Nichols
+Nathan M. Nichols
 
 Replace the example with a precise statement of the result, its hypotheses
 and the limits of the verification. Add a link to each public version in
