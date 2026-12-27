@@ -1,0 +1,26 @@
+\documentclass[11pt,oneside,reqno]{amsart}
+\usepackage{amssymb,mathtools}
+\usepackage[letterpaper,left=1in,right=1.45in,marginparwidth=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Paper Hypercube Sieve}
+\author{Nathan Myles Nichols}
+\date{}
+\begin{document}
+\begin{abstract}
+We count the cells of a square by adding a row and a column at each step.
+\end{abstract}
+\maketitle
+\begin{theorem}
+For every natural number \(n\),
+\[
+  \sum_{j=0}^{n-1} (2j+1) = n^2.
+\]
+\end{theorem}
+\begin{proof}
+At \(n=0\) the sum is empty. To pass from \(n\) to \(n+1\),
+add a row of \(n\) cells, a column of \(n\) cells and one corner.
+The increase is \(2n+1\), as required.
+\end{proof}
+\input{references}
+\end{document}

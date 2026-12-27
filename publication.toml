@@ -1,0 +1,41 @@
+[paper]
+sources = ["main.tex", "references.tex"]
+ancillary = []
+
+[lean]
+module = "Paper"
+
+# Replace this example with the claims in your manuscript.
+# Use prose or computational for claims without a Lean proof.
+# Conditional claims also need assumptions = ["Unproved lemma"].
+[[claim]]
+result = "Sum of the first n odd numbers"
+scope = "All natural numbers n"
+status = "checked"
+declarations = ["oddSum_square"]
+
+[hexagon]
+title = "Paper Hypercube Sieve"
+abstract = ""
+subject = ""
+mscCodes = []
+crossListSubjects = []
+tags = []
+authors = [{name = "Nathan Myles Nichols" }]
+submittingContributorIndex = 0
+sponsorName = "Nathan Myles Nichols"
+license = ""
+# Text origin options are human, mixed and no-human-author-claimed.
+authorshipMode = ""
+# Set all, some or none based on what a human has checked and understood.
+humanUnderstanding = ""
+provenance = ""
+aiSystems = []
+# Record changes and the version-specific proof URL here.
+comments = ""
+formalizations = []
+# Review afresh before each submission.
+correctnessConfirmed = false
+communityInterestConfirmed = false
+citationsConfirmed = false
+rightsConfirmed = false

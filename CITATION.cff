@@ -1,0 +1,5 @@
+cff-version: 1.2.0
+message: "Please cite the paper version corresponding to this release."
+title: "Paper Hypercube Sieve"
+authors:
+  - name: "Nathan Myles Nichols"

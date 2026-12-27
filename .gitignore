@@ -1,0 +1,11 @@
+/build/
+/.math-publish/
+/lean/.lake/
+__pycache__/
+.env
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*~

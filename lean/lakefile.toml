@@ -1,0 +1,6 @@
+name = "publication"
+version = "0.1.0"
+defaultTargets = ["Paper"]
+
+[[lean_lib]]
+name = "Paper"

@@ -1,0 +1,75 @@
+name: Check publications
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.repository.private && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: nate-k3s
+    timeout-minutes: 15
+    outputs:
+      lean: ${{ steps.claims.outputs.lean }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check source list and coverage metadata
+        id: claims
+        run: |
+          uv run --no-project --python 3.12 python - <<'PY'
+          from pathlib import Path
+          import os
+          import tomllib
+          doc = tomllib.loads(Path("publication.toml").read_text())
+          assert "mode" not in doc["paper"]
+          assert "main.tex" in doc["paper"]["sources"]
+          for path in doc["paper"]["sources"] + doc["paper"].get("ancillary", []):
+              p = Path("paper") / path
+              assert p.resolve().is_relative_to(Path("paper").resolve()) and p.is_file(), path
+          needs_lean = False
+          for claim in doc.get("claim", []):
+              assert claim["result"].strip() and claim["scope"].strip()
+              assert claim["status"] in {"prose", "computational", "checked", "conditional"}
+              if claim["status"] in {"checked", "conditional"}:
+                  assert claim["declarations"] and doc["lean"]["module"]
+                  needs_lean = True
+              if claim["status"] == "conditional":
+                  assert claim["assumptions"]
+          if needs_lean:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  print("lean=yes", file=f)
+          PY
+      - name: Compile print edition when TeX is installed
+        run: |
+          if command -v pdflatex >/dev/null; then
+            cd paper
+            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          else
+            echo "::notice::No TeX on this runner. Verify the PDF with make release locally."
+          fi
+
+  lean:
+    needs: check
+    if: needs.check.outputs.lean == 'yes' && github.event.repository.private && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: nate-k3s
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '2'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install elan for the pinned Lean toolchain
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the Lean project
+        working-directory: lean
+        run: |
+          lake build
