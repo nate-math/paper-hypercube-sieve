@@ -20,10 +20,10 @@ Lean checks the interval theorem and its fixed-power corollary, from residue set
 
 ## Build
 
-Install GNU Make, Python 3.12, pdfLaTeX (including AMS, Latin Modern, mathtools, geometry, microtype, xcolor and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9).
+Install GNU Make, Python 3.12, pdfLaTeX (including AMS, Latin Modern, mathtools, geometry, microtype, xcolor and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/8ad962d56508da4eab8d3637ba36bd817cef2611).
 
 ```sh
-uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@50e8233d83cbbc036c02cfafa91309887499b0d9'
+uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@8ad962d56508da4eab8d3637ba36bd817cef2611'
 make cache
 make paper
 make verify
@@ -31,4 +31,4 @@ make arxiv
 make hexagon
 ```
 
-Edit the TeX directly. `make check` runs the computations. `make verify` also builds and audits the declared Lean proofs. `make release` checks a clean revision and builds both local archives. The arXiv archive contains the TeX only. The Hexagon archive includes the scripts. No command above submits the paper. Author declarations and licensing remain open for review.
+Edit the TeX directly. `make check` runs the computations. `make verify` also builds and audits the declared Lean proofs. `make release` checks a clean revision and builds both local archives. The arXiv archive contains the TeX only. The Hexagon archive includes the scripts and the pinned Lean project under `anc/lean/`. Extract it into an empty directory and follow the [rebuild instructions](verification/README.md). No command above submits the paper. Author declarations and licensing remain open for review.
