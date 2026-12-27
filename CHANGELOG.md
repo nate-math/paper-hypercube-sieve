@@ -13,3 +13,8 @@
 - Centered the comparison at the periodic hit probability. The two signs now follow from one identity. A direct estimate with translated upper and lower interval weights removes the logarithm from the spacing cost. The free-cutoff estimate has leading term \(T^2 pF/X\).
 - Checked the pointwise and centered identities and the finite two-sample inequality in Lean. Added a [mathematical review](verification/review.md) and the exact scope of the new proof.
 - Made the cache step usable on CI runners without Make. Added the finite checks to the manuscript job.
+
+### Half-block discrepancy profile
+
+- Proved a uniform approximation of \((X/M)(F_I-F)\) by its first harmonic with remainder \(O((3\pi)^{-k})\). The proof uses pairwise coprimality to control frequencies up to \(100^k\), then Parseval.
+- For every length through half a period the relative loss in the two-sided lower bound improves from \(O(k^{-2})\) to \(O(3^{-k})\). Large primes and half-period windows show the leading constant is sharp for this family. This does not establish the optimal rate among all systems.

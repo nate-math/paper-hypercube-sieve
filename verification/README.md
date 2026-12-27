@@ -1,10 +1,12 @@
 # Reproduction and scope
 
-Run `make check` with Python 3.12 and assertions enabled, or run the three scripts in [paper/anc](../paper/anc) directly. They use the standard library, fixed inputs and no external data. From an extracted Hexagon source archive use `python3 anc/first_hit.py`, `python3 anc/identities.py` and `python3 anc/check_sieve_harmonics.py`. These are consistency checks on finite examples.
+Run `make check` with Python 3.12 and assertions enabled, or run the four scripts in [paper/anc](../paper/anc) directly. They use the standard library, fixed inputs and no external data. From an extracted Hexagon source archive use `python3 anc/first_hit.py`, `python3 anc/identities.py` `python3 anc/check_sieve_harmonics.py` and `python3 anc/profile.py`. These are consistency checks on finite examples.
 
 - **first_hit.py** brackets the positive root between 0.296460 and 0.296461 by rational series bounds. The exhaustive three-bit run covers 6,859 ordered triples, 130,321 nonempty free sets with assignments, 72,096 histories and 16,416 multigroup cases. The six-bit sample gives 120, 79,800, 26,680 and 14,150 respectively. Expect 27,216 order restrictions, 600 divisor inequalities, 4,092 factored components and 25,200 intervals. The test mask is rational. The smooth norm estimate requires proof.
 - **identities.py** checks 15,552 tree labellings, 3,744 residue and cutoff pairs, both cycle identities and 1,906 system and length pairs for the two signs.
-- **check_sieve_harmonics.py** checks 823 window and degree pairs in nine hard-coded families with floating-point tolerances. The four displayed ratios round to 0.877885, 1.486128, 1.779006 and 1.971465.
+- **check_sieve_harmonics.py** checks 823 window and degree pairs in nine hard-coded families with floating-point tolerances. This checks the sine-weighted method of the migration draft. The four displayed ratios round to 0.877885, 1.486128, 1.779006 and 1.971465.
+
+- **profile.py** checks 424,224 windows from six systems for the new profile proof. It compares explicit survival counts to the first harmonic and the finite weighted Fourier tail. It also tests Parseval, the exceptional-divisor constraint and the monotonicity of both signed maxima under doubling. The largest residual and tail bound are diagnostic floating-point values. The asymptotic bound is proved in the paper.
 
 ## Lean
 

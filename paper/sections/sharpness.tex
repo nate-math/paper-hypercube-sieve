@@ -73,54 +73,87 @@ $1/M$ the odd integers contribute zero and the even integers
 contribute $\wh f(1/M)/2$. The same interval argument gives both
 signs with lower bound $1/\pi^{k+1}$.
 
-\subsection{Using several harmonics}
-The same half-block tests yield nearly twice the guaranteed error
-as $k$ grows. For clarity let $D_0=\min(\max G,-\min G)$, with
-both extrema taken over $a\bmod M$.
+\subsection{The shape of the discrepancy}
+In the example above the first frequency actually predicts the
+error on every window of length comparable to the period. This
+gives the sharp leading constant in a uniform two-sided bound for
+this family. Write $G_X(a)=F_{[a,a+X)}-F$ and
+\[
+ C_X=\wh f(1/M)\,\frac1M\sum_{j=0}^{X-1}\ee(j/M).
+\]
 
 \begin{proposition}\label{prop:harmonics}
-For the system in Proposition~\ref{prop:one-frequency}, uniformly
-in the pairwise coprime moduli and $1\le X\le M/2$,
+For the half-block system of Proposition~\ref{prop:one-frequency},
+uniformly in the pairwise coprime moduli, all $a$ and $1\le X\le M$,
+\begin{equation}\label{eq:profile}
+ \frac XM G_X(a)=2\Re\big(C_X\ee(a/M)\big)+O\big((3\pi)^{-k}\big).
+\end{equation}
+Consequently for every $1\le X\le M/2$,
 \[
-             D_0\ge\frac{4}{\pi^{k+1}}\bigl(1-O(k^{-2})\bigr)
-                      \qquad(k\to\infty).
+ \min\{\max_a G_X(a),-\min_a G_X(a)\}
+       \ge \frac{4}{\pi^{k+1}}\big(1-O(3^{-k})\big).
 \]
+The constant $4$ cannot be increased uniformly as $k\to\infty$.
 \end{proposition}
 \begin{proof}
-Choose $1\le H<M$ and put $\theta=\pi/(H+2)$.
-Normalize $v_j\propto\sin((j+1)\theta)$, $0\le j\le H$,
-so that $\sum v_j^2=1$. Consider the nonnegative polynomial
+We may take $k$ large. Write $b_i(r)$ for the absolute value of the
+local Fourier factor at frequency $r/M$. Counting terms gives
+$b_i(r)\le1/2$. If $s$ is the distance from $r$ to $q_i\Z$ and
+$s>0$, the geometric sum gives
 \[
- K(t)=\left|\sum_{j=0}^H v_j\ee(jt)\right|^2
-     =1+2\sum_{r=1}^H c_r\cos(2\pi rt),\qquad
- c_r=\sum_{j=0}^{H-r}v_jv_{j+r}.
+ b_i(r)=\frac{|\sin(\pi r h_i/q_i)|}{q_i\sin(\pi s/q_i)}
+                 \le\frac1{2s}.
 \]
-Then $0\le c_r\le1$ by Cauchy--Schwarz. With $v_{-1}=v_{H+1}=0$,
-multiply $v_{j-1}+v_{j+1}=2\cos\theta\,v_j$ by $v_j$ and sum
-to get $c_1=\cos\theta$.
+The absolute value of the window factor with normalization $1/M$
+is likewise at most $1/(2r)$ for $1\le r\le M/2$.
+By Fourier inversion, pairing opposite frequencies, it suffices to show
+\begin{equation}\label{eq:weighted-tail}
+        \sum_{2\le r\le M/2}\frac1r\prod_i b_i(r)
+                  \ll (3\pi)^{-k}.
+\end{equation}
 
-Choose $t$ so that $\ee(t)\wh G(1/M)=|\wh G(1/M)|$.
-Average $G(a)$ against $K(t-a/M)$ and $-G(a)$ against
-$K(t+1/2-a/M)$. Both weights have mean one since $H<M$.
-In each average the first harmonic contributes
-$2c_1|\wh G(1/M)|$, giving
+First consider $r=2,3,4$. For fixed even $r$ the numerator is
+$O_r(1/q_i)$, since $h_i/q_i=1/2+O(1/q_i)$. Thus
+$b_i(r)\ll_r 1/q_i$, using the counting bound for $q_i\le2r$.
+As $M\ge(k+1)!$, their products are negligible.
+For $r=3$ and $q_i>6$ we have
+$b_i(3)\le(3\pi)^{-1}(1+O(q_i^{-2}))$ by the sine expansion.
+The product of the correction factors is bounded because the
+$q_i$ are distinct. The finitely many smaller moduli cost a
+constant.
+
+Now let $5\le r\le H=100^k$. Call $q_i$ exceptional if the distance
+from $r$ to $q_i\Z$ is at most four. The product of all exceptional
+moduli divides
 \[
- D_0\ge \frac{4\cos\theta}{\pi^{k+1}}
-                    -2\sum_{r=2}^H c_r|\wh G(r/M)|.
+                      (r-4)(r-3)\cdots(r+4)
 \]
-At frequency $r/M$ the window factor is at most one in modulus.
-The Chinese remainder calculation above gives a local factor
-bounded by $1/2$ by counting terms. When $q_i\ge2r$ it is at most
+by pairwise coprimality. If there are $b$ of them, then
+$(b+1)!\le(H+4)^9$, so $b=o(k)$ uniformly in $r$.
+All other factors are at most $1/10$. This range contributes
+$O(\log H)10^{-k}5^{o(k)}=o((3\pi)^{-k})$, since $3\pi<10$.
+For $r>H$, Cauchy--Schwarz and Parseval give at most
 \[
- \frac{|\sin(\pi r h_i/q_i)|}{q_i\sin(\pi r/q_i)}
-                               \le\frac1{2r}.
+ \left(\sum_{r>H}r^{-2}\right)^{1/2}
+ \left(\sum_{\theta\in\Theta_M}|\wh f(\theta)|^2\right)^{1/2}
+ \le H^{-1/2}=10^{-k}.
 \]
-For $k\ge16$ take $H=\lfloor k/8\rfloor$. At most $2H$ of the
-distinct moduli are below $2H$. Thus for $2\le r\le H$,
-$|\wh G(r/M)|\le4^{-k}2^{2H}$. After division by $4/\pi^{k+1}$
-the total loss from these terms is
-$O(H(2^{1/4}\pi/4)^k)$, exponentially small. Finally
-$1-\cos\theta=O(k^{-2})$.
+This proves \eqref{eq:weighted-tail} and hence \eqref{eq:profile}.
+
+If $M/4<X\le M/2$, the leading sinusoid in $G_X$ has amplitude at
+least $4/\pi^{k+1}$ by the first-frequency calculation. At the nearest
+integer to either extremum we retain at least a fraction
+$\cos(\pi/M)=1-O(M^{-2})$ of that amplitude. The error term in
+\eqref{eq:profile} costs $O((3\pi)^{-k})$ after division by $X/M$.
+For smaller $X$, double the length until it lies in $(M/4,M/2]$.
+Since $G_{2X}(a)=(G_X(a)+G_X(a+X))/2$, neither signed maximum can
+increase on doubling.
+
+Finally take distinct primes $q_i>10^k$ and $X=\lfloor M/2\rfloor$.
+The local factors at one are $(1+O(q_i^{-2}))/\pi$, and the
+normalized window factor for the average over $X$ is
+$(2/\pi)(1+O(1/M))$. Equation~\eqref{eq:profile} therefore bounds
+both signed maxima above by $(4/\pi^{k+1})(1+O(3^{-k}))$.
 \end{proof}
 
 \subsection{Choosing the moduli}

@@ -5,7 +5,7 @@ sources = [
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex",
   "sections/applications.tex", "sections/sharpness.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py"]
 
 [lean]
 module = "Paper"
@@ -53,7 +53,7 @@ status = "prose"
 
 [[claim]]
 result = "Half-block lower bounds"
-scope = "CRT construction, one and several harmonics, prime selection and exponential order"
+scope = "CRT construction, uniform first-harmonic profile with exponentially small remainder and sharp leading constant, prime selection and exponential order"
 status = "prose"
 
 [[claim]]
@@ -86,7 +86,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and a numerical harmonic check. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]
