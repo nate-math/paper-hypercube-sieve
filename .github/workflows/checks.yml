@@ -39,6 +39,11 @@ jobs:
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                   print("lean=yes", file=f)
           PY
+      - name: Run the ancillary arithmetic checks
+        run: |
+          for script in paper/anc/*.py; do
+            uv run --no-project --python 3.12 python "$script"
+          done
       - name: Compile print edition when TeX is installed
         run: |
           if command -v pdflatex >/dev/null; then
@@ -70,7 +75,7 @@ jobs:
           ./elan-init -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch pinned Mathlib cache
-        run: make cache
+        run: bash lean/cache.sh
       - name: Build the Lean project
         working-directory: lean
         run: |

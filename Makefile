@@ -23,7 +23,7 @@ clean:
 
 .PHONY: cache check
 cache:
-	cd lean && lake exe cache get $$(awk '/^(public )?import Mathlib\./ {print $$NF}' Paper/*.lean | sort -u)
+	bash lean/cache.sh
 
 check:
 	python3 -c 'import sys; sys.exit(0 if __debug__ else "Enable assertions")'
