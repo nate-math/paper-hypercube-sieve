@@ -28,7 +28,13 @@ declarations = ["HypercubeSieve.Cube.Selection.restriction", "HypercubeSieve.Cub
 
 [[claim]]
 result = "Averaged face sums and first-hit moment"
-scope = "Full prime-power order via independent uniform additive shifts"
+scope = "Every finite sequence of periodic predicates with positive common period M, q_i dividing M and q_i ≤ Y, Y > 1. Arbitrary complex Hilbert labels, with default zero. Good β means β > 0 and exp(4β)−2exp(2β)+exp(β) < 1. Includes the squared tail bound at any positive cutoff."
+status = "checked"
+declarations = ["HypercubeSieve.Cyclic.parseval", "HypercubeSieve.Cyclic.averaged_faces", "HypercubeSieve.Cyclic.transfer", "HypercubeSieve.Level.active_order", "HypercubeSieve.Level.cost", "HypercubeSieve.System.moment", "HypercubeSieve.System.tail"]
+
+[[claim]]
+result = "Alternative random digit tree"
+scope = "Two-point covariance and equivalent averaged Walsh identity using independent labels at the nodes"
 status = "prose"
 
 [[claim]]

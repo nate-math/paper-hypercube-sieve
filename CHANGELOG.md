@@ -23,3 +23,7 @@
 
 - Generalized the restriction estimate to arbitrary acceptance sets and bit weights with a multiplicative budget. Formalized the complete face-sum inequality in Lean, including the construction of the first accepting index, the recursion and both factors in the cost of a failure.
 - Replaced the block-size limit with one independent additive shift per prime-power level. Retained the equivalent digit-tree argument. Added an exact comparison on the same systems.
+
+## Fourier order in Lean
+
+- Proved cyclic Fourier inversion and Parseval, the exact average of mixed differences, the divisibility and logarithmic cost identities, the first-hit moment and the squared spectral tail. The proof handles arbitrary periodic tests and complex Hilbert-space labels.

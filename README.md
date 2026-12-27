@@ -10,7 +10,7 @@ The error is relative to the hits and additive for the survivors. The paper give
 
 [Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 
-The main estimate has a written proof. The earlier Lean range theorem requires `ProjectionInput` and `WaveInput`. The inventory lists independent formal results and finite checks separately.
+Lean checks the weighted decision-list estimate, the Fourier moment and its squared tail bound, and the abstract interval comparison. The full interval estimate has a written proof. The earlier Lean range theorem requires `ProjectionInput` and `WaveInput`. The inventory lists independent formal results and finite checks separately.
 
 ## Build
 
