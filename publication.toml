@@ -36,9 +36,15 @@ scope = "Divisor expansion and simultaneous row and column norm estimates"
 status = "prose"
 
 [[claim]]
-result = "Spacing and squared-error comparison"
+result = "Spacing and arithmetic realization of the squared-error comparison"
 scope = "From a factored cutoff to the two-sided relative hit bound, including the sharp cutoff corollary"
 status = "prose"
+
+[[claim]]
+result = "Abstract centered squared-error comparison"
+scope = "Two arbitrary finite nonempty samples, with W supported on the hits, a unit-ball witness at each hit, equal reference means and three explicit estimates on polynomial averages. The conclusion is 3Dp(1−p) + (2+8D)e. Existence of suitable arithmetic polynomials is separate."
+status = "checked"
+declarations = ["HypercubeSieve.Witness.charge", "HypercubeSieve.Witness.center", "HypercubeSieve.squareComparison"]
 
 [[claim]]
 result = "Applications"

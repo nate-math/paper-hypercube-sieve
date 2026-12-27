@@ -140,9 +140,9 @@ we have $W=0$. On a hit we can smooth the whole union using
 The difference between these two smoothings is small in mean
 square. Since $W$ vanishes off the union, we have the identity
 \[
- p_I=2\Re\E_I W-\E_I|W|^2+\E_I|U-W|^2.
+ p_I=2F\E_I W+p^2-\E_I(W-p)^2+\E_I(U-W)^2.
 \]
-The first two means are accessible by frequency spacing. The last
+Here $W$ is real. Frequency spacing controls the linear and centered quadratic means. The last
 term is already a squared error, so neither direction of the
 comparison costs a square root.
 
@@ -163,7 +163,7 @@ moduli. Our objective is a comparison with the actual periodic density
 for a prescribed system. Its usefulness as an upper bound depends on
 what can be proved about that density.
 
-The Boolean argument uses the restriction encoding familiar from
+The restriction count draws on the encoding in
 H{\aa}stad's switching lemma~\cite{Hastad,ODonnell} and from work on
 decision lists by Lovett, Wu and Zhang~\cite{LWZ}. We keep the
 squared coefficient cost of each unsuccessful branch. The support

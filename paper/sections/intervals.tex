@@ -1,46 +1,43 @@
 \section{Comparison with an interval}\label{sec:intervals}
 
-We use the following elementary spacing estimate. It also applies
-to inner products of vector polynomials by summing the scalar
-bounds and applying Cauchy--Schwarz over the coordinates.
+\subsection{Two estimates from frequency spacing}
+We give an elementary form of the large sieve estimate. Smoothing
+the endpoints over $O(T^2)$ integers suffices here. For sharper
+constants one can instead apply the cosecant inequality of
+Montgomery and Vaughan~\cite[Theorem~1]{MV} to the geometric sum.
 
 \begin{lemma}\label{lem:spacing}
-Let $P$ and $H$ be finite sums of rational frequencies with reduced
-denominators at most $T\ge2$. With $\|P\|_2^2=\E |P|^2$ we have
+Let $P$ be a finite sum of rational frequencies with reduced
+denominators at most $T\ge2$, with scalar or vector coefficients.
+Then
 \[
- \left|\E_I P\overline H-\E P\overline H\right|
-       \ll \frac{T^2\log(2T)}{X}\|P\|_2\|H\|_2 .
+ \left|\E_I\|P\|^2-\|P\|_2^2\right|
+       \ll \frac{T^2}{X}\|P\|_2^2 .
 \]
 \end{lemma}
 \begin{proof}
-List all frequencies of both sums without repetitions. Distinct
-frequencies have distance at least $T^{-2}$ modulo one, by putting
-their difference over a common denominator. For $\theta\ne\phi$,
-the finite geometric sum gives
-\[
-     |\E_I\ee((\theta-\phi)n)|
-                \le \frac{1}{2X\|\theta-\phi\|_{\RZ}},
- \qquad \|x\|_{\RZ}=\min_{k\in\Z}|x-k|.
-\]
-Starting at $\theta$, the $j$th frequency on either side within a
-half-circle is at distance at least $j/T^2$. Summing the displayed
-bound gives $O(T^2\log(2T)/X)$ in each row of the off-diagonal
-matrix, and likewise in each column. The diagonal cancels on
-subtracting the periodic mean.
+It suffices to prove the result for each scalar coordinate.
+Write $I=[a,a+X-1]\cap\Z$, $H=\lceil T^2\rceil$, and average
+the translates by $0,\ldots,H-1$ of the indicator of an interval $J$.
+With $J=[a-H+1,a+X-1]\cap\Z$ the resulting weight majorizes $\one_I$.
+With $J=[a,a+X-H]\cap\Z$ it minorizes $\one_I$, taking the empty
+interval when $X<H$. In either case the weight has mass $X+O(H)$.
 
-Let $K_{\theta\phi}=|\E_I\ee((\theta-\phi)n)|$ off the diagonal
-and $K_{\theta\theta}=0$. Write $a_\theta,b_\phi$ for the coefficients
-of $P,H$, inserting zeros for missing frequencies. The absolute
-difference of the two means is at most
-\[
- \sum_{\theta,\phi}K_{\theta\phi}|a_\theta b_\phi|
- \le \left(\sum_{\theta,\phi}K_{\theta\phi}|a_\theta|^2\right)^{1/2}
-     \left(\sum_{\theta,\phi}K_{\theta\phi}|b_\phi|^2\right)^{1/2}.
-\]
-Apply the row bound to the first factor and the column bound to
-the second, then use Parseval.
+For distinct frequencies $\theta,\phi$ put
+$u=\|\theta-\phi\|_{\RZ}=\min_{k\in\Z}|\theta-\phi-k|$.
+A geometric sum over any interval has modulus at most $1/(2u)$
+at their difference. The average over translates introduces a
+second such sum divided by $H$, so the off-diagonal entry in
+the weighted square has modulus at most $1/(4Hu^2)$.
+Distances between distinct frequencies are at least $T^{-2}$
+by putting the fractions over a common denominator. On either
+side within a half-circle, the $j$th neighbor is therefore at
+distance at least $j/T^2$. The absolute off-diagonal row sums
+are $O(T^4\sum_{j\ge1}j^{-2}/H)=O(T^2)$.
+Using $2|ab|\le |a|^2+|b|^2$ on the coefficients and Parseval,
+the weighted sum of $|P|^2$ is $(X+O(T^2))\|P\|_2^2$.
+The two weights give the result after division by $X$.
 \end{proof}
-
 
 For a linear average one can save another factor of $\sqrt T$.
 Indeed the geometric sum bound and Cauchy--Schwarz give
@@ -68,16 +65,19 @@ for $d\le L$, with
 \]
 For $0<\beta<\bstar$ put
 \[
-       D=\frac{T^2\log(2T)}{X},\qquad R=L^{-\beta/\log Y}.
+       D=\frac{T^2}{X},\qquad R=L^{-\beta/\log Y}.
 \]
 Then
 \begin{equation}\label{eq:comparison}
- |F_I-F|\ll_\beta D\min(F,p)+(1+D)p B^2 R .
+ |F_I-F|\ll_\beta DpF+(1+D)p B^2 R .
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-We can assume $p>0$, so $p\ge1/Y$. Let $U_i$ indicate the first
+The empty list is immediate. Since the multipliers are real and
+depend only on order, opposite frequencies receive equal multipliers.
+Our polynomials below are therefore real on integers. We can assume
+$p>0$, so $p\ge1/Y$. Let $U_i$ indicate the first
 hit at test $i$, and form
 \[
       G=\sum_i v_{q_i}U_i,\qquad
@@ -116,34 +116,39 @@ On a miss $U=W=0$. Consequently on \emph{all} integers,
 \[
           |U-W|^2\le 2|W-P|^2+2\|Z\|^2 .
 \]
-Both terms on the right are squared norms of polynomials with
-orders at most $T$. Lemma~\ref{lem:spacing} therefore gives
+Set $E=(W-P)^2+\|Z\|^2$ and $e=\E E\ll_\beta p B^2R$.
+This polynomial envelope can be averaged on either set since
+both $W-P$ and $Z$ have orders at most $T$. In particular
 \begin{equation}\label{eq:local}
- \E_I|U-W|^2\ll (1+D)(\|W-P\|_2^2+\|Z\|_2^2)
-             \ll_\beta (1+D)p B^2R.
+ 0\le\E_I(U-W)^2\le 2\E_I E\le 2(1+O(D))e,
+ \qquad 0\le\E(U-W)^2\le2e .
 \end{equation}
 
 \smallskip
-\noindent\emph{Comparing the means.}
-Since $UW=W$ and $U^2=U$, we have two pointwise identities,
+\noindent\emph{One identity for both signs.}
+The support condition gives $UW=W$. As $U^2=U$ we have
+\begin{equation}\label{eq:center}
+ U=2(1-c)W+c^2-(W-c)^2+(U-W)^2
+ \qquad(c\in\mathbb R).
+\end{equation}
+Taking periodic means at $c=0,p$ gives
 \[
- f=|1-W|^2-|U-W|^2,\qquad
- U=2\Re W-|W|^2+|U-W|^2.
+ \E W^2=p+\E(U-W)^2,\qquad
+ \E(W-p)^2=pF+\E(U-W)^2 .
 \]
-In each, the last term costs $O_\beta((1+D)pB^2R)$ by
-\eqref{eq:Wtail} and \eqref{eq:local}. In the first identity,
-Lemma~\ref{lem:spacing} applied to $1-W$ costs
-$O(D)\|1-W\|_2^2=O_\beta(D(F+pB^2R))$.
-This proves \eqref{eq:comparison} with $F$ in place of the minimum.
-
-For the second identity, $\|W\|_2^2\ll_\beta p(1+B^2R)$, so the
-quadratic term costs $O_\beta(Dp(1+B^2R))$. The linear term costs
-at most the same by \eqref{eq:linear}, since $Tp\ge1$ gives
+In particular $\|W\|_2\ge\sqrt p\ge1/\sqrt T$, so
+\eqref{eq:linear} gives $|\E_I W-p|\ll D\|W\|_2^2$.
+Now subtract the periodic mean of \eqref{eq:center} at $c=p$
+from its interval mean. The linear term comes with a factor $2F$.
+Lemma~\ref{lem:spacing} controls the centered square, and
+\eqref{eq:local} controls the last term directly. We obtain
 \[
- X^{-1}T^{3/2}\sqrt{p(1+B^2R)}
-     \le X^{-1}T^2p(1+B^2R).
+ |p_I-p|\ll DF(p+2e)+D(pF+2e)+(1+D)e
+          \ll DpF+(1+D)e.
 \]
-Now use $|p_I-p|=|F_I-F|$ and take the better bound.
+This proves \eqref{eq:comparison}. The small quantity $e$ enters
+to the first power because the remainder in \eqref{eq:center} is
+already a square.
 \end{proof}
 
 \subsection{Applying the smooth cutoff}
@@ -163,9 +168,9 @@ doubling its $w_d$ gives $B=4$ in Proposition~\ref{prop:comparison}.
 Here $R=\exp(-\beta u(1-\delta)\rho)\le e^{-\gamma\rho}$.
 
 It suffices to check $D\ll_\gamma e^{-\gamma\rho}$.
-Writing $a=1-2u>0$, we have $D\ll X^{-a+2/\rho}\log(2X)$.
-Take $C_\gamma\ge4/a$ and $\log Y\ge4\gamma/a$. Then
-$D\ll_\gamma X^{-a/4}\le e^{-\gamma\rho}$, as required.
+Writing $a=1-2u>0$, we have $D=X^{-a+2/\rho}$.
+Take $C_\gamma\ge4/a$ and $\log Y\ge2\gamma/a$. Then
+$D\le X^{-a/2}\le e^{-\gamma\rho}$, as required.
 For the excluded bounded values of $Y$, a bounded common period
 gives $|F_I-F|\ll_\gamma X^{-1}$. This is $O_\gamma(p e^{-\gamma\rho})$
 since $p\ge 1/Y$ and $\gamma<\log 2\le\log Y$.

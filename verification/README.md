@@ -16,3 +16,9 @@ Use elan with the committed toolchain and Lake manifest. Mathlib v4.36.0 resolve
 2. `WaveInput` gives actual prime systems and waves at the necessary scales. Their centered values, correlation and local lower bounds are part of the data. [Factors.lean](../lean/Paper/Factors.lean) proves sine inequalities separately.
 
 These hypotheses are theorem arguments. An axiom report cannot discharge them. This earlier proof does not supply the new weighted restriction lemma, cutoff, squared comparison or improved rate. The inventory distinguishes independent checked subresults from the conditional implication.
+
+## Centered comparison
+
+[Comparison.lean](../lean/Paper/Comparison.lean) proves the deterministic step for arbitrary nonempty finite samples. Its witness predicate says that each miss forces \(W=0\), and that on a hit some vector in the unit ball has inner product \(1-P\) with \(Z\). It proves the charge, the identity centered at any scalar and the estimate with constants \(3Dp(1-p)+(2+8D)e\). Here \(e\) is the reference mean of \((W-P)^2+\|Z\|^2\). The three sample estimates in the type of `squareComparison` are precisely the linear, centered square and envelope inequalities. They are explicit hypotheses of this abstract lemma. Arithmetic construction of the witnesses and spacing estimates are separate claims.
+
+See [the mathematical review](review.md) for the first reconstruction of the arguments.
