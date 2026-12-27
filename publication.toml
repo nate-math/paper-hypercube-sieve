@@ -4,7 +4,7 @@ sources = [
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex",
   "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
-  "sections/coprime.tex",
+  "sections/first-law.tex", "sections/coprime.tex",
 ]
 ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py"]
 
@@ -110,6 +110,16 @@ status = "checked"
 declarations = ["HypercubeSieve.Product.odd_uniform", "HypercubeSieve.Product.blocks_fair", "HypercubeSieve.Product.blocks_odd", "HypercubeSieve.Product.parity_example"]
 
 [[claim]]
+result = "Distribution of the first hit"
+scope = "Total variation for ordered tests on integers and fair bits. Degree-k sandwiches for Boolean decision lists with a relative gap on the scale of the hit probability. Includes the selection of useful indices under uniform inputs."
+status = "prose"
+
+[[claim]]
+result = "Interleaved tests and disjoint blocks"
+scope = "Golden-ratio rate for the first-hit law on prime powers and under independence up to order k for tests on one coordinate. Sharp exponent in floor(k/w) for uniform letters in disjoint blocks, up to polynomial factors."
+status = "prose"
+
+[[claim]]
 result = "Sharper coprime sieve"
 scope = "For pairwise coprime moduli and for systems of prime powers, any discrepancy rate below log φ. Exponentially small relative error for survivors when −log F ≤ (1/2−ε)ρ."
 status = "prose"
@@ -139,7 +149,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product sandwiches, paired-root sandwiches, signed moment perturbations, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]

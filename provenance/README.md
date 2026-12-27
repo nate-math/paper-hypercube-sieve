@@ -29,3 +29,5 @@ Codex derived the coprime interval estimate and the two-sided limited-independen
 Codex derived and formalized the separate moment thresholds at fixed rank. It also contributed the endpoint example using orthogonal labels at distinct primes.
 
 Codex formalized the finite-product statements, the sharper moment for fair bits, the explicit multilinear polynomials, the size corollary and the parity example. In doing so it replaced the parity blowup in the proof of the moment by a finite inequality for the two generating functions.
+
+Codex developed the ordered first-hit comparison, the second approximation for a correcting vector, the extension to interleaved tests and the modular-sum example. The useful-index argument follows the encoding of Lovett, Wu and Zhang, cited in the article.

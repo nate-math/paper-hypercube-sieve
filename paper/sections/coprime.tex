@@ -282,3 +282,74 @@ $\binom{n}{j}/\binom{M}{j}$. Inclusion--exclusion gives $k$-wise
 independence. The probabilities at zero differ from the product
 value by $b$ in opposite directions.
 \end{proof}
+
+\subsection{Interleaved tests and disjoint blocks}
+
+\begin{corollary}\label{cor:interleaved}
+Suppose each test reads one coordinate of a finite product.
+There may be arbitrarily many tests on a coordinate, in any order.
+Under matching of all $k$-coordinate marginals, the total variation
+distance between the laws of $J$ is at most
+$(k+1)^C\varphi^{-k}p$. For a list of prime-power moduli on an
+interval, this distance is $O_\gamma(p e^{-\gamma\rho})$ for
+every $0<\gamma<\log\varphi$.
+
+More generally, partition independent letters into blocks of size at
+most $w$, and let each test read a single block. Under matching of
+all $k$-letter marginals with $k\ge w$, the bound is
+$(t+1)^C\varphi^{-t}p$ with $t=\lfloor k/w\rfloor$. This rate in
+$t$ is sharp up to polynomial factors, even with uniform letters
+on a common finite alphabet.
+\end{corollary}
+\begin{proof}
+For test $i$ let $A_i$ be the event on its coordinate that it hits
+and all earlier tests on that coordinate fail. Put $a_i=\Pr(A_i)$
+under the product law. The event $J=i$ imposes the additional
+condition that the earlier tests on the other coordinates all fail.
+Given $A_i$ of positive mass, matching still holds on $k-1$ of the
+other coordinates. Combine the earlier tests at each such coordinate
+and apply Theorem~\ref{thm:or}. The error at $i$ is
+$O(a_i(k+1)^C\varphi^{-k})$.
+
+For integers use the largest power $q$ in the whole list at the
+prime of test $i$ as the coordinate modulus. On each residue of
+$A_i$, writing $n=b+qj$ leaves an interval of $X/q+O(1)$ values of
+$j$. The induced tests on the other primes still have prime-power
+moduli at most $Y$, with unchanged product probabilities since $q$
+is invertible there. If $\rho\ge3$ the new ratio is at least
+$\rho-2$. The count error of these residues is $O(a_iY/X)$
+in proportion to $X$. Thus the discrepancy at $i$ is
+$O_{\gamma'}(a_i e^{-\gamma'\rho})$ by Theorem~\ref{thm:coprime},
+where $\gamma<\gamma'<\log\varphi$.
+
+In either setting, stop after the first prefix whose product
+probability of no hit is at most $e^{-s}$, with $s=k$ or $s=\rho$.
+Use the whole list if no such prefix exists. Before this crossing
+the sum of $a_i$ is at most $s$, by $u\le-\log(1-u)$ applied
+to the total coverage of each coordinate. Including the last term
+costs at most one more. For $p\le1/2$ the entire sum is at most
+$-\log(1-p)\le 2p$. Hence the sum through the stopping point is
+$O((1+s)p)$. In case of a crossing, $p\ge 1-e^{-s}$ and the mass
+remaining in the two laws is at most $2e^{-s}$ plus the total of
+the preceding absolute errors. Without a crossing, the discrepancy
+at the default index is controlled by the same sum of errors.
+This proves the estimates, absorbing the linear factor in the
+polynomial or the spare exponential. For $k=1$ and bounded $\rho$
+use the union bound with the same $a_i$ and the trivial bound one.
+
+Matching $k$ letters implies matching $t$ whole blocks.
+For sharpness, in the lower construction of Theorem~\ref{thm:or}
+with order $t$ take a rational marginal sufficiently close to
+$ad/M$. The minimum defining the permitted perturbation is
+continuous in that marginal with the nodes fixed, so one can keep
+at least half the gap. Write the new marginal as $b/N$. In each
+block of $w$ letters from $\Z/N\Z$, test whether their sum belongs
+to a fixed set of $b$ residues. Generate the success indicators
+by either perturbed law. Given the indicators, fill each block
+independently and uniformly subject to the specified result. Every
+proper subset of a block has independent uniform letters under
+either conditioning, since one unread letter suffices to make
+the sum uniform. At most $t$ blocks can be fully read among $k$
+letters. Their outcomes have the product law, proving matching.
+The discrepancy at the default index alone gives the lower bound.
+\end{proof}

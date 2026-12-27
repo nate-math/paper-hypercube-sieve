@@ -39,3 +39,9 @@ The charge estimate holds for any face weights with value one on the empty face 
 The finite-product proof uses two independent copies of the input. Coordinate swaps preserve the joint law regardless of the alphabet sizes. Keeping all the coordinates of a test preserves a constant on its fiber, even though the value may vary on other fibers. The lower approximation vanishes on misses. The upper approximation bounds the remaining squared error pointwise. Both degrees are at most k, including for odd k.
 
 On fair bits a nonconstant component reverses sign when one of its active bits is flipped. This allows a stronger weight. The original parity blowup argument gives the same factor of two. A direct inequality for the sum of two costs removes that limiting operation. The parity lower example has a different purpose and remains in the paper.
+
+## First-hit law
+
+The earlier and later tests in the identity for ordered indices have different roles. At the evaluation point the earlier tests fail, whereas the later first-hit indicators vanish everywhere on the current witnessing class. Ordering the tests by blocks retains this distinction at every depth. In the bound for the approximation to the correcting label, the row is multiplied by the indicator of a marked index. Consequently the new label still vanishes throughout every gap. The second approximation would need a different tree if this support property were dropped.
+
+The useful-index step only omits an event of small probability under the reference law. It never assumes that the omitted event has small mass under the other law. The two retained lower polynomials refer to first hits in the original list, including all unmarked tests. This distinction is necessary when omitted tests precede retained ones.

@@ -111,7 +111,107 @@ def parity(w, m):
         assert len({x & ~(1 << j) for x in odd}) == len(odd) == size // 2
 
 
+
+def ordered(weights, clauses, marks):
+    """Check the order-dependent correction with the sharp outside cutoff.
+
+    Use v_i=e_i and w_S(i) = 1[|S minus test i| <= 1], so T=3.
+    Entries are scaled by base. The row and column normalization factors
+    sqrt(2h) and 1/sqrt(2h) cancel in every inner product.
+    """
+    n = len(weights)
+    cube = range(1 << n)
+    indices = range(len(clauses))
+    base = prod(p + q for p, q in weights)
+    h = (2 * len(marks)).bit_length()
+    hit = [next((i for i, (a, b) in enumerate(clauses) if x & a == b), -1)
+           for x in cube]
+    leaves = [2 * sum(t < j for t in marks) + (j in marks) for j in indices]
+    low, tail = [], []
+    for j in indices:
+        c = transform([int(i == j) for i in hit], weights)
+        low.append(transform([c[s] if s.bit_count() <= 1 else 0 for s in cube],
+                             weights, True))
+        tail.append([transform(
+            [c[s] if s.bit_count() > 1 and (s & ~a).bit_count() <= 1 else 0
+             for s in cube], weights, True) for a, _ in clauses])
+
+    def row(j, a):
+        # A coordinate is (level, node, channel, test). Channel 0 is
+        # constant and channel 1 carries the labels. Test -1 is W - P.
+        r = {}
+        if j < 0:
+            return r
+        for level in range(h):
+            sibling = (leaves[j] >> level) ^ 1
+            later = sibling & 1
+            v = 1 if later else a[j]
+            if v:
+                r[level, sibling, later, -1] = v
+                r[level, sibling, later, j] = -v
+        return r
+
+    def fields(x, a):
+        sums = {}
+        for i in indices:
+            for level in range(h):
+                for chan, scale in enumerate([1, a[i]]):
+                    if not scale:
+                        continue
+                    for t in range(-1, len(clauses)):
+                        key = (level, leaves[i] >> level, chan, t)
+                        val = tail[i][i if t == -1 else t][x]
+                        sums[key] = sums.get(key, 0) + scale * val
+        p = sum(a[i] * low[i][x] for i in indices)
+        w = p + sum(a[i] * tail[i][i][x] for i in indices)
+        j = hit[x]
+        g = base * a[j] if j >= 0 else 0
+        assert w - g == sum(v * sums.get(k, 0) for k, v in row(j, a).items())
+        z2 = sum(v*v for v in sums.values())
+        d = 2 * (w - p) ** 2 + 4 * h * z2
+        assert (g - p) ** 2 <= d
+        return sums, w, p, d, g, z2
+
+    a = [int(i in marks) for i in indices]
+    rows = [row(i, a) if i in marks else {} for i in indices]
+    labels = {key: [r.get(key, 0) for r in rows] for key in set().union(*rows)}
+    lower, upper = [], []
+    correction = 0
+    for x in cube:
+        z, w, _, _, g, z2 = fields(x, a)
+        center, error = w ** 2, 8 * h * h * z2
+        for key, d in labels.items():
+            _, _, pd, dd, _, _ = fields(x, d)
+            center -= 2 * pd * z.get(key, 0)
+            error += dd
+        correction += int(w ** 2 != center)
+        lower.append(2 * h * center - error)
+        upper.append(2 * h * center + error)
+        assert lower[-1] <= 2 * h * base * g <= upper[-1]
+    for bound in (lower, upper):
+        c = transform(bound, weights)
+        assert all(c[s] == 0 for s in cube if s.bit_count() > 6)
+    return len(cube), correction
+
+
+def check_ordered():
+    n = 7
+    lists = [[(3 << i, (1 + i % 2) << i) for i in range(n - 1)],
+             [(3, 1), (12, 12), (3, 1), (96, 32), (6, 4), (24, 8), (65, 64)],
+             [(3 << i, 3 << i) for i in range(n - 1)]]
+    runs = corrected = 0
+    for weights in ([(1, 1)] * n, [(1 + i % 3, 1 + i % 2) for i in range(n)]):
+        for tests in lists:
+            for marks in ([0, 1, 4], [0, 2, 5], [1, 3], [5], range(len(tests))):
+                total, changed = ordered(weights, tests, marks)
+                runs += total
+                corrected += changed
+    assert corrected > 0
+    print("Ordered corners checked:", runs, "with nonzero correction:", corrected)
+
+
 if __name__ == "__main__":
+    check_ordered()
     n = 9
     adjacent = [(3 << j, 3 << j) for j in range(n - 1)]
     disjoint = [(3 << j, 0) for j in range(0, n - 1, 2)] + [(1 << 8, 1 << 8)]

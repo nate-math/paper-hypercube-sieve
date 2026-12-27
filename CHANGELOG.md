@@ -72,3 +72,8 @@
 
 - Replaced the replication limit for fair bits by a direct comparison of increments of powers.
 - Verified the product and Boolean results from explicit probability laws in Lean, including the two pointwise polynomials, uniformity on prescribed bit patterns, the size reduction, error parameters and conditioning on odd total parity.
+
+### Which test hits first
+
+- Bounded total variation of the ordered first-hit index on integers and on fair bits. On bits the order of independence still depends only on the width and the desired relative accuracy. Added explicit pointwise polynomials and exact finite checks of the second approximation.
+- Extended the golden-ratio estimate to interleaved tests at prime powers and to the first-hit index for tests in disjoint blocks. Proved sharpness up to polynomial factors for uniform finite alphabets by hiding each rare event in a modular sum.
