@@ -92,3 +92,9 @@
 
 - Gave a finite form in terms of $\log X/(\log Y+6)$ and an explicit exponent in the estimate relative to the survivor probability.
 - Proved both interval bounds in Lean for arbitrary translated windows and every positive common period, including repeated prime powers, degenerate tests and small parameters.
+
+### Sparse residue trees
+
+- Added a separate proof for the joint law of the deepest local matches. The result covers simultaneous valuations of several translates and all divisor exclusions.
+- Gave a finite version with a sum of errors on prescribed local vertices, proved sharpness of the exponent through its linear term under exact matching, and bounded actual interval discrepancies from below by counting small atoms.
+- Added exact checks of stopped branches, integer translates and both signed laws.

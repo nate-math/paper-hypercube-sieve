@@ -37,3 +37,5 @@ Codex replaced the logarithmic-potential proof of the golden-ratio bound by a Ch
 Codex formalized the upper bound at no successes for arbitrary finite event families and the estimate with approximate intersection probabilities. The Lean proofs use recurrences, summation by parts and a tangent inequality to obtain the same exponential bound as the written argument.
 
 Codex formalized the arithmetic transfer of the coprime estimates, including grouping prime powers and explicit bounds throughout the finite range of parameters.
+
+A subsequent coverage note at revision `01a6b469df5fcc2fcd0ffa558132592328748c5a` of the source research project introduced the sparse residue trees and obtained a bound with an unspecified constant in the exponent by inclusion–exclusion on bands. The first-hit manuscript was unchanged. Codex developed the stopped tensor expansion, the estimates through the linear term, the lower bounds and the tests for the publication. The bibliography includes comparisons to the work of Tenenbaum and Gorodetsky.

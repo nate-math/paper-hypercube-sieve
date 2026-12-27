@@ -55,3 +55,11 @@ The Laurent series is on an annulus containing the circles used for coefficient 
 For the finite diagnostic let $m$ be the number of bits, $a=p/(1-p)$, $d=k+1$ and $n=m-k$. Multiply $z^d(1-z^2)(1-az)^n/(1-a/z)^n$ by $(1-a/z)^{m-j}$ for $0\le j\le k$. Its lowest possible power is $d-(k-j)=j+1$. Thus the alternating coefficients give zero signed binomial factorial moments through order $k$. This checks the finite analog without an oscillatory numerical quadrature.
 
 The recent finite-table analysis by Chen covers the cube-root regime and gives strictly more information there. The article identifies which parts overlap. Our upper and lower bounds are uniform farther from the transition and give the absolute worst-case scale up to constant factors.
+
+## Sparse records
+
+The branch cut moves toward the full level as primes decrease. The step crossing it has size at most $\log Y$ because the remaining descendants at a prime are kept together. This includes the case where several higher marked residues share the same ancestor. Indexing by a single vertex per prime prevents counting one product more than once. The residual terms can depend on all the smaller primes and require a bound by both probabilities, hence the additional stopped sum.
+
+On short completed branches the error $1/X$ gains $Y^{-s(1-t)}$ after multiplication by $d^{1-t}$. This reserve absorbs the small-prime reciprocal sum. On stopped branches the gap of consecutive boundaries gives the corresponding gain. Merely summing all mixed differences in absolute value up to $X$ would incur a factor exponential in $s\log\log Y$ that is unacceptable when $Y$ is very large.
+
+In the lower bound a record of positive mass below $1/(2X)$ can be compared directly with the interval lattice of probabilities. This argument controls total variation over all record events. The signed perturbations in the abstract lower bound have exact low marginals. They do not describe the joint law of any particular interval. In particular neither argument gives the proposed sharp discrepancy exponent for unrestricted unions of residue tests.

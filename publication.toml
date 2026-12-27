@@ -4,9 +4,9 @@ sources = [
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex",
   "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
-  "sections/first-law.tex", "sections/coprime.tex",
+  "sections/first-law.tex", "sections/coprime.tex", "sections/records.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py", "anc/records.py"]
 
 [lean]
 module = "Paper"
@@ -148,6 +148,11 @@ scope = "Supremal relative errors at a prescribed product survival probability F
 status = "prose"
 
 [[claim]]
+result = "Joint law of sparse local records"
+scope = "Any number of primes, arbitrary marked residue trees with at most s vertices per level, arbitrary translates. Upper bound with the first two logarithmic terms and lower bound by atom size. For abstract laws the additional errors are explicit, and with exact matching the linear term of the exponent is sharp in the stated range."
+status = "prose"
+
+[[claim]]
 result = "Examples and finite identities"
 scope = "Counts modulo 30 and 77, digit bounds and both cycle equations for 17k+8, first-hit sum, period and thinning identity"
 status = "checked"
@@ -167,7 +172,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, stopped record expansions, small atoms, signed laws, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]
