@@ -3,9 +3,9 @@ sources = [
   "main.tex", "references.tex",
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex",
-  "sections/applications.tex", "sections/sharpness.tex",
+  "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py"]
 
 [lean]
 module = "Paper"
@@ -64,6 +64,11 @@ scope = "CRT construction, uniform first-harmonic profile with exponentially sma
 status = "prose"
 
 [[claim]]
+result = "Bounded independence and DNF sandwiching"
+scope = "Weighted component moment for product measures, pointwise sandwich bounds for arbitrary unions of width-w events and the size corollary, with a parity lower bound"
+status = "prose"
+
+[[claim]]
 result = "Earlier all-powers equivalence"
 scope = "Arbitrary integer starts and grouped tests on sequences of scales, either all moduli or only primes. Does not give the new exponential estimate."
 status = "conditional"
@@ -93,7 +98,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product sandwiches, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]

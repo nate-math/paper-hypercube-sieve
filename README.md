@@ -8,6 +8,8 @@ $$|p_I-p|\ll p\exp(-0.148\rho)\qquad(\rho\ge C H_r^2).$$
 
 The error is relative to the hits and additive for the survivors. The paper gives the precise range of simultaneous savings of all fixed powers of $Y$. For bounded $r$, the worst absolute error tends to zero exactly when $Y=X^{o(1)}$. Sufficiency for unrestricted moduli at this last scale remains open in this draft.
 
+The same method gives explicit polynomial sandwiches for width-$w$ DNF formulas. For fixed relative error, $O(w\log^2(2w))$-wise uniformity suffices regardless of the number of terms. See [bounded independence](paper/sections/products.tex).
+
 [Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 
 Lean checks the weighted decision-list estimate, the Fourier moment and its squared tail bound, and the abstract interval comparison. The full interval estimate has a written proof. The earlier Lean range theorem requires `ProjectionInput` and `WaveInput`. The inventory lists independent formal results and finite checks separately.

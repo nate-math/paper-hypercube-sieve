@@ -27,3 +27,8 @@
 ## Fourier order in Lean
 
 - Proved cyclic Fourier inversion and Parseval, the exact average of mixed differences, the divisibility and logarithmic cost identities, the first-hit moment and the squared spectral tail. The proof handles arbitrary periodic tests and complex Hilbert-space labels.
+
+## Bounded independence
+
+- Constructed upper and lower polynomials for width-limited unions of events under arbitrary finite product laws. On uniform bits parity substitution doubles the moment exponent. For DNF formulas with fixed error the sufficient independence order is now logarithmic in size times the square of its iterated logarithm.
+- Added pointwise exact checks of the polynomials, a parity lower bound, comparisons with the statements of Razborov, Tal and Alekseev et al., and the additional sources to both archive manifests.

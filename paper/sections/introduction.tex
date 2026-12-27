@@ -114,6 +114,17 @@ saving in $Y$ is possible. Section~\ref{sec:sharpness} proves
 Theorem~\ref{thm:range} and gives matching exponential orders
 in $\rho$ over a wide range.
 
+\subsection{A consequence for bounded independence}
+The same argument addresses a question about random bits.
+Suppose a test can read at most $w$ bits and we want to know
+whether at least one test accepts. For any fixed relative error
+in the acceptance probability, it suffices to match the uniform
+distribution on every set of $O(w\log^2(2w))$ bits, regardless of
+the number of tests. In the terminology of Boolean complexity, this
+fools every width-$w$ DNF. Section~\ref{sec:products} gives explicit
+polynomial bounds on both sides and extends them to nonuniform
+product measures.
+
 \subsection{Why keep the first hit?}
 An order $d$ character, restricted to a class modulo $q$, has
 order $d/\gcd(d,q)$ in the progression variable. A smooth cutoff

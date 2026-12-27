@@ -17,3 +17,5 @@ The author must assess the history, understanding of the proofs, final attributi
 ## Work after the migration
 
 Codex contributed the centered two-sample estimate, the interval weight argument, the analysis of the entire half-block profile, the coordinate-weighted restriction proof and the independent additive-shift transfer. It also wrote the corresponding revisions, checks and new Lean modules. These contributions require author review. The verification inventory identifies the exact claims checked in Lean.
+
+The finite-product and bounded-independence application, parity substitution, explicit sandwiching polynomials and their computational checks were developed by Codex in the publication repository. The author has not yet reviewed the novelty assessment.
