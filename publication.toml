@@ -74,8 +74,14 @@ scope = "Sparse residues, weighted tests, graph avoidance, rare survivors and th
 status = "prose"
 
 [[claim]]
-result = "Half-block lower bounds"
-scope = "CRT construction, uniform first-harmonic profile with exponentially small remainder and sharp leading constant, prime selection and exponential order"
+result = "CRT construction and one-frequency lower bounds"
+scope = "Every pairwise coprime set of moduli ≥ 2 with product at least twice the positive interval length. Exact coefficients for all frequencies. Both signs for a single grouped list at integer starts. Prime-only lower bounds with k = ρ + O(1 + ρ/log Y) when 1.5 log X ≤ Y ≤ X for sufficiently large X."
+status = "checked"
+declarations = ["HypercubeSieve.oscillation", "HypercubeSieve.rolling_magnitude", "HypercubeSieve.obstruction", "HypercubeSieve.Box.code_bijective", "HypercubeSieve.Box.product_coef", "HypercubeSieve.Box.gaps", "HypercubeSieve.Primes.pool_size", "HypercubeSieve.Primes.Large.fine", "HypercubeSieve.Primes.Large.realize", "HypercubeSieve.Primes.Large.fine_lower", "HypercubeSieve.prime_lower"]
+
+[[claim]]
+result = "Half-block profile and parity variant"
+scope = "Uniform first-harmonic profile with exponentially small remainder and sharp leading constant, and the bounded-density variant obtained by keeping odd integers"
 status = "prose"
 
 [[claim]]

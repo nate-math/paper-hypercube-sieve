@@ -55,12 +55,10 @@ by $r$ multiplies the coefficient of $f$ by $\ee(r/M)$. Hence
 \]
 using $\sin t\ge2t/\pi$ for $0\le t\le\pi/2$ in the numerator.
 
-To obtain both signs, choose $\phi$ so that
-$\E_a G(a)\cos(2\pi a/M+\phi)=|\wh G(1/M)|$.
-The weights $1\pm\cos(2\pi a/M+\phi)$ are nonnegative and each
-has mean one. The corresponding weighted means of $G$ are therefore
-$|\wh G(1/M)|$ and $-|\wh G(1/M)|$. The maximum and minimum of
-$G$ give \eqref{eq:both-signs}.
+For both signs, observe that the two functions
+$G-\min G$ and $\max G-G$ are nonnegative. Each has the same
+first Fourier magnitude as $G$. This magnitude is bounded by the
+mean of either function, giving \eqref{eq:both-signs}.
 \end{proof}
 
 We can also keep the periodic density bounded away from zero.
@@ -157,21 +155,44 @@ both signed maxima above by $(4/\pi^{k+1})(1+O(3^{-k}))$.
 \end{proof}
 
 \subsection{Choosing the moduli}
-Write $\rho=\log X/\log Y$. For $3\log X\le Y\le X$ and $X$
-sufficiently large, choose
+For $\tfrac32\log X\le Y\le X$ and sufficiently large $X$, put
 \[
- k=\left\lceil\frac{\log(2X)}{\log(Y/2)}\right\rceil
+ k=\left\lceil\frac{\log(2X)}{\log(Y/256)}\right\rceil.
 \]
-distinct primes in $(Y/2,Y]$. The prime number theorem gives
-$(1+o(1))Y/(2\log Y)$ choices, enough since
-$k\le(1+o(1))\rho+1$ and $Y\ge3\log X$. Their product exceeds
-$2X$, so Proposition~\ref{prop:one-frequency} gives
+We claim that there are $k$ distinct primes in $(Y/256,Y]$.
+Their product exceeds $2X$, so Proposition~\ref{prop:one-frequency}
+will give
 \begin{equation}\label{eq:prime-lower}
               \Delta(X,Y)\ge\Delta_{\rm pr}(X,Y)\ge 2\pi^{-(k+1)}.
 \end{equation}
-For the variant with density in $[1/2,3/4]$, take primes in
-$(Y/4,Y/2]$ and replace $\log(Y/2)$ by $\log(Y/4)$ in the formula
-for $k$. There are enough primes when $Y\ge6\log X$ and $X$ is large.
+
+Here is an elementary verification. Put
+$\vartheta(y)=\sum_{p\le y}\log p$, summed over primes.
+The least common multiple bound from Section~\ref{sec:intro}
+gives $\sum_{p^a\le y,\ a\ge1}\log p\ge y\log2-O(\log y)$.
+Terms with $a\ge2$ contribute at most $\sqrt y\log y$, since each
+$p\le\sqrt y$ contributes at most $\log y$. For the other direction,
+every prime in $(n,2n]$ divides $\binom{2n}{n}\le4^n$. Taking
+$n=\lceil y/2\rceil$ gives
+$\vartheta(y)-\vartheta(y/2)\le y\log2+O(\log y)$ for $y\ge2$.
+Summing over dyadic intervals gives
+$\vartheta(y)\le 2y\log2+O(\log^2 y)$.
+Thus
+\[
+ \vartheta(Y)-\vartheta(Y/256)\ge
+ \big((1-2/256)\log 2-o(1)\big)Y\ge0.68Y .
+\]
+On the other hand $k\log Y\le(1+O(1/\log Y))\log(2X)+\log Y
+\le(2/3+o(1))Y$. This proves the claim uniformly. We will use
+\[
+    k=\rho+O\left(1+\frac{\rho}{\log Y}\right).
+\]
+For the variant with density in $[1/2,3/4]$, use $Y/2$ in
+place of $Y$ throughout. This works for $Y\ge 3\log X$.
+The numerical factor $3/2$ is convenient for the elementary proof.
+With the prime number theorem one may use $Y\ge(1+\epsilon)\log X$
+for any fixed $\epsilon>0$, by taking primes from $(bY,Y]$ with
+$0<b<\epsilon/(1+\epsilon)$ and replacing $Y/256$ by $bY$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:range}]
 If $\log Y=o(\sqrt{\log X})$, Corollary~\ref{thm:uniform} applies
@@ -192,7 +213,7 @@ $\log Y/\sqrt{\log X}\to\infty$, then $\rho=o(\log Y)$, giving
 $Y^A\Delta(X,Y)\to\infty$ for every fixed $A>0$.
 
 For $Y=X^\delta$ we can take $k=\lfloor1/\delta\rfloor+1$,
-since then $(Y/2)^k>2X$ for large $X$. The lower bound in
+since then $(Y/256)^k>2X$ for large $X$. The lower bound in
 \eqref{eq:prime-lower} is now a positive constant. All the lower
 bounds in this proof use only prime moduli.
 
@@ -209,7 +230,7 @@ bound when $c>\sqrt{(\log\pi)/A}$. Corollary~\ref{thm:uniform}
 gives it for $c<\sqrt{\bstar/(2A)}$. The best constant remains open.
 
 \begin{corollary}\label{cor:rate}
-For sufficiently large $X$ and $3\log X\le Y\le X$, there are
+For sufficiently large $X$ and $\tfrac32\log X\le Y\le X$, there are
 absolute constants $c_1,c_2>0$ such that
 \[
        e^{-c_2\rho}\ll\Delta_{\rm pr}(X,Y)\le\Delta_r(X,Y)
@@ -221,7 +242,7 @@ with absolute implied constants.
 \end{corollary}
 \begin{proof}
 For the prime lower bound use \eqref{eq:prime-lower} and
-$k=O(\rho)$, uniformly for $Y\ge3\log X$. The upper bound follows
+$k=O(\rho)$, uniformly for $Y\ge\tfrac32\log X$. The upper bound follows
 from Theorem~\ref{thm:main} with $c_1=0.148$. For fixed $r$ and
 $\rho<C_\gamma H_r^2$ we use $\Delta_r\le1$, increasing the
 implied constant by a factor depending only on $r$.

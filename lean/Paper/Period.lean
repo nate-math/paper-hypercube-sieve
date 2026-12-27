@@ -28,29 +28,39 @@ theorem hit_period (h : ∀ j < s.m, s.q j ∣ N) (x : ZMod M) :
   rcases s.hit_values (x+N) with h1 | h1 <;> rcases s.hit_values x with h2 | h2 <;>
     simp_all
 
-theorem full_period (h : ∀ j < s.m, s.q j ∣ N) (x : ZMod M) :
-    total N x s.hit = (N:ℝ) * s.p := by
-  have step (a : ZMod M) : total N (a+1) s.hit = total N a s.hit := by
-    have he : total (N+1) a s.hit = total (1+N) a s.hit := by rw [add_comm N]
+theorem periodic_total (f : ZMod M → ℝ) (hf : ∀ a, f (a+N) = f a) (x : ZMod M) :
+    total N x f = (N:ℝ) * 𝔼 a, f a := by
+  have step (a : ZMod M) : total N (a+1) f = total N a f := by
+    have he : total (N+1) a f = total (1+N) a f := by rw [add_comm N]
     rw [total_add, total_add] at he
-    simp only [show ∀ b : ZMod M, total 1 b s.hit = s.hit b by simp [total],
-      Nat.cast_one, s.hit_period h] at he
+    simp only [show ∀ b : ZMod M, total 1 b f = f b by simp [total],
+      Nat.cast_one, hf] at he
     linarith
-  have he (n : ℕ) : total N (x+(n:ZMod M)) s.hit = total N x s.hit := by
+  have he (n : ℕ) : total N (x+(n:ZMod M)) f = total N x f := by
     induction n with
     | zero => simp
     | succ n ih => rw [Nat.cast_succ, ← add_assoc, step, ih]
-  have hconst (a : ZMod M) : total N a s.hit = total N x s.hit := by
+  have hconst (a : ZMod M) : total N a f = total N x f := by
     simpa using he (a-x).val
-  have hm (j : ℕ) : 𝔼 a, s.hit (a+j) = s.p :=
+  have hm (j : ℕ) : 𝔼 a, f (a+j) = 𝔼 y, f y :=
     Fintype.expect_equiv (Equiv.addRight (j:ZMod M)) _ _ fun _ => rfl
   calc
-    _ = 𝔼 a, total N a s.hit := by simp_rw [hconst, Fintype.expect_const]
+    _ = 𝔼 a, total N a f := by simp_rw [hconst, Fintype.expect_const]
     _ = _ := by
       unfold total
       rw [expect_sum_comm]
       simp_rw [hm]
       rw [sum_const, card_range, nsmul_eq_mul]
+
+theorem full_period (h : ∀ j < s.m, s.q j ∣ N) (x : ZMod M) :
+    total N x s.hit = (N:ℝ) * s.p :=
+  periodic_total s.hit (s.hit_period h) x
+
+theorem multiple_window (f : ZMod M → ℝ) (hd : M ∣ N) (hn : 0 < N) (x : ZMod M) :
+    window N x f = 𝔼 y, f y := by
+  have he : (N:ZMod M) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr hd
+  rw [window_div, periodic_total f (fun _ => by rw [he,add_zero]),
+    mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr hn.ne')]
 
 /-- A common period N of the tests need not be the ambient period M. -/
 theorem period_compare (hN : 0 < N) (h : ∀ j < s.m, s.q j ∣ N) (hx : 0 < X) (x : ZMod M) :

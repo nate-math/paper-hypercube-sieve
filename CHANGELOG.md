@@ -47,3 +47,8 @@
 - Proved the exponential estimate for every rate below half the bracketed threshold, including 0.148, and deduced the unrestricted sufficient condition and fixed-power corollary. The same constant works for all starts, test lists, ranks and scales.
 - Connected finite sets of forbidden residues to the cyclic estimates, including negative starts, arbitrary positive common periods and unused moduli.
 - Checked the separate free-cutoff bound in Lean, charging only distinct moduli.
+
+### Prime lower bounds
+
+- Replaced the phase choice in the two-sign proof with a bound by the two extremes. Proved the exact CRT factorization and the corresponding estimates on actual integer windows in Lean.
+- Extended the elementary prime construction to $Y\ge(3/2)\log X$ with the same asymptotic factor count. Formalized the selection using Chebyshev estimates. The optional prime number theorem variant is in prose.
