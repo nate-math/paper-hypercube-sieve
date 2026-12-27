@@ -73,6 +73,41 @@ def spectrum(classes):
     return count
 
 
+
+def shifts(classes):
+    """All starts, shifts, corners and faces for the same order masks as spectrum."""
+    m = 12
+    # Repeat the last level to match the four-bit tree above. Independent
+    # shifts in the same subgroup can be used for both copies.
+    generators = (4, 4, 6, 3)
+    masks = {d: sum(1 << j for j, h in enumerate(generators) if h % d)
+             for d in divisors(m)}
+    f = [int(any(n % q == r for q, r in classes)) for n in range(m)]
+    masses = {d: Fraction(sum(ramanujan(d, i-j) * a * b
+                              for i, a in enumerate(f) for j, b in enumerate(f)), m*m)
+              for d in divisors(m)}
+    totals = [[0]*16 for _ in range(16)]
+    trials = 0
+    for v in product(*(range(0, m, h) for h in generators)):
+        offsets = [sum(v[j] for j in range(4) if x >> j & 1) for x in range(16)]
+        for n in range(m):
+            values = [f[(n+a) % m] for a in offsets]
+            trials += 1
+            for x in range(16):
+                diffs = [(-1)**bin(a).count("1")*values[x ^ a] for a in range(16)]
+                for bit in (1, 2, 4, 8):
+                    for j in range(16):
+                        if j & bit:
+                            diffs[j] += diffs[j ^ bit]
+                for j, d in enumerate(diffs):
+                    totals[x][j] += d*d
+    for row in totals:
+        for mask, s in enumerate(row):
+            expected = sum(a for d, a in masses.items() if not (mask & ~masks[d]))
+            assert Fraction(s, trials) == 2**bin(mask).count("1") * expected
+    return trials*16*16
+
+
 @lru_cache(None)
 def project(values, cutoff):
     """Projection to reduced denominators at most cutoff via exact orders."""
@@ -165,6 +200,7 @@ if __name__ == "__main__":
         [(12, 3), (3, 1), (4, 2)],
     ]
     print("Tree labellings across three systems:", sum(map(spectrum, systems)))
+    print("Additive shift, start, corner and face choices:", sum(map(shifts, systems)))
     checks = witnesses([(4, {0, 1}), (6, {0, 3}), (3, {0}), (4, {1})])
     checks += witnesses([(10, {3, 4}), (15, {7}), (12, {8, 10}), (5, {0}),
                          (6, {5}), (20, {11})])

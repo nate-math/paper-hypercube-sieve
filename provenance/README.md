@@ -13,3 +13,7 @@ The migration used the following immutable source revisions. These identifiers p
 The publication project began at revision `85e98c0cca5f45dc8dee58820783e60a9a9ef7b5`. See [the version history](../CHANGELOG.md) for later changes.
 
 The author must assess the history, understanding of the proofs, final attribution, rights, licensing and deposit declarations for the version under consideration. No such review is inferred from a build or an axiom report.
+
+## Work after the migration
+
+Codex contributed the centered two-sample estimate, the interval weight argument, the analysis of the entire half-block profile, the coordinate-weighted restriction proof and the independent additive-shift transfer. It also wrote the corresponding revisions, checks and new Lean modules. These contributions require author review. The verification inventory identifies the exact claims checked in Lean.

@@ -1,116 +1,152 @@
-\section{A weighted restriction count for decision lists}\label{sec:boolean}
+\section{A weighted count on the cube}\label{sec:boolean}
 
-A term prescribes values on a set of at most $w$ distinct bits of
-$x\in\{0,1\}^n$, with $w\ge1$. Give an ordered list of terms
-vectors of norm at most one in a finite-dimensional real Hilbert
-space. Let $g(x)$ be the vector of the first satisfied term and
-zero if none is satisfied. Write $\nu$ for the probability that
-some term is satisfied, allowing a satisfied term to carry the
-zero vector. Use uniform measure and the Walsh coefficients
-$\wh g(S)=\E_x g(x)(-1)^{\sum_{i\in S}x_i}$.
+A test of an integer reads some of its prime-power digits. Two tests
+may share any of these digits. We first study a model in which the
+input consists of independent bits, and the cost of reading a bit
+can depend on the bit. Section~\ref{sec:encoding} will give a bit at
+the prime $\ell$ a cost proportional to $\log\ell$. The total cost
+of the bits used by one test will then be proportional to the logarithm
+of its modulus.
 
-\begin{lemma}\label{lem:boolean}
-Put
+Let $\mathcal B$ be a finite set of bit positions.
+A \emph{decision list} is a sequence of tests. Test $i$ reads the
+bits in $S_i\subseteq\mathcal B$ and accepts an arbitrary set of
+patterns there. On a uniform input $x\in\{0,1\}^{\mathcal B}$ let
+$g(x)$ be the label of the first accepting test, or zero on a miss.
+The labels lie in a real normed space and have norm at most one.
+A hit can have label zero. Let $\nu$ be the probability of a hit.
+
+Write $x^A$ for $x$ with the bits in $A$ flipped. On the face where
+the bits outside $J$ are fixed, consider the alternating sum
 \[
-  D(\beta)=\sum_{b\ge1}\frac{(4\beta)^b}{b!}(1-2^{-b})^2
-         =e^{4\beta}-2e^{2\beta}+e^\beta,\qquad
-  K_\beta=1+\frac{e^{4\beta}-1}{1-D(\beta)} .
+       D_J g(x)=\sum_{A\subseteq J}(-1)^{|A|}g(x^A).
 \]
-For $0<\beta<\bstar$ we have
+Changing the base corner of the face can change only its sign.
+For example $D_{\{i,j\}}$ is the alternating sum around a square.
+It vanishes if one of the two bits is irrelevant on that square.
+More generally $2^{-|J|}D_J g(x)$ is, up to sign, the Walsh
+coefficient on the full set of free bits of this restriction.
+
+\begin{lemma}[Weighted restrictions]\label{lem:boolean}
+Let $0<\beta<\bstar$ and assign weights $t_j\ge0$ to the bits so that
+\[
+       \prod_{j\in S_i}(1+t_j)\le e^\beta\qquad\text{for every test }i.
+\]
+Put $D(\beta)=e^{4\beta}-2e^{2\beta}+e^\beta$ and
+$K_\beta=1+(e^{4\beta}-1)/(1-D(\beta))$. Then
 \begin{equation}\label{eq:boolean}
- \sum_S\Norm{\wh g(S)}^2(1+2\beta/w)^{|S|}\le K_\beta\nu .
+ \sum_{J\subseteq\mathcal B}
+       \left(\prod_{j\in J}\frac{t_j}{2}\right)
+       \E_x\|D_Jg(x)\|^2\le K_\beta\nu .
 \end{equation}
 \end{lemma}
 
-The positive coefficients show that $D$ increases strictly from
-zero to infinity on the positive half-line. Thus $\bstar$ in
-Section~\ref{sec:intro} is well defined. For the numerical choice
-in the abstract one needs only $D(0.296)<1$. In the positive
-series, the first twelve terms at $0.296$ sum to less than $0.997$,
-and the remainder is at most
-$(4\cdot0.296)^{13}/(13!\,(1-4\cdot0.296/14))<10^{-8}$.
+For labels in a real Hilbert space, the left hand side is
+\begin{equation}\label{eq:restrict}
+ \sum_{S\subseteq\mathcal B}\|\wh g(S)\|^2\prod_{j\in S}(1+2t_j),
+ \qquad \wh g(S)=\E_x g(x)(-1)^{\sum_{j\in S}x_j}.
+\end{equation}
+Indeed the products of bit signs form an orthonormal basis, and
+$D_J$ multiplies such a product by $2^{|J|}$ if $J\subseteq S$
+and by zero otherwise. Apply Parseval and expand the product.
+In particular, if each test reads at most $w\ge1$ bits we may take
+$t_j=\beta/w$. The argument below uses the face sums directly.
 
 \begin{proof}
-For a restriction $\sigma$ leaving exactly the bits in $J$ free,
-let $C(\sigma)$ be the Walsh coefficient of the restricted function
-on the \emph{entire} set $J$. Write $z$ for the fixed bits.
-Expanding gives
-\[
- C(\sigma)=\sum_{S\supseteq J}\wh g(S)
-                     (-1)^{\sum_{i\in S\setminus J}z_i}.
-\]
-For fixed $J$ the characters on the right are distinct functions
-of $z$. Orthogonality and a binomial expansion give, for $t>0$,
-\begin{equation}\label{eq:restrict}
- \sum_S\Norm{\wh g(S)}^2(1+t)^{|S|}
-   =2^{-n}\sum_\sigma (2t)^{|J|}\Norm{C(\sigma)}^2 .
-\end{equation}
-Indeed a set of $a$ free bits leaves $2^{n-a}$ choices of $z$.
-The terms with $J=\varnothing$ contribute $\E\|g\|^2\le\nu$.
+We count the possible ways in which a face can have a nonzero
+alternating sum. Write $S(x)$ for the bit set of the first hit at $x$,
+using the empty set on a miss. Put $t_A=\prod_{j\in A}t_j$.
 
 \smallskip
-\noindent\emph{The cost of continuing.}
-Suppose $J\ne\varnothing$. Take the first term consistent with
-the fixed bits. If there is no such term, or it is already
-satisfied, $C(\sigma)=0$. Otherwise let $B\subseteq J$ be its
-$b\ge1$ free positions. If $B=J$, stop and use
-$\|C(\sigma)\|^2\le1$. Call this a terminal group.
+\noindent\emph{Selecting a group.}
+On a face with $J\ne\varnothing$, choose a corner $y$ whose first
+hit is as early as possible, giving misses the last position.
+Set $B=J\cap S(y)$, $b=|B|$ and $K=J\setminus B$.
+Every $y^T$ with $T\subseteq K$ has the same first hit as $y$.
+Indeed the selected test still accepts, and no earlier one can
+accept anywhere on this face. If the entire face consists of misses
+the labels are all zero.
 
-If $B\ne J$, fix the bits of $B$ to an answer $y$ and write
-$\sigma_y$ for the resulting restriction. The unique satisfying
-answer $y_*$ gives a constant function on the nonempty remaining
-set of bits, so $C(\sigma_{y_*})=0$. Consequently
+If $B$ is empty, $g$ is constant on the face and the sum vanishes.
+If $B=J$, we use the trivial bound $\|D_Jg(y)\|^2\le4^b$ and stop.
+Otherwise $K$ is nonempty. In the expansion over subsets of $B$,
+the child with no flips is constant on the remaining bits and has
+alternating sum zero. Hence
 \begin{align}
- C(\sigma)&=2^{-b}\sum_{y\ne y_*}(-1)^{\sum y_i} C(\sigma_y),
+ D_Jg(y)&=\sum_{\varnothing\ne A\subseteq B}(-1)^{|A|}D_Kg(y^A),
  \notag\\
- \Norm{C(\sigma)}^2
-  &\le \frac{2^b-1}{4^b}
-                   \sum_{y\ne y_*}\Norm{C(\sigma_y)}^2 .\label{eq:branch}
+ \|D_Jg(y)\|^2&\le (2^b-1)
+          \sum_{\varnothing\ne A\subseteq B}\|D_Kg(y^A)\|^2.
+          \label{eq:branch}
 \end{align}
-Iterate \eqref{eq:branch} until a terminal group or a zero term
-is reached. Each history ending in a terminal group contributes
-at most the product of $(2^b-1)/4^b$ over its nonterminal groups.
-The groups partition the original free set.
+Some other answers can also be successful. Counting all the
+nonempty masks is an upper bound.
 
 \smallskip
-\noindent\emph{Recovering a history.}
-From the original restriction form a complete string by filling
-each group with the values satisfying its selected term, even
-when the actual answer along the history was different. The
-complete string satisfies the first selected term. In a separate
-ordered record store the subset of positions of each group
-\emph{within its term}, in a fixed ordering of that term.
-For every nonterminal group also record the nonzero bit mask
-indicating which answers differed from the satisfying ones.
-
-The string and record determine both the restriction and the
-history. Find the first satisfied term in the string. Earlier
-terms were inconsistent on the originally fixed bits. The record
-identifies the free positions of this term. Flip the indicated
-bits to restore the actual answer and proceed to the next group.
-At each step every earlier term is excluded by an originally
-fixed or restored bit, and the selected term is satisfied because
-all its still free positions belong to this group. Once the last
-group is read, erase all recovered positions to recover $\sigma$.
-The terminal group needs no answer.
-
-\smallskip
-\noindent\emph{Summing the costs.}
-There are at most $\nu 2^n$ possible strings. For each nonterminal
-group of size $b$ the positions have at most $\binom wb$ choices,
-and its mask has $2^b-1$ choices. Including \eqref{eq:branch} and
-the weight $(2t)^b$ from \eqref{eq:restrict}, the cost summed
-over choices of that group is at most
+\noindent\emph{Reading the choices from a complete string.}
+We encode the recursion by a nonnegative charge $c(J,x)$.
+Here $x$ is any complete string. Compute $B=J\cap S(x)$,
+$b=|B|$, $K=J\setminus B$, and set
 \[
-             \binom wb (2t)^b(1-2^{-b})^2 .
+ c(J,x)=\begin{cases}
+  0 & B=\varnothing,\\
+  4^b & B\ne\varnothing,\ K=\varnothing,\\
+  (2^b-1)\displaystyle\sum_{\varnothing\ne A\subseteq B}c(K,x^A)
+           & B,K\ne\varnothing .
+ \end{cases}
 \]
-For a terminal group the corresponding bound is
-$\binom wb (2t)^b$. In particular, a one-bit nonterminal group
-costs only a quarter as much as a one-bit terminal group.
-Set $t=2\beta/w$ and use $\binom wb\le w^b/b!$. Summing over
-$b\ge1$ gives at most $D(\beta)$ per nonterminal group and
-$e^{4\beta}-1$ for the terminal group. The factor $2^{-n}$
-in \eqref{eq:restrict} cancels the string count up to $\nu$.
-A geometric sum over the number of nonterminal groups now gives
-\eqref{eq:boolean}.
+For every nonempty $J$ we claim
+\begin{equation}\label{eq:charge}
+       \|D_Jg(x)\|^2\le\sum_{T\subseteq J}c(J,x^T).
+\end{equation}
+Use induction on $|J|$. The sum on the right is independent of
+the base corner. At the earliest corner $y$ the two stopping cases
+are immediate. Otherwise apply induction on the right of
+\eqref{eq:branch}. The resulting bound is
+\[
+ (2^b-1)\sum_{\varnothing\ne A\subseteq B}\sum_{T\subseteq K}
+              c(K,(y^A)^T)=\sum_{T\subseteq K}c(J,y^T),
+\]
+because $S(y^T)=S(y)$ and the flips commute. This is part of
+the nonnegative sum in \eqref{eq:charge}. In this form the encoding
+needs no separate record of test indices. Each complete string
+determines its own first hit.
+
+\smallskip
+\noindent\emph{Summing the charges.}
+For a fixed complete string $x$ we can choose $B$ only inside
+$S=S(x)$. A terminal group costs $4^bt_B$. For a continuing
+group there are $2^b-1$ possible masks in addition to the factor
+$2^b-1$ in \eqref{eq:branch}. Its cost is thus
+\[
+          t_B(2^b-1)^2=4^bt_B(1-2^{-b})^2 .
+\]
+Write $A_u=\prod_{j\in S}(1+u t_j)$. The total terminal cost is
+$A_4-1$, and the total continuation cost is
+\[
+  \sum_{B\subseteq S}t_B(2^{|B|}-1)^2
+     = A_4-2A_2+A_1
+     \le (A_2-1)^2+A_1-1\le D(\beta).
+\]
+Here $A_4\le A_2^2$, $1\le A_2\le A_1^2$ and $A_1\le e^\beta$.
+Let $R=\max_x\sum_J t_Jc(J,x)$. After choosing a group and
+a mask, summing over the remaining subsets costs at most $R$,
+since they belong to the complement of $S$. Consequently
+$R\le e^{4\beta}-1+D(\beta)R$, giving $R\le K_\beta-1$.
+On a miss all charges vanish.
+
+Average \eqref{eq:charge} over $x$. Each translate has the same
+average, producing $2^{|J|}$ copies. After inserting the weights
+in \eqref{eq:boolean} the nonempty $J$ therefore contribute at
+most $R\nu$. The empty set contributes $\E\|g\|^2\le\nu$.
 \end{proof}
+
+The series
+\[
+        D(\beta)=\sum_{b\ge1}\frac{(4\beta)^b}{b!}(1-2^{-b})^2
+\]
+increases strictly from zero to infinity. This proves existence
+and uniqueness of $\bstar$ in Section~\ref{sec:intro}.
+For the numerical value, summing through $b=12$ and bounding
+the remainder by $(4\beta)^{13}/(13!\,(1-4\beta/14))$ at the two
+endpoints gives $0.296460<\bstar<0.296461$.

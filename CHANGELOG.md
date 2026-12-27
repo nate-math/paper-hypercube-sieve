@@ -18,3 +18,8 @@
 
 - Proved a uniform approximation of \((X/M)(F_I-F)\) by its first harmonic with remainder \(O((3\pi)^{-k})\). The proof uses pairwise coprimality to control frequencies up to \(100^k\), then Parseval.
 - For every length through half a period the relative loss in the two-sided lower bound improves from \(O(k^{-2})\) to \(O(3^{-k})\). Large primes and half-period windows show the leading constant is sharp for this family. This does not establish the optimal rate among all systems.
+
+### Coordinate weights and a finite order transfer
+
+- Generalized the restriction estimate to arbitrary acceptance sets and bit weights with a multiplicative budget. Formalized the complete face-sum inequality in Lean, including the construction of the first accepting index, the recursion and both factors in the cost of a failure.
+- Replaced the block-size limit with one independent additive shift per prime-power level. Retained the equivalent digit-tree argument. Added an exact comparison on the same systems.

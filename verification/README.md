@@ -24,3 +24,11 @@ These hypotheses are theorem arguments. An axiom report cannot discharge them. T
 [Comparison.lean](../lean/Paper/Comparison.lean) proves the deterministic step for arbitrary nonempty finite samples. Its witness predicate says that each miss forces \(W=0\), and that on a hit some vector in the unit ball has inner product \(1-P\) with \(Z\). It proves the charge, the identity centered at any scalar and the estimate with constants \(3Dp(1-p)+(2+8D)e\). Here \(e\) is the reference mean of \((W-P)^2+\|Z\|^2\). The three sample estimates in the type of `squareComparison` are precisely the linear, centered square and envelope inequalities. They are explicit hypotheses of this abstract lemma. Arithmetic construction of the witnesses and spacing estimates are separate claims.
 
 See [the mathematical review](review.md) for the first reconstruction of the arguments.
+
+## Weighted restrictions
+
+[Cube.lean](../lean/Paper/Cube.lean) represents a bit string by the set of positions where it is one. `face` sums over all symmetric differences with subsets of the free set. Multiplying a label by global parity before summation introduces a common sign relative to the alternating sum in the paper. The squared norms agree.
+
+[Restriction.lean](../lean/Paper/Restriction.lean) formalizes the pointwise recursive charge. [Weights.lean](../lean/Paper/Weights.lean) proves the product estimates including the square on the mask count. [Decision.lean](../lean/Paper/Decision.lean) constructs the least accepting index from arbitrary predicates that depend only on the indicated bit sets. The conclusion of `HypercubeSieve.Cube.weighted` is the full face-sum inequality, with \(L=\exp(\beta)\) and \(1+\texttt{overhead}(L)=K_\beta\). There is no input describing a switching lemma, Walsh tail or encoding. The label of the default index is required to be zero.
+
+The additive-shift check in `identities.py` uses 663,552 choices of system, shift vector, starting point, corner and face. Both embeddings use the same four bit positions at period 12, repeating the level at 3 with independent randomness for the second bit. The exact squared face sums and the averaged Walsh coefficients are checked against the same order masses.

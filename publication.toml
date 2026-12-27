@@ -22,12 +22,13 @@ status = "prose"
 
 [[claim]]
 result = "Weighted restriction lemma"
-scope = "Hilbert-valued decision lists, with the squared failure factor"
-status = "prose"
+scope = "Arbitrary finite bit sets and acceptance patterns, bounded labels in real normed spaces, nonnegative coordinate weights and a multiplicative budget L with L^4−2L²+L<1. Uses unnormalized face sums, not a supplied restriction estimate."
+status = "checked"
+declarations = ["HypercubeSieve.Cube.Selection.restriction", "HypercubeSieve.Cube.failure_subsets", "HypercubeSieve.Cube.Selection.total_charge", "HypercubeSieve.Cube.weighted"]
 
 [[claim]]
-result = "Averaged Walsh identity and first-hit moment"
-scope = "Full prime-power order via random tree labels and the limit in the block size"
+result = "Averaged face sums and first-hit moment"
+scope = "Full prime-power order via independent uniform additive shifts"
 status = "prose"
 
 [[claim]]
