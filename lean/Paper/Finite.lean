@@ -51,16 +51,16 @@ theorem envelope_window (hlt : L ≤ T) (hh : 0 < H) (ht : T^2 ≤ (H:ℝ))
 attribute [local instance] InnerProductSpace.rclikeToReal
 
 include a in
-theorem compare (hy : 1 < Y) (hs : s.bounded Y) (hb : Good β) (hl : 1 ≤ L)
+theorem compare {C : ℝ} (hy : 1 < Y) (hs : s.bounded Y) (hb : s.allows β C) (hl : 1 ≤ L)
     (hlt : L ≤ T) (hyt : Y ≤ T) (hx : 0 < X) (x : ZMod M) :
     |window X x s.hit - s.p| ≤
       3 * loss T X * (s.p * (1-s.p)) + (2 + 8 * loss T X) *
-        (2 * B^2 * ((K β * s.p) / L ^ (β / Real.log Y))) := by
+        (2 * B^2 * ((C * s.p) / L ^ (β / Real.log Y))) := by
   have ht := hl.trans hlt
   have hd := loss_nonneg T X
   have hp := s.p_nonneg
   have hq := s.p_le
-  have hc := hb.one_le
+  have hc := (System.allows.bounds s hb).2
   have hf := sub_nonneg.mpr hq
   have hK := zero_le_one.trans hc
   by_cases h : ∃ y, s.hit y = 1
@@ -83,6 +83,24 @@ end Resolution
 
 namespace System
 
+/-- Explicit bound with either numerical restriction on the exponent. -/
+theorem smooth_compare_at {C : ℝ} (s : System M) (hy : 1 < Y) (hs : s.bounded Y) (hb : s.allows β C)
+    {r : ℕ} (hr : 1 ≤ r) (hrank : s.rankBound r)
+    (hq : 1 < Q) (hd : 0 < δ) (hd' : δ ≤ 1)
+    (hn : 32 * (harmonic r)^2 * (Real.log Y / Real.log Q) ≤ δ^2)
+    (hx : 0 < X) (x : ZMod M) :
+    |window X x s.hit - s.p| ≤
+      3 * loss (Y*Q) X * (s.p * (1-s.p)) + (2 + 8 * loss (Y*Q) X) *
+        (8 * ((C * s.p) / (Q ^ (1-δ)) ^ (β / Real.log Y))) := by
+  obtain ⟨a⟩ := Resolution.smooth_exists s hy hs hr hrank hq hd hd' hn
+  have hL : 1 ≤ Q ^ (1-δ) := Real.one_le_rpow hq.le (sub_nonneg.mpr hd')
+  have hq' := zero_lt_one.trans hq
+  have hT : Q ^ (1-δ) ≤ Y*Q :=
+    (Real.rpow_le_self_of_one_le hq.le (sub_le_self _ hd.le)).trans
+      (le_mul_of_one_le_left hq'.le hy.le)
+  have hY : Y ≤ Y*Q := le_mul_of_one_le_right (zero_le_one.trans hy.le) hq.le
+  simpa only [show (2:ℝ) * 2^2 = 8 by norm_num] using a.compare hy hs hb hL hT hY hx x
+
 /-- Explicit interval bound with an arbitrary admissible scale Q.
 There are no analytic or combinatorial inputs. -/
 theorem smooth_compare (s : System M) (hy : 1 < Y) (hs : s.bounded Y) (hb : Good β)
@@ -92,15 +110,8 @@ theorem smooth_compare (s : System M) (hy : 1 < Y) (hs : s.bounded Y) (hb : Good
     (hx : 0 < X) (x : ZMod M) :
     |window X x s.hit - s.p| ≤
       3 * loss (Y*Q) X * (s.p * (1-s.p)) + (2 + 8 * loss (Y*Q) X) *
-        (8 * ((K β * s.p) / (Q ^ (1-δ)) ^ (β / Real.log Y))) := by
-  obtain ⟨a⟩ := Resolution.smooth_exists s hy hs hr hrank hq hd hd' hn
-  have hL : 1 ≤ Q ^ (1-δ) := Real.one_le_rpow hq.le (sub_nonneg.mpr hd')
-  have hq' := zero_lt_one.trans hq
-  have hT : Q ^ (1-δ) ≤ Y*Q :=
-    (Real.rpow_le_self_of_one_le hq.le (sub_le_self _ hd.le)).trans
-      (le_mul_of_one_le_left hq'.le hy.le)
-  have hY : Y ≤ Y*Q := le_mul_of_one_le_right (zero_le_one.trans hy.le) hq.le
-  simpa only [show (2:ℝ) * 2^2 = 8 by norm_num] using a.compare hy hs hb hL hT hY hx x
+        (8 * ((K β * s.p) / (Q ^ (1-δ)) ^ (β / Real.log Y))) :=
+  s.smooth_compare_at hy hs (Or.inl ⟨hb,rfl⟩) hr hrank hq hd hd' hn hx x
 
 end System
 end HypercubeSieve

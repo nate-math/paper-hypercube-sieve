@@ -25,3 +25,5 @@ The uniform upper bounds in the new Lean development were derived directly from 
 Codex formalized the prime half-block systems, replaced the two-sign weighting argument with a direct bound by the extremes, and proved prime selection using elementary Chebyshev estimates. It used those systems and the new upper estimates to prove the sequence-level range and the bounded-rank criterion. The earlier conditional proof is preserved in the migration and in all revisions through `8c604d3`.
 
 Codex derived the coprime interval estimate and the two-sided limited-independence result using a Poisson polynomial problem. The manuscript cites antecedents on Selberg's model problem and the discrete moment problem. Codex wrote the accompanying lattice, interpolation and moment checks. These results are separate from the principal interval and range theorems in Lean.
+
+Codex derived and formalized the separate moment thresholds at fixed rank. It also contributed the endpoint example using orthogonal labels at distinct primes.

@@ -22,16 +22,20 @@ theorem rho_mul (X : ℕ) (hy : 1 < Y) : rho X Y * Real.log Y = Real.log X :=
 
 namespace Scale
 
-theorem choose (hg : 0 < γ) (hg' : γ < betaStar/2) :
-    ∃ β c u : ℝ, Good β ∧ 0 < c ∧ c < 1 ∧ 0 < u ∧ 2*u = 1-c ∧ γ ≤ β*u*(1-c) := by
-  obtain ⟨β,h₁,h₂⟩ := exists_between (show 2*γ < betaStar by linarith)
+theorem choose_under {b : ℝ} (hg : 0 < γ) (hg' : γ < b/2) :
+    ∃ β c u : ℝ, (0 < β ∧ β < b) ∧ 0 < c ∧ c < 1 ∧ 0 < u ∧ 2*u = 1-c ∧ γ ≤ β*u*(1-c) := by
+  obtain ⟨β,h₁,h₂⟩ := exists_between (show 2*γ < b by linarith)
   have hb : 0 < β := by linarith
   let c := (β-2*γ)/(4*β)
   have hc : 0 < c := div_pos (sub_pos.mpr h₁) (by positivity)
   have he : c * (4*β) = β - 2*γ := div_mul_cancel₀ _ (by positivity)
   have hc' : c < 1 := by nlinarith
-  refine ⟨β,c,(1-c)/2,good_iff.mpr ⟨hb,h₂⟩,hc,hc',by linarith, by ring, ?_⟩
+  refine ⟨β,c,(1-c)/2,⟨hb,h₂⟩,hc,hc',by linarith, by ring, ?_⟩
   nlinarith [mul_nonneg hb.le (sq_nonneg c)]
+
+theorem choose (hg : 0 < γ) (hg' : γ < betaStar/2) :
+    ∃ β c u : ℝ, Good β ∧ 0 < c ∧ c < 1 ∧ 0 < u ∧ 2*u = 1-c ∧ γ ≤ β*u*(1-c) := by
+  simpa only [good_iff] using choose_under hg hg'
 
 theorem saving (hy : 1 < Y) (hx : Y ≤ (X:ℝ)) (hr : 4/c ≤ rho X Y)
     (hc : 0 < c) (hu : 0 < u) (hu' : 2*u = 1-c) (hy' : 2*γ/c ≤ Real.log Y) :

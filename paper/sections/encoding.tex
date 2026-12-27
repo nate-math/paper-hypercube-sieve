@@ -143,3 +143,86 @@ Indeed the indicator of agreement on $J_d$ is the product over
 $j\in J_d$ of $(1+(-1)^{x_j+y_j})/2$. Expanding that product
 and averaging against the Walsh sign of $S$ in both variables
 extracts precisely the displayed coefficient.
+
+\subsection{A larger exponent at fixed rank}\label{sec:rank}
+
+The use of separate bits at the same prime has a small cost in
+Theorem~\ref{thm:moment}. We can exclude faces that use two of
+these bits and redistribute their weight exactly. Define
+\[
+ D_r(\beta)=(4e^{\beta/r}-3)^r-2(2e^{\beta/r}-1)^r+e^\beta
+\]
+and let $\beta_r$ be the positive solution of $D_r(\beta_r)=1$.
+
+\begin{proposition}\label{prop:rank}
+If $\omega(q_i)\le r$, \eqref{eq:moment} and \eqref{eq:tail} hold for
+$0<\beta<\beta_r$ with
+\[
+              K_{r,\beta}=1+
+               \frac{(4e^{\beta/r}-3)^r-1}{1-D_r(\beta)}
+\]
+in place of $K_\beta$. We have $\bstar<\beta_r\le\log2$,
+$\beta_1=\log2$ and $\beta_2=2\log((8+\sqrt{10})/9)$.
+\end{proposition}
+\begin{proof}
+Put $\alpha=\beta/\log Y$ and assign
+$t_{\ell,a}=\ell^{a\alpha}-\ell^{(a-1)\alpha}$.
+In \eqref{eq:boolean} sum only over sets $J$ using at most one
+level at each prime. The proof of \eqref{eq:charge} is unchanged.
+When adding up the charges, allow all such group choices inside
+$S(x)$ and then all such remaining sets outside $S(x)$.
+This can only increase the sum, since a collision of primes between
+two groups is allowed in this upper bound.
+
+On $J_q$ the generating function for a single group is now
+\[
+ A_c=\prod_{\ell\mid q,\ \ell\ {\rm prime}} (1+c u_\ell),
+ \qquad u_\ell=\sum_{a=1}^{v_\ell(q)} t_{\ell,a}
+                 =\ell^{\alpha v_\ell(q)}-1 .
+\]
+For $c=1$ we get $q^\alpha$. The same calculation on
+$J_{d_\theta}$ thus gives exactly the required order weight,
+by \eqref{eq:identity}. The terminal and continuation costs are
+$A_4-1$ and $A_4-2A_2+A_1$.
+
+To bound them, pad the $u_\ell$ by zeros to length $r$. Write
+$x=e^{\beta/r}$, $y=A_2^{1/r}$. We have
+\[
+       A_1\le x^r,\qquad y\le 2x-1,\qquad A_4\le (2y-1)^r .
+\]
+Indeed for $a_i\ge1$ of geometric mean $z$,
+$\prod_i(2a_i-1)\le (2z-1)^r$, by applying the arithmetic-geometric
+mean inequality to $2-1/a_i$ and then to $1/a_i$.
+Apply this with $a_i=1+u_i$ and $a_i=1+2u_i$.
+The function $(2y-1)^r-2y^r$ is nondecreasing on $y\ge1$.
+This gives the claimed two costs and the same geometric summation.
+
+Finally, $D_r$ is the continuation sum for $r$ equal weights
+$u=e^{\beta/r}-1$. Its expansion has positive coefficients in
+all degrees $1,\ldots,r$, with coefficient $\binom rj(2^j-1)^2$
+at $u^j$. Hence it increases from zero to infinity and is at
+least $e^\beta-1$. For $\beta>0$ it is strictly below $D(\beta)$
+by the strict inequality $A_2<A_1^2$ in the proof of
+Lemma~\ref{lem:boolean}. This proves the bounds on the root.
+For $r=1,2$ the polynomials are $u$ and $2u+9u^2$, respectively.
+\end{proof}
+
+The first-hit moment cannot hold at $\beta=\log 2$ even for prime
+moduli. To see this, take $m$ distinct primes in $[Y/256,Y]$, with
+$Y$ so large that $\log Y\ge m$. Such primes exist by the supply
+estimate in Section~\ref{sec:sharpness}. At each prime $q_i$ choose
+a proportion $p_i$ of residues within $1/q_i$ of $1/\sqrt m$, and
+give the hits distinct orthogonal unit labels. By independence and
+Parseval in each coordinate the moment is
+\[
+ \sum_{i=1}^m
+ \big(p_i^2+\lambda_i p_i(1-p_i)\big)
+ \prod_{j<i}\big((1-p_j)^2+\lambda_j p_j(1-p_j)\big),
+ \qquad \lambda_i=q_i^{(\log 2)/\log Y}.
+\]
+Indeed each term uses the failures before $i$ and the success at
+$i$, and a nonconstant local character contributes order $q_i$.
+Here $\lambda_i=2+O(1/m)$, so each factor in the product is
+$1+O(1/m)$ and each summand is $\gg1/\sqrt m$. This growth
+concerns the vector moment. It gives no upper limit of
+$(\log 2)/2$ on the discrepancy rate.

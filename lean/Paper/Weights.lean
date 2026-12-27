@@ -95,12 +95,12 @@ theorem group_sum (t : ι → ℝ) (S : Finset ι) (R : ℝ) :
 
 namespace Selection
 
-variable (d : Selection ι) (t : ι → ℝ) (ht : ∀ i, 0 ≤ t i)
+variable (d : Selection ι) (w : Finset ι → ℝ) (hw : ∀ J, 0 ≤ w J)
 
-theorem fixed_group {B S x : Finset ι} (hb : B ⊆ d.bits x) (hb' : B.Nonempty)
+theorem fixed_group (hw0 : w ∅ = 1) {B S x : Finset ι} (hb : B ⊆ d.bits x) (hb' : B.Nonempty)
     (hs : Disjoint S (d.bits x)) (n : ℕ) {R : ℝ}
-    (ih : ∀ y, (∑ K ∈ S.powerset, (∏ i ∈ K, t i) * d.charge n K y) ≤ R) :
-    (∑ K ∈ S.powerset, (∏ i ∈ K, t i) * d.charge (n+1) (B ∪ K) x) ≤
+    (ih : ∀ y, (∑ K ∈ S.powerset, w K * d.charge n K y) ≤ R) :
+    (∑ K ∈ S.powerset, w K * d.charge (n+1) (B ∪ K) x) ≤
       4^B.card + ((2:ℝ)^B.card-1)^2 * R := by
   have hcoeff : 0 ≤ (2:ℝ)^B.card-1 := sub_nonneg.mpr (one_le_pow₀ (by norm_num))
   let masks := B.powerset.erase ∅
@@ -112,7 +112,7 @@ theorem fixed_group {B S x : Finset ι} (hb : B ⊆ d.bits x) (hb' : B.Nonempty)
     rfl
   calc
     _ = ∑ K ∈ S.powerset, ((if K = ∅ then (4:ℝ)^B.card else 0) +
-      ((2:ℝ)^B.card-1) * ∑ A ∈ masks, (∏ i ∈ K, t i) * d.charge n K (x ∆ A)) := by
+      ((2:ℝ)^B.card-1) * ∑ A ∈ masks, w K * d.charge n K (x ∆ A)) := by
         refine sum_congr rfl fun K hK => ?_
         have hdk := hs.mono_left (mem_powerset.mp hK)
         have hbk : (B ∪ K) ∩ d.bits x = B := by
@@ -124,22 +124,24 @@ theorem fixed_group {B S x : Finset ι} (hb : B ⊆ d.bits x) (hb' : B.Nonempty)
         rw [charge]
         simp only [hbk, hks, ite_eq_right hb'.ne_empty]
         by_cases hk : K = ∅
-        · simp [hk]
+        · simp [hk, hw0]
         · rw [ite_eq_right hk, ite_eq_right hk, zero_add, ← mul_sum]
           exact mul_left_comm _ _ _
     _ = 4^B.card + ((2:ℝ)^B.card-1) *
-        ∑ A ∈ masks, ∑ K ∈ S.powerset, (∏ i ∈ K, t i) * d.charge n K (x ∆ A) := by
+        ∑ A ∈ masks, ∑ K ∈ S.powerset, w K * d.charge n K (x ∆ A) := by
         rw [sum_add_distrib, sum_ite_eq', ite_eq_left (mem_powerset.mpr (empty_subset _)),
           ← mul_sum, sum_comm]
     _ ≤ 4^B.card + ((2:ℝ)^B.card-1) * ∑ _A ∈ masks, R :=
       add_le_add le_rfl (mul_le_mul_of_nonneg_left (sum_le_sum fun A _ => ih (x ∆ A)) hcoeff)
     _ = _ := by rw [sum_const, nsmul_eq_mul, hcount]; ring
 
-include ht in
-theorem total_charge {R : ℝ} (hr : 0 ≤ R)
-    (hcost : ∀ x, gen t (d.bits x) 4 - 1 + failure t (d.bits x) * R ≤ R)
+include hw in
+theorem total_charge (hw0 : w ∅ = 1) {R : ℝ} (hr : 0 ≤ R)
+    (hmul : ∀ A B, Disjoint A B → w (A ∪ B) ≤ w A * w B)
+    (hcost : ∀ x, (∑ B ∈ (d.bits x).powerset.erase ∅, w B *
+        (4^B.card + ((2:ℝ)^B.card-1)^2 * R)) ≤ R)
     (n : ℕ) (S x : Finset ι) :
-    (∑ J ∈ S.powerset, (∏ i ∈ J, t i) * d.charge n J x) ≤ R := by
+    (∑ J ∈ S.powerset, w J * d.charge n J x) ≤ R := by
   induction n generalizing S x with
   | zero => simpa [charge]
   | succ n ih =>
@@ -152,28 +154,30 @@ theorem total_charge {R : ℝ} (hr : 0 ≤ R)
       · exact mem_union_left _ h
       · exact mem_union_right _ (mem_sdiff.mpr ⟨hi,h⟩)
     calc
-      _ ≤ ∑ J ∈ (B ∪ K).powerset, (∏ i ∈ J, t i) * d.charge (n+1) J x :=
+      _ ≤ ∑ J ∈ (B ∪ K).powerset, w J * d.charge (n+1) J x :=
         sum_le_sum_of_subset_of_nonneg (powerset_mono.mpr hs) fun J _ _ =>
-          mul_nonneg (prod_nonneg fun i _ => ht i) (d.nonneg _ _ _)
+          mul_nonneg (hw J) (d.nonneg _ _ _)
       _ = ∑ A ∈ B.powerset.erase ∅, ∑ T ∈ K.powerset,
-          (∏ i ∈ A ∪ T, t i) * d.charge (n+1) (A ∪ T) x := by
+          w (A ∪ T) * d.charge (n+1) (A ∪ T) x := by
         rw [split_subsets hd, ← sum_erase_add B.powerset _ (mem_powerset.mpr (empty_subset _))]
         refine (add_eq_left.mpr (sum_eq_zero fun T hT => ?_))
         have hd' := hd.symm.mono_left (mem_powerset.mp hT)
         have h : T ∩ d.bits x = ∅ := disjoint_iff_inter_eq_empty.mp hd'
         simp [charge, h]
       _ ≤ ∑ A ∈ B.powerset.erase ∅,
-            (∏ i ∈ A, t i) * (4^A.card + ((2:ℝ)^A.card-1)^2 * R) := by
+            w A * (4^A.card + ((2:ℝ)^A.card-1)^2 * R) := by
         refine sum_le_sum fun A hA => ?_
         obtain ⟨ha',ha⟩ := mem_erase.mp hA
         have has := mem_powerset.mp ha
         refine le_trans ?_ (mul_le_mul_of_nonneg_left
-          (d.fixed_group t has (nonempty_iff_ne_empty.mpr ha') hd.symm n
-            (fun y => ih K y)) (prod_nonneg fun i _ => ht i))
+          (d.fixed_group w hw0 has (nonempty_iff_ne_empty.mpr ha') hd.symm n
+            (fun y => ih K y)) (hw A))
         rw [mul_sum]
-        refine sum_le_sum fun T hT => le_of_eq ?_
-        rw [prod_union (hd.mono has (mem_powerset.mp hT)), mul_assoc]
-      _ ≤ _ := by rw [group_sum]; exact hcost x
+        refine sum_le_sum fun T hT => ?_
+        rw [← mul_assoc]
+        exact mul_le_mul_of_nonneg_right (hmul A T (hd.mono has (mem_powerset.mp hT)))
+          (d.nonneg _ _ _)
+      _ ≤ _ := hcost x
 
 end Selection
 end HypercubeSieve.Cube

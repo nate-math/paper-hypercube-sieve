@@ -62,3 +62,8 @@
 
 - Proved a uniform estimate for the probability of no successes under limited independence. The golden ratio gives the sharp exponential rate for both signs, up to polynomial factors. Added exact finite tests of the polynomial and moment arguments.
 - Transferred the bound to pairwise coprime tests and systems of prime powers, with relative error for rare survivors down to the stated half-logarithmic threshold. No claim of optimality on integer intervals is made.
+
+### Larger exponents for each fixed rank
+
+- Grouped levels by prime and used the exact cost of a grouped restriction. Derived the optimal continuation budget with a given number of groups. Every fixed rank gives a strictly larger exponent than the common bound. The graph example now allows 0.215.
+- Formalized the submultiplicative charge estimate, grouped transfer, threshold comparisons and interval result for ordinary residue sets. Added an endpoint obstruction for the vector moment on prime moduli.

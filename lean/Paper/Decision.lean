@@ -86,29 +86,31 @@ theorem mean_face (f : Finset ι → ℝ) (J : Finset ι) :
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A version retaining the exact generating functions of individual
-terms. R is the geometric continuation budget. -/
+/-- Faces may have submultiplicative weights. In particular, some
+groups of bits can be ineligible to appear together. -/
 theorem Selection.moment (d : Selection ι) (v : ℕ → E)
     (hv : ∀ j ≤ d.m, ‖v j‖ ≤ 1) (hz : v d.m = 0)
-    (t : ι → ℝ) (ht : ∀ i, 0 ≤ t i) {R : ℝ} (hr : 0 ≤ R)
-    (hcost : ∀ x, gen t (d.bits x) 4 - 1 + failure t (d.bits x) * R ≤ R) :
-    (∑ J : Finset ι, (∏ i ∈ J, t i / 2) * (𝔼 x, ‖face (d.signed v) J x‖^2)) ≤
+    (w : Finset ι → ℝ) (hw : ∀ J, 0 ≤ w J) (hw0 : w ∅ = 1)
+    (hmul : ∀ A B, Disjoint A B → w (A ∪ B) ≤ w A * w B) {R : ℝ} (hr : 0 ≤ R)
+    (hcost : ∀ x, (∑ B ∈ (d.bits x).powerset.erase ∅, w B *
+        (4^B.card + ((2:ℝ)^B.card-1)^2 * R)) ≤ R) :
+    (∑ J : Finset ι, (w J / 2^J.card) * (𝔼 x, ‖face (d.signed v) J x‖^2)) ≤
       (1+R) * 𝔼 x, d.hit x := by
   let n := Fintype.card ι
   have free (J : Finset ι) (hj : J ≠ ∅) :
-      (∏ i ∈ J, t i / 2) * (𝔼 x, ‖face (d.signed v) J x‖^2) ≤
-      (∏ i ∈ J, t i) * (𝔼 x, d.charge n J x) := by
+      (w J / 2^J.card) * (𝔼 x, ‖face (d.signed v) J x‖^2) ≤
+      w J * (𝔼 x, d.charge n J x) := by
     refine (mul_le_mul_of_nonneg_left (expect_le_expect
       (fun x _ => d.restriction v hv n J x (nonempty_iff_ne_empty.mpr hj)
-        (card_le_univ J))) (prod_nonneg fun i _ => div_nonneg (ht i) (by norm_num))).trans_eq ?_
-    rw [mean_face, prod_div_distrib, prod_const, ← mul_assoc,
+        (card_le_univ J))) (div_nonneg (hw J) (by positivity))).trans_eq ?_
+    rw [mean_face, ← mul_assoc,
       div_mul_cancel₀ _ (by positivity)]
   have paid (x : Finset ι) :
-      (∑ J : Finset ι, (∏ i ∈ J, t i) * d.charge n J x) ≤ R * d.hit x := by
+      (∑ J : Finset ι, w J * d.charge n J x) ≤ R * d.hit x := by
     rcases (d.le x).eq_or_lt with hx | hx
     · simp [d.charge_miss n _ x hx, hit, hx]
     · simpa only [powerset_univ, hit, ite_eq_left hx, mul_one] using
-        d.total_charge t ht hr hcost n univ x
+        d.total_charge w hw hw0 hr hmul hcost n univ x
   have base (x : Finset ι) : ‖face (d.signed v) ∅ x‖^2 ≤ d.hit x := by
     have hs : face (d.signed v) ∅ x = d.signed v x := by
       simp [face, show x ∆ (∅ : Finset ι) = x from symmDiff_bot _]
@@ -116,7 +118,7 @@ theorem Selection.moment (d : Selection ι) (v : ℕ → E)
     rcases (d.le x).eq_or_lt with hx | hx
     · simp [hit, hx, hz]
     · simpa [hit, hx] using pow_le_pow_left₀ (norm_nonneg _) (hv _ (d.le x)) 2
-  rw [← sum_erase_add _ _ (mem_univ (∅ : Finset ι)), prod_empty, one_mul,
+  rw [← sum_erase_add _ _ (mem_univ (∅ : Finset ι)), hw0, card_empty, pow_zero, div_one, one_mul,
     add_mul, one_mul, add_comm (𝔼 x, d.hit x)]
   refine add_le_add ((sum_le_sum fun J hj => free J (mem_erase.mp hj).1).trans ?_)
     (expect_le_expect fun x _ => base x)
@@ -138,7 +140,11 @@ theorem weighted (m : ℕ) (test : ℕ → Finset ι → Prop) (S : ℕ → Fins
       (1 + overhead L) * 𝔼 x, if firstHit m test x < m then (1:ℝ) else 0 := by
   let d := select m test S reads
   have hr := overhead_nonneg hl hd
-  refine d.moment v hv hz t ht hr fun x => ?_
+  simp only [prod_div_distrib, prod_const]
+  refine d.moment v hv hz (fun J => ∏ i ∈ J, t i)
+    (fun J => prod_nonneg fun i _ => ht i) (by simp)
+      (fun A B h => (prod_union h).le) hr fun x => ?_
+  rw [group_sum]
   have hw : (∏ i ∈ d.bits x, (1+t i)) ≤ L := by
     change (∏ i ∈ (if firstHit m test x < m then S (firstHit m test x) else ∅), _) ≤ L
     split

@@ -1,6 +1,7 @@
 module
 
 public import Paper.Polynomials
+public import Paper.RankMoment
 
 /-! The periodic mean of the polynomial envelope is a squared spectral tail. -/
 
@@ -71,12 +72,15 @@ theorem Z_tail :
 
 /-- Only the loss from the column norm remains. There is no factor for
 the number of tests and no square root in the tail exponent. -/
-theorem envelope (hy : 1 < Y) (hs : s.bounded Y) (hb : Good β) (hl : 0 < L) :
+theorem envelope {C : ℝ} (hy : 1 < Y) (hs : s.bounded Y) (hb : s.allows β C) (hl : 0 < L) :
     𝔼 x, budget a.W (s.P L) a.Z x ≤
-      2 * B^2 * ((K β * s.p) / L ^ (β / Real.log Y)) := by
-  have h1 := s.tail hy hs hb zero_lt_one a.row a.unit a.miss (above M L) hl tail_mem
-  have h2 := s.tail_hit hy hs hb (above M L) hl tail_mem
-  simp only [one_pow, one_mul] at h1
+      2 * B^2 * ((C * s.p) / L ^ (β / Real.log Y)) := by
+  have h1 := s.tail_at hy hs hb a.row a.unit a.miss (above M L) hl tail_mem
+  have hu (j : ℕ) (_ : j ≤ s.m) : ‖s.oneLabel j‖ ≤ 1 := by
+    unfold System.oneLabel
+    split <;> simp
+  have h2 := s.tail_at hy hs hb s.oneLabel hu (by simp [System.oneLabel]) (above M L) hl tail_mem
+  rw [s.one_eq] at h2
   unfold budget
   rw [expect_add_distrib, mul_assoc, two_mul]
   exact add_le_add (a.W_tail.trans (mul_le_mul_of_nonneg_left h1 (sq_nonneg _)))

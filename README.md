@@ -6,7 +6,7 @@ For each modulus at most $Y$, forbid any set of residue classes. Let $p$ be the 
 
 $$|p_I-p|\ll p\exp(-0.148\rho)\qquad(\rho\ge C H_r^2).$$
 
-The error is relative to the hits and additive for the survivors. The paper gives the precise range of simultaneous savings of all fixed powers of $Y$. For bounded $r$, the worst absolute error tends to zero exactly when $Y=X^{o(1)}$. Sufficiency for unrestricted moduli at this last scale remains open in this draft.
+The error is relative to the hits and additive for the survivors. There is a [sharper exponent](paper/sections/encoding.tex) at each fixed rank. For moduli divisible by at most two distinct primes we can use 0.215. The paper gives the precise range of simultaneous savings of all fixed powers of $Y$. For bounded $r$, the worst absolute error tends to zero exactly when $Y=X^{o(1)}$. Sufficiency for unrestricted moduli at this last scale remains open in this draft.
 
 The same method gives explicit polynomial sandwiches for width-$w$ DNF formulas. For fixed relative error, $O(w\log^2(2w))$-wise uniformity suffices regardless of the number of terms. See [bounded independence](paper/sections/products.tex).
 

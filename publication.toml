@@ -18,6 +18,17 @@ status = "checked"
 declarations = ["HypercubeSieve.betaStar_bounds", "HypercubeSieve.betaStar_eq", "HypercubeSieve.good_iff", "HypercubeSieve.System.period_compare", "HypercubeSieve.interval", "ProgressionSieve.miss_gap", "HypercubeSieve.sieve", "HypercubeSieve.sieve148", "HypercubeSieve.sieve_general"]
 
 [[claim]]
+result = "Improved first-hit moment and interval rate at fixed rank"
+scope = "For r ≥ 1, the root of (4 exp(β/r)−3)^r − 2(2 exp(β/r)−1)^r + exp(β) = 1 lies in (β*,log 2]. Every strictly smaller positive exponent is available for the vector moment. Every rate below half that root is available for the relative hit error for integer intervals, including 0.215 for r = 2."
+status = "checked"
+declarations = ["HypercubeSieve.Cube.rank_group", "HypercubeSieve.Cutoff.Chains.transfer", "HypercubeSieve.System.rank_moment", "HypercubeSieve.betaRank_eq", "HypercubeSieve.betaRank_bounds", "HypercubeSieve.goodRank_iff", "HypercubeSieve.betaRank_one", "HypercubeSieve.betaRank_two", "HypercubeSieve.interval_rank", "HypercubeSieve.sieve_rank"]
+
+[[claim]]
+result = "Endpoint of the vector moment on primes"
+scope = "The moment with exponent log 2 has no dimension-independent constant even for prime moduli, as shown by disjoint orthogonal first-hit labels."
+status = "prose"
+
+[[claim]]
 result = "Fixed powers"
 scope = "For A > 0 and 0 < c < sqrt(β*/(2A)), uniformly for log Y ≤ c sqrt(log X). Includes arbitrary systems, all common periods, repeated tests, empty unions and bounded Y."
 status = "checked"

@@ -96,6 +96,6 @@ theorem System.sharp_compare (s : System M) (hy : 1 < Y) (hs : s.bounded Y) (hb 
   have h₁ := le_mul_of_one_le_left (zero_le_one.trans hq) hy.le
   have h₂ := le_mul_of_one_le_right (zero_le_one.trans hy.le) hq
   simpa only [Real.sq_sqrt (Nat.cast_nonneg _)] using
-    (Resolution.sharp s hs hq).compare hy hs hb hq h₁ h₂ hx x
+    (Resolution.sharp s hs hq).compare hy hs (Or.inl ⟨hb,rfl⟩) hq h₁ h₂ hx x
 
 end HypercubeSieve
