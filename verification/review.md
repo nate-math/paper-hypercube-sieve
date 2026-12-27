@@ -33,3 +33,9 @@ Matching nonnegative products up to an error for intervals needs a coefficient b
 ## Fixed rank
 
 The charge estimate holds for any face weights with value one on the empty face and submultiplicativity on disjoint unions. When selecting one level per prime, a face with a repeated prime is assigned zero, even if the repetition crosses the split into two groups. The grouped weight of a character is exactly the same power of its order as in the original transfer. In particular this improves the estimate when a modulus has high prime powers. The endpoint example at rank one uses orthogonal labels and arbitrarily large dimension. It concerns uniformity in the label dimension.
+
+## Product extension
+
+The finite-product proof uses two independent copies of the input. Coordinate swaps preserve the joint law regardless of the alphabet sizes. Keeping all the coordinates of a test preserves a constant on its fiber, even though the value may vary on other fibers. The lower approximation vanishes on misses. The upper approximation bounds the remaining squared error pointwise. Both degrees are at most k, including for odd k.
+
+On fair bits a nonconstant component reverses sign when one of its active bits is flipped. This allows a stronger weight. The original parity blowup argument gives the same factor of two. A direct inequality for the sum of two costs removes that limiting operation. The parity lower example has a different purpose and remains in the paper.

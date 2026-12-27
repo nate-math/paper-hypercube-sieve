@@ -55,11 +55,26 @@ miss, as before. The first step is
                         \beta&\text{in general},
         \end{cases}
 \end{equation}
-where $0<\beta<\bstar$. For uniform bits replace each input bit by
-the parity of $m$ fresh bits on a disjoint block. A Walsh character
-on $S$ becomes a character on $m|S|$ bits, and every test has width
-at most $mw$. Use $t_j=\beta/(mw)$ in \eqref{eq:restrict} and
-let $m\to\infty$. The sum over $S$ is finite.
+where $0<\beta<\bstar$. For uniform bits we can sharpen the calculation in
+Lemma~\ref{lem:boolean}. Put $x=e^{\beta/w}$ and
+$t_j=(x^2-1)/2$ for every bit. For a test on $n\le w$ bits,
+\[
+ A_4=(2x^2-1)^n,\quad A_2=x^{2n},\quad A_1=((1+x^2)/2)^n .
+\]
+Although $A_1$ may now exceed $e^\beta$, the excess is offset
+by the saving in $A_4$. In fact
+\[
+ \left(\frac{1+x^2}{2}\right)^n-x^n
+                   \le x^{4n}-(2x^2-1)^n .
+\]
+The interval from $x$ to $(1+x^2)/2$ has length $(x-1)^2/2$.
+The interval from $2x^2-1$ to $x^4$ is farther to the right
+and has length $(x^2-1)^2$. Apply the increasing convex function
+$u\mapsto u^n$ for $n\ge1$. For $n=0$ both sides vanish.
+Consequently $A_4\le e^{4\beta}$ and
+$A_4-2A_2+A_1\le D(n\beta/w)\le D(\beta)$. The summation in
+Lemma~\ref{lem:boolean} still applies, and \eqref{eq:restrict}
+gives \eqref{eq:product-moment} since $1+2t_j=x^2$.
 
 For general alphabets take two independent samples of each letter
 and let one bit per coordinate choose between them. This gives a

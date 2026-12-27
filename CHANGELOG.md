@@ -67,3 +67,8 @@
 
 - Grouped levels by prime and used the exact cost of a grouped restriction. Derived the optimal continuation budget with a given number of groups. Every fixed rank gives a strictly larger exponent than the common bound. The graph example now allows 0.215.
 - Formalized the submultiplicative charge estimate, grouped transfer, threshold comparisons and interval result for ordinary residue sets. Added an endpoint obstruction for the vector moment on prime moduli.
+
+### Product laws and DNF verification
+
+- Replaced the replication limit for fair bits by a direct comparison of increments of powers.
+- Verified the product and Boolean results from explicit probability laws in Lean, including the two pointwise polynomials, uniformity on prescribed bit patterns, the size reduction, error parameters and conditioning on odd total parity.

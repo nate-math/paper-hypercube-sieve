@@ -10,3 +10,4 @@ public import Paper.Finite
 public import Paper.Sieve
 public import Paper.Sharp
 public import Paper.Lower
+public import Paper.Blocks

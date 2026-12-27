@@ -99,8 +99,15 @@ status = "prose"
 
 [[claim]]
 result = "Bounded independence and DNF sandwiching"
-scope = "Weighted component moment for product measures, pointwise sandwich bounds for arbitrary unions of width-w events and the size corollary, with a parity lower bound"
-status = "prose"
+scope = "Arbitrary finite product distributions and unions of events on at most w coordinates. Comparison against any law matching k-coordinate marginals. Includes the pointwise sandwiches with rate γ<β*/2, the improved γ<β* for fair bits, explicit multilinear representations and exact uniformity on patterns. The size bound uses formulas with one assignment per term, after ordinary simplification."
+status = "checked"
+declarations = ["HypercubeSieve.Product.product_faces", "HypercubeSieve.Product.Family.moment", "HypercubeSieve.Product.Family.bit_moment", "HypercubeSieve.Product.preserve", "HypercubeSieve.Product.Mask.sandwich", "HypercubeSieve.Product.Family.sandwich", "HypercubeSieve.Product.Family.bit_sandwich", "HypercubeSieve.Product.independent", "HypercubeSieve.Product.uniform_iff", "HypercubeSieve.Product.dnf", "HypercubeSieve.Product.size", "HypercubeSieve.Product.width_accuracy", "HypercubeSieve.Product.size_accuracy"]
+
+[[claim]]
+result = "Parity block lower bound"
+scope = "For all positive m,w, a width-w union and a law uniform on every proper marginal on mw bits, with excess acceptance probability 2^(−m)"
+status = "checked"
+declarations = ["HypercubeSieve.Product.odd_uniform", "HypercubeSieve.Product.blocks_fair", "HypercubeSieve.Product.blocks_odd", "HypercubeSieve.Product.parity_example"]
 
 [[claim]]
 result = "Sharper coprime sieve"

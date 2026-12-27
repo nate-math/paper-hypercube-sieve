@@ -27,3 +27,5 @@ Codex formalized the prime half-block systems, replaced the two-sign weighting a
 Codex derived the coprime interval estimate and the two-sided limited-independence result using a Poisson polynomial problem. The manuscript cites antecedents on Selberg's model problem and the discrete moment problem. Codex wrote the accompanying lattice, interpolation and moment checks. These results are separate from the principal interval and range theorems in Lean.
 
 Codex derived and formalized the separate moment thresholds at fixed rank. It also contributed the endpoint example using orthogonal labels at distinct primes.
+
+Codex formalized the finite-product statements, the sharper moment for fair bits, the explicit multilinear polynomials, the size corollary and the parity example. In doing so it replaced the parity blowup in the proof of the moment by a finite inequality for the two generating functions.
