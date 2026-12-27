@@ -5,3 +5,4 @@ public import Paper.Factors
 public import Paper.Comparison
 public import Paper.Decision
 public import Paper.Moment
+public import Paper.Resolution

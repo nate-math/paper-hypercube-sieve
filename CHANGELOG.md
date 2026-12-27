@@ -32,3 +32,7 @@
 
 - Constructed upper and lower polynomials for width-limited unions of events under arbitrary finite product laws. On uniform bits parity substitution doubles the moment exponent. For DNF formulas with fixed error the sufficient independence order is now logarithmic in size times the square of its iterated logarithm.
 - Added pointwise exact checks of the polynomials, a parity lower bound, comparisons with the statements of Razborov, Tal and Alekseev et al., and the additional sources to both archive manifests.
+
+## Smooth cutoff
+
+- Proved the factorization in Lean using harmonic running averages, a telescoping identity on chains, and the exact logarithm of the restricted character order. Simplified the weights to depend on the row scale alone. The normalized column norm is at most two under the sufficient condition $32 H_r^2\log Y\le\delta^2\log Q$.

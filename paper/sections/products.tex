@@ -77,7 +77,7 @@ with $t_j=e^{\beta/w}-1$ proves \eqref{eq:product-moment}.
 \noindent\emph{A cutoff on the coordinates outside a witness.}
 Put $Q=k/2-w$, $L=(1-\delta)Q$, choosing $0<\delta<1$ and
 $\beta$ so that $b(1-\delta)/2>\gamma$. Take $C_\gamma$ large
-enough that $Q\ge w$ and $\lambda=(2H_w/\delta)\sqrt{w/Q}\le1/4$.
+enough that $Q\ge w$ and $32H_w^2 w/Q\le\delta^2$.
 For a test reading $A$ multiply the component on $S$ by
 \[
                a(A,S)=\psi(|S\setminus A|/Q),
@@ -88,8 +88,8 @@ the remaining variables, since components restrict to components
 on $S\setminus A$. It therefore preserves constants on each
 such assignment.
 
-Here are the factorization details. Write $\eta=w/Q$,
-$B_j=j!(2H_w/(\delta Q\sqrt\eta))^j$, and
+Here are the factorization details. Write
+$B_j=j!/(2w)^j$ and
 $\nabla f(u)=f(u-1/Q)-f(u)$. For $|D|=j\le w$ take
 \[
  v_A(D)=\one_{D\subseteq A}\sqrt{B_j},\qquad
@@ -97,11 +97,11 @@ $\nabla f(u)=f(u-1/Q)-f(u)$. For $|D|=j\le w$ take
 \]
 The binomial theorem gives $a(A,S)=v_A\cdot z_S$.
 The mixed difference estimate of Lemma~\ref{lem:cutoff} gives
-$|\nabla^j\psi|\le B_j\eta^{j/2}$, and $z_S=0$ for $|S|>Q+w$.
-Since $j!\binom{n}{j}\le n^j$, the squared norms are bounded
-respectively by $\sum_{j\ge0}\lambda^j$ and
-$\sum_{j\ge0}(\lambda(1+\eta))^j$. Rescale the vectors so that
-$\|v_A\|\le1$ and $\|z_S\|\le4$.
+$|\nabla^j\psi|\le j!(2H_w/(\delta Q))^j$, so
+$|z_S(D)|^2\le j!/(4Q)^j$. Also $z_S=0$ for $|S|>Q+w$.
+Since $j!\binom{n}{j}\le n^j$, both squared norms are bounded by
+$\sum_{j\ge0}2^{-j}=2$. Rescale the vectors so that
+$\|v_A\|\le1$ and $\|z_S\|\le2$.
 
 \smallskip
 \noindent\emph{Building the two polynomials.}
@@ -113,7 +113,7 @@ As in \eqref{eq:sum}, $W-P=\sum_{|S|>L}z_S\cdot G_S$.
 Thus $W,P,Z$ all have degree at most $Q+w=k/2$, and
 \[
           \E\big((W-P)^2+\|Z\|^2\big)
-           \le 32K_\beta p\exp(-b L/w).
+           \le 8K_\beta p\exp(-b L/w).
 \]
 On a miss $W=0$. On a hit at a test reading $A$,
 $P+v_A\cdot Z=1$. Consequently the two polynomials

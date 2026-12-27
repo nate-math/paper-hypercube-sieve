@@ -9,17 +9,16 @@ The next construction makes the transition smooth enough to
 control all the operators together.
 
 \begin{lemma}\label{lem:cutoff}
-Suppose $\omega(q_i)\le r$, $r\ge1$, and put
+Suppose $\omega(q_i)\le r$, $r\ge1$, and
 \[
- \eta=\frac{\log Y}{\log Q},\qquad
- \lambda=\frac{2H_r}{\delta}\sqrt{\eta}.
+      32 H_r^2\eta\le\delta^2,\qquad \eta=\frac{\log Y}{\log Q}.
 \]
-If $\lambda\le1/4$, there exists a function $\psi$ equal to one
+There exists a function $\psi$ equal to one
 on $(-\infty,1-\delta]$ and zero on $[1,\infty)$ such that
 \begin{equation}\label{eq:factor}
  A(q,d):=\psi\left(\frac{\log(d/\gcd(d,q))}{\log Q}\right)
        =v_q\cdot w_d,\qquad
- \|v_q\|,\|w_d\|\le2,\qquad w_d=0\quad(d>YQ).
+ \|v_q\|,\|w_d\|\le\sqrt2,\qquad w_d=0\quad(d>YQ).
 \end{equation}
 Here $q$ ranges over test moduli, $d$ over positive integers,
 and the vectors are real and finite-dimensional.
@@ -34,9 +33,8 @@ $\delta$, giving the two flat parts of the cutoff.
 Use one coordinate for every $h$ dividing at least one test
 modulus. For $s=\omega(h)$ set
 \[
- B_h=\left(\frac{2H_r}{\delta\sqrt\eta}\right)^s
-                 s!\prod_{\ell\mid h,\ \ell\ {\rm prime}}
-                              \frac{\log\ell}{\log Q}.
+ B_h=s!\prod_{\ell\mid h,\ \ell\ {\rm prime}}
+                              \frac{\log\ell}{2\log Y}.
 \]
 In particular $B_1=1$. Put $v_q(h)=\one_{\{h\mid q\}}\sqrt{B_h}$.
 Set $w_d(h)=0$ unless $h\mid d$, in which case set
@@ -54,16 +52,27 @@ The sum defining $\sqrt{B_h}\,w_d(h)$ is a mixed difference of
 $\psi$ starting at $\log(d/h)/\log Q$, with one step
 $\log\ell/\log Q$ per distinct prime divisor $\ell$ of $h$.
 This follows by writing $a=h/b$ and retaining squarefree $b$.
-In the convolution defining $\psi$, apply one difference to
-each of the first $s$ uniform densities. Translating a uniform
-density of width $l$ by $t>0$ changes it in $L^1$ norm by
-$2\min(1,t/l)$. The remaining factors are probability densities
-and a bounded step function. Thus
+For example, $h=12$ gives differences with steps from $2$ and
+$3$, starting at $\log(d/12)/\log Q$. The four terms have
+$a=12,6,4,2$ and signs $+,-,-,+$.
+
+A running average of a bounded function over $[x-l,x]$ changes by
+at most $2t/l$ times its supremum norm when $x$ increases by $t$.
+Indeed, the two endpoint intervals have length $t$ each.
+Translations commute with running averages. Apply one difference
+to each of the first $s$ averages defining $\psi$, leaving the
+others applied to a step function bounded by one. Thus
 \[
  \big|\sqrt{B_h}\,w_d(h)\big|
    \le \left(\frac{2H_r}{\delta}\right)^s s!
-      \prod_{\ell\mid h,\ \ell\ {\rm prime}}\frac{\log\ell}{\log Q}
-   = B_h\eta^{s/2}.
+      \prod_{\ell\mid h,\ \ell\ {\rm prime}}\frac{\log\ell}{\log Q}.
+\]
+Square and divide by $B_h$. Each prime now contributes
+$(8H_r^2\eta/\delta^2)\log\ell/\log Q\le\log\ell/(4\log Q)$.
+Hence
+\[
+             |w_d(h)|^2\le s!\prod_{\ell\mid h,\ \ell\ {\rm prime}}
+                                   \frac{\log\ell}{4\log Q}.
 \]
 
 To sum these bounds, observe that for any positive integer $u$,
@@ -77,12 +86,11 @@ over primes, the terms with distinct indices on expansion give
 exactly the left side. Each exponent $v_\ell(u)$ counts the
 positive choices for the exponent of $\ell$ in $h$. For $s=0$
 both sides mean one. Apply this with $u=q\le Y$ and then with
-$u=d\le YQ$. Using $|w_d(h)|^2\le B_h\eta^s$ gives
+$u=d\le YQ$. Since $\eta\le1$, we obtain
 \[
- \|v_q\|^2\le\sum_{s\ge0}\lambda^s,\qquad
- \|w_d\|^2\le\sum_{s\ge0}\big(\lambda(1+\eta)\big)^s .
+ \|v_q\|^2\le\sum_{s\ge0}2^{-s}=2,\qquad
+ \|w_d\|^2\le\sum_{s\ge0}\left(\frac{1+\eta}{4}\right)^s\le2 .
 \]
-Since $\lambda\le1/4$ implies $\eta\le1$, both norms are at most two.
 \end{proof}
 
 Define $\mathcal S_q$ by the multiplier $A(q,d_\theta)$ at frequency $\theta$.

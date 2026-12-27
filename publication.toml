@@ -39,8 +39,9 @@ status = "prose"
 
 [[claim]]
 result = "Smooth progression cutoff"
-scope = "Divisor expansion and simultaneous row and column norm estimates"
-status = "prose"
+scope = "For all characters of the common period, under the explicit condition 32 H_r² log Y / log Q ≤ δ². Includes the smooth kernel, mixed differences, divisor expansion, both norm estimates and construction of a normalized Resolution with B = 2."
+status = "checked"
+declarations = ["HypercubeSieve.Cutoff.kernel_left", "HypercubeSieve.Cutoff.kernel_right", "HypercubeSieve.Cutoff.kernel_mixed", "HypercubeSieve.Cutoff.Chains.telescope", "HypercubeSieve.Cutoff.sum_mass_le", "HypercubeSieve.Level.progression_factor", "HypercubeSieve.Level.row_norm", "HypercubeSieve.Level.column_norm", "HypercubeSieve.Resolution.smooth_exists"]
 
 [[claim]]
 result = "Spacing and arithmetic realization of the squared-error comparison"
