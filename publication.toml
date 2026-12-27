@@ -6,7 +6,7 @@ sources = [
   "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
   "sections/first-law.tex", "sections/coprime.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py"]
 
 [lean]
 module = "Paper"
@@ -126,7 +126,12 @@ status = "prose"
 
 [[claim]]
 result = "Sharp rate for independent marginals up to order k"
-scope = "For arbitrary Bernoulli marginals the gap at no hits is at most a polynomial in k times φ^(−k) times the independent hit probability. Both signs attained up to polynomial factors by k-wise independent laws. Sharpness on integer intervals is open."
+scope = "For arbitrary Bernoulli marginals the gap at no hits is O(φ^(−k)) times the independent hit probability. Both signs attained up to absolute constant factors by k-wise independent laws. Sharpness on integer intervals is open."
+status = "prose"
+
+[[claim]]
+result = "Relative-error transition for no hits"
+scope = "Supremal relative errors at a prescribed product survival probability F, both signs. Uniform constant-factor bounds at fixed positive ratios of λ = −log F to k up to 1/2, including the transition. The exact vanishing criterion also follows from earlier finite-table results. For coprime intervals a separate sufficient condition pays an additional term of order ρ/log Y."
 status = "prose"
 
 [[claim]]
@@ -149,7 +154,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]

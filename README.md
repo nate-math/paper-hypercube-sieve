@@ -10,7 +10,7 @@ The error is relative to the hits and additive for the survivors. There is a [sh
 
 The same method gives explicit polynomial sandwiches for width-$w$ DNF formulas. For fixed relative error, $O(w\log^2(2w))$-wise uniformity suffices regardless of the number of terms. The result extends to the [distribution of the first accepting test](paper/sections/first-law.tex) in an ordered list. See also [bounded independence](paper/sections/products.tex).
 
-For [coprime tests](paper/sections/coprime.tex), including every system of prime powers after grouping, the paper proves every rate below the logarithm of the golden ratio. The corresponding rate under limited independence is sharp. The best rate on integer intervals remains open.
+For [coprime tests](paper/sections/coprime.tex), including every system of prime powers after grouping, the paper proves every rate below the logarithm of the golden ratio. Under limited independence the worst absolute error is of order $\varphi^{-k}$ up to absolute constants. At prescribed product survival probability $F$ the worst relative error vanishes exactly when $(k+2\log F)/k^{1/3}$ tends to infinity. The best rate on integer intervals remains open.
 
 [Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 

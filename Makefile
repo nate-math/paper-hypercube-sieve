@@ -33,5 +33,6 @@ check:
 	python3 paper/anc/profile.py
 	python3 paper/anc/products.py
 	python3 paper/anc/coprime.py
+	python3 paper/anc/charlier.py
 
 verify release: check

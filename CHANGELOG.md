@@ -77,3 +77,8 @@
 
 - Bounded total variation of the ordered first-hit index on integers and on fair bits. On bits the order of independence still depends only on the width and the desired relative accuracy. Added explicit pointwise polynomials and exact finite checks of the second approximation.
 - Extended the golden-ratio estimate to interleaved tests at prime powers and to the first-hit index for tests in disjoint blocks. Proved sharpness up to polynomial factors for uniform finite alphabets by hiding each rare event in a modular sum.
+
+### Sharp absolute and relative errors
+
+- Removed polynomial losses in both directions from the golden-ratio bound. Used a shifted Charlier kernel for the upper bound and a Laurent series for a perturbation of either sign. Added exact checks for these methods.
+- Obtained constant-factor bounds on both relative discrepancies through the cube-root transition and a sharper sufficient condition for rare survivors on intervals. Recorded the prior transition and moderate-deviation results of Chen and separated them from the new estimates away from the transition.

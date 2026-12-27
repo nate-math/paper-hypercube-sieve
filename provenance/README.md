@@ -31,3 +31,5 @@ Codex derived and formalized the separate moment thresholds at fixed rank. It al
 Codex formalized the finite-product statements, the sharper moment for fair bits, the explicit multilinear polynomials, the size corollary and the parity example. In doing so it replaced the parity blowup in the proof of the moment by a finite inequality for the two generating functions.
 
 Codex developed the ordered first-hit comparison, the second approximation for a correcting vector, the extension to interleaved tests and the modular-sum example. The useful-index argument follows the encoding of Lovett, Wu and Zhang, cited in the article.
+
+Codex replaced the logarithmic-potential proof of the golden-ratio bound by a Charlier kernel and signed Laurent perturbations. The earlier proof is preserved at `a0806b3`. The paper distinguishes the constant-factor results from related preprints on the high-bias problem and the finite-table transition.

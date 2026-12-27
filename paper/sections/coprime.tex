@@ -36,252 +36,375 @@ $F=\prod_i(1-p_i)$, $p=1-F$. Suppose the variables are
 has the product law. Write $F'$ for the probability of no successes.
 
 \begin{theorem}\label{thm:or}
-For $k\ge1$, uniformly in the length and the marginals,
+For $k\ge1$, uniformly in length and marginals,
 \[
-                |F'-F|\le (k+1)^C\varphi^{-k}p
+                      |F'-F|\ll p\varphi^{-k}.
 \]
-for an absolute constant $C$. For each sufficiently large $k$ there
-are equal marginals and two $k$-wise independent laws giving,
-respectively,
+For each sufficiently large $k$ there are equal marginals and two
+$k$-wise independent laws giving, respectively,
 \[
-      F'-F\ge k^{-C}\varphi^{-k},\qquad
-      F-F'\ge k^{-C}\varphi^{-k}.
+                F'-F\gg\varphi^{-k},\qquad F-F'\gg\varphi^{-k}.
 \]
 \end{theorem}
 
-The lower bound concerns matching marginals. An interval of integers
+The lower bounds concern matching marginals. An interval of integers
 has additional structure, and determining the sharp interval exponent
 even for primes remains open.
 
-\subsection{A polynomial problem on the nonnegative integers}
+\subsection{How rare can survivors be?}
 
-The paired roots below come from Selberg's model sifting problem,
-described by Brady~\cite[Section~4.2]{Brady}. There the corresponding
-Poisson optimization is used to study when the lower sieve becomes
-positive. The discrete moment problem for equal Bernoulli marginals
-has been studied in particular by Peled, Yadin and
-Yehudayoff~\cite{PYY} and Berend et al.~\cite{BEKK}.
-Chen~\cite[Theorem~3, (1.10)]{Chen} gives a rate for the excess of
-the maximum over independence for fixed high bias with a prescribed
-limiting ratio of degree to length. We need uniform bounds on
-both signs. In our extremal examples each individual success probability
-tends to zero and the expected number of successes is asymptotic to
-$k/\sqrt5$. We give a direct argument in which the same distribution
-of roots yields the polynomial bounds and the matching examples.
-
-For $0<a\le1/2$ let $V=1+2a\cos\Theta$, with $\Theta$ uniform on
-$[0,\pi]$. Define the probability measure
+Prescribe $\lambda=-\log F>0$ and let $D_+(k,\lambda)$ and
+$D_-(k,\lambda)$ be the suprema of $(F'-F)/F$ and $(F-F')/F$,
+respectively, over all lengths and marginals with this $\lambda$.
+For $d,\lambda>0$ put
 \[
-     d\nu_a(u)=\Pr(V\ge u)\,du\quad(u\ge0).
-\]
-Its mass is $\E V=1$. Its density is one on $[0,1-2a]$, decreases
-to zero on $[1-2a,1+2a]$, and never exceeds one. Write $Q_a$
-for the inverse distribution function on the support. In particular
-$Q_a(v)-Q_a(u)\ge v-u$ for $0\le u\le v\le1$.
-
-To see why this choice works, define
-\[
- \Phi_a(x)=-a+x(1+\log(a/x))+
-             \int\log|1-x/u|\,d\nu_a(u)\qquad(x\ge0),
-\]
-with the continuous convention at zero. The first two terms come
-from a Poisson mass and the last from a product of linear factors.
-
-\begin{lemma}\label{lem:potential}
-The function $\Phi_a$ decreases up to $1-2a$, is constant from
-$1-2a$ to $1+2a$, then decreases again. Its constant value is
-\[
- h(a)=-a-\operatorname{arcosh}(1/(2a))+\sqrt{1-4a^2}
-                             \le -\log\varphi,
-\]
-with equality at $a=1/\sqrt5$.
-\end{lemma}
-\begin{proof}
-Integrate first over $0<u<V$. The logarithmic integral becomes
-\[
- x\log x+\E\big[(V-x)\log|V-x|-V\log V\big].
-\]
-Thus $\Phi_a(0)=-a$ and, almost everywhere,
-\[
- \Phi_a'(x)=\log a-\E\log|x-V|
- =\begin{cases}
-  0,&|1-x|\le2a,\\
-  -\operatorname{arcosh}(|1-x|/(2a)),&|1-x|>2a .
+ \mathcal G(d,\lambda)=
+ \begin{cases}
+ d\operatorname{arcosh}(d/(2\lambda))-\sqrt{d^2-4\lambda^2},
+       & d>2\lambda,\\
+ 0,    & d\le2\lambda .
  \end{cases}
 \]
-The differentiation is valid in the integrated sense by Fubini,
-since the integral of $|\log|x-v||$ on a bounded $x$-interval
-is uniformly bounded for $0\le v\le2$. For the last evaluation
-average on the unit circle, factoring $az^2+(1-x)z+a$.
-The circle mean of $\log|z-b|$ is $\log\max(1,|b|)$, by the
-logarithm series inside the disk, inversion outside and passage
-to the limit at the circle. For the last step one may rotate to
-$b\in[1/2,1]$ and dominate by $O(1+|\log|\theta||)$ for
-$-\pi\le\theta\le\pi$.
-Integration to $1-2a$ gives $h(a)$. Its derivative in the interior
-is $-1+\sqrt{1-4a^2}/a$, giving the asserted maximum.
+When $d>2\lambda$, setting $s=\sqrt{1-4\lambda^2/d^2}$ gives
+$\mathcal G=d(\operatorname{arctanh}s-s)$.
+
+\begin{theorem}\label{thm:transition}
+For fixed $0<\eta<1/2$ and $\eta k\le\lambda\le k/2$ as $k\to\infty$,
+uniformly for either sign,
+\[
+             D_\pm(k,\lambda)\asymp_\eta \exp(-\mathcal G(k,\lambda)).
+\]
+Consequently, for any $\lambda=\lambda(k)>0$,
+\[
+ D_\pm(k,\lambda)\longrightarrow0\quad\Longleftrightarrow\quad
+             (k-2\lambda)/k^{1/3}\longrightarrow+\infty .
+\]
+The suprema are unchanged if one requires all marginals to be equal.
+\end{theorem}
+
+The golden ratio comes from maximizing the absolute error in this
+transition estimate. Indeed, for $0<a\le1/2$ put
+\[
+      h(a)=-a-\operatorname{arcosh}(1/(2a))+\sqrt{1-4a^2}.
+\]
+Then $d h(\lambda/d)=-\lambda-\mathcal G(d,\lambda)$ for
+$\lambda\le d/2$. Since $h'(a)=-1+\sqrt{1-4a^2}/a$ in the
+interior, the maximum is $h(1/\sqrt5)=-\log\varphi$.
+
+The model problem below is closely related to Selberg's sifting
+problem with primes of equal size, studied by
+Brady~\cite[Section~4.2]{Brady}. The issue here is the size of
+both errors, including when the lower estimate is positive.
+The discrete moment problem for equal Bernoulli marginals has
+been studied by Peled, Yadin and Yehudayoff~\cite{PYY}, Berend
+et al.~\cite{BEKK} and Chen~\cite{Chen}. In particular
+\cite[Theorem~3, (1.10)]{Chen} gives the exponential rate of the
+excess over independence for fixed high bias and a given limiting
+ratio of degree to length. We optimize over lengths and biases,
+allowing unequal marginals. In the sharp examples each individual
+success probability can be arbitrarily small.
+
+There is substantial overlap at the transition with Chen's
+finite-table theorems~\cite[Theorems~3.1, 6.1 and 8.1]{ChenAiry}.
+In the equal-marginal approximation below take the length $M$
+arbitrarily large at each $k$. With unit costs and marginals
+$1-e^{-\lambda/M}$, Chen's center and cubed scale are
+$2\lambda+o(1)$ and $\lambda+o(1)$. Thus Theorem~3.1 there even
+gives a limiting profile for bounded $(k-2\lambda)/\lambda^{1/3}$.
+Theorem~6.1 gives logarithmic asymptotics when
+$(k-2\lambda)/\lambda^{1/3}\to\infty$ and
+$k-2\lambda=o(\lambda)$. Theorem~8.1 gives an equivalent
+when also $k-2\lambda=o(\sqrt\lambda)$. Together with monotonicity,
+these results already imply the vanishing criterion. The point
+of our direct estimates is the uniform comparison up to constant
+factors out to a fixed positive fractional separation, including
+the maximizer $\lambda=k/\sqrt5$.
+
+\subsection{Passage to the Poisson problem}
+
+Write $\lambda_i=-\log(1-p_i)$, so $\lambda=\sum_i\lambda_i$.
+Discard zero marginals. The cases $F=0,1$ give exact agreement.
+Given a success at $i$, assign an independent Poisson count with
+parameter $\lambda_i$ conditioned to be positive. Assign zero to
+each failure. The sum $N$ is zero exactly when all the tests fail.
+Under the product law the separate counts are independent Poisson
+variables, so $N$ has the Poisson law of parameter $\lambda$.
+Under a $k$-wise independent law every polynomial in $N$ of degree
+at most $k$ has unchanged expectation, since each monomial uses
+at most $k$ coordinates and their independent auxiliary randomness.
+
+Conversely, let a law on the nonnegative integers have the first
+$k$ moments of this Poisson law. Its mass at zero can be approached
+arbitrarily closely by no-hit probabilities with equal marginals.
+To see this, first mix in an arbitrarily small positive fraction of
+the Poisson law to ensure positive masses at $0,\ldots,k$. Restrict
+the resulting measure to $\{0,\ldots,M\}$ and correct those $k+1$
+masses to give the moments of orders $0,\ldots,k$ of
+\[
+                  \operatorname{Bin}(M,1-e^{-\lambda/M}).
+\]
+The corrections tend to zero. Indeed the moment matrix on these
+fixed points is invertible, the omitted tails tend to zero and
+the binomial factorial moments tend to $\lambda^j$ at each order
+$j\le k$. Thus the corrected masses are nonnegative for large $M$.
+Given a count $n$, choose the successful positions uniformly among
+the $n$-subsets. Each prescribed set of $j\le k$ positions succeeds
+with the product probability by taking the expectation of
+$\binom{n}{j}/\binom{M}{j}$. Inclusion--exclusion gives the whole
+marginal. The product probability of no successes is exactly
+$e^{-\lambda}$. This proves the assertion about the suprema.
+
+\subsection{A polynomial with an initial string of zeros}
+
+Write $\E_r$ for Poisson expectation at mean $r$. Take $d$ even,
+$1\le r\le d/2$ integral and $\ell=d-2r$. We seek two polynomials
+of degree at most $d+1$ bounding $\one_{\{n=0\}}$ on the nonnegative
+integers. The first $\ell$ positive integers will be roots.
+For the rest we use a square.
+
+Define the monic Charlier polynomials $C_j$ by
+\[
+ e^{-rz}(1+z)^n=\sum_{j\ge0}C_j(n)z^j/j!.
+\]
+Multiplying two such series and taking $\E_r$ gives $e^{rzw}$
+for parameters $z,w$. Thus $\E_r C_i C_j=\one_{\{i=j\}}j!r^j$.
+Set
+\[
+ K=\sum_{j=0}^r\frac{C_j(-\ell-1)^2}{j!r^j},\qquad
+ V(x)=\frac1K\sum_{j=0}^r\frac{C_j(-\ell-1)C_j(x)}{j!r^j}.
+\]
+We have $V(-\ell-1)=1$ and $\E_r V^2=1/K$. In fact this is the
+smallest squared norm of a polynomial of degree at most $r$
+with this prescribed value, by Cauchy--Schwarz in the displayed basis.
+Put
+\[
+ P(n)=\binom{n-1}{\ell}V(n-\ell-1)^2,\qquad
+ P_-(n)=\left(1-\frac{n}{\ell+1}\right)P(n).
+\]
+The binomial coefficient denotes the polynomial, so its value at
+zero here is $(-1)^\ell=1$. The initial zeros ensure
+\[
+ P_-(n)\le\one_{\{n=0\}}\le P(n)\qquad(n=0,1,2,\ldots).
+\]
+The factor $n/(\ell+1)$ in the gap turns the binomial coefficient
+into $\binom n{\ell+1}$. Shifting the Poisson sum by $\ell+1$ gives
+\begin{equation}\label{eq:poisson-gap}
+       \E_r(P-P_-)=\frac{r^{\ell+1}}{(\ell+1)!\,K}
+                                  \ll e^{-r-\mathcal G(d,r)}.
+\end{equation}
+
+\begin{proof}[Proof of the estimate in \eqref{eq:poisson-gap}]
+Put $x=(\ell+\sqrt{d^2-4r^2})/2$ and $z=1+x/r$. Thus
+$x^2=\ell(r+x)$, $2x-\ell=\sqrt{d^2-4r^2}$,
+$\log z=\operatorname{arcosh}(d/(2r))$ and $r+x\asymp d$.
+By expanding the generating function at $-\ell-1$,
+\[
+    |C_j(-\ell-1)|=\frac{1}{\ell!}
+                    \int_0^\infty e^{-t}t^\ell(r+t)^j\,dt.
+\]
+For $0\le i\le \tfrac14\sqrt{r/(\ell+1)}$ and $j=r-i$, retain only
+$x\le t\le x+\sqrt d$. The integrand there is at least a constant
+times its value at $x$. Indeed the log derivative at $x$ is
+$-i/(r+x)$, and throughout this interval the absolute second log
+derivative is at most $2/(r+x)$ by $x^2=\ell(r+x)$. When $\ell=0$
+omit the term $\ell\log t$ and take $0^0=1$.
+
+For these $i$ we have
+\[
+ \frac{r!r^r}{(r-i)!r^{r-i}(r+x)^{2i}}
+       =z^{-2i}\prod_{j=0}^{i-1}(1-j/r)\gg1.
+\]
+Indeed $i^2/r$ is bounded and, if $i\ge1$, then $\ell\le r$ and
+$i\log z\le i x/r\ll 1$. The number of these indices is
+$\gg\sqrt{d/(\ell+1)}$. Summing their contributions gives
+\[
+  K\gg \sqrt{\frac d{\ell+1}}\,
+       \frac{d\,e^{-2x}x^{2\ell}(r+x)^{2r}}{(\ell!)^2r!r^r}.
+\]
+Substitute this in the gap formula. Applying
+$n!\ll\sqrt{n+1}(n/e)^n$ to $\ell!$ and $r!$ leaves a bounded
+prefactor $O(r\sqrt{r+1}/d^{3/2})$ times
+\[
+ e^{2x-\ell-r}
+      \left(\frac{\ell r}{x^2}\right)^\ell
+      \left(\frac{r}{r+x}\right)^{2r}
+       = e^{2x-\ell-r} z^{-d}=e^{-r-\mathcal G(d,r)},
+\]
+omitting the first power when $\ell=0$. This proves the bound.
 \end{proof}
 
-\subsection{Discretization and the two bounds}
+\subsection{The upper estimates and the interval error}
 
-For an even integer $d\ge2$, form $d$ roots in adjacent pairs by
-\[
-   r_{2j-1}=\lfloor dQ_a((2j-1)/d)\rfloor,\qquad
-   r_{2j}=r_{2j-1}+1\quad(1\le j\le d/2).
-\]
-They are distinct positive integers by the spacing of $Q_a$.
-They cover every positive integer up to $d(1-2a)$.
-We will also use the unpaired choice $r_j=\lfloor dQ_a(j/d)\rfloor$
-for $1\le j\le d$, now allowing either parity of $d$.
+For $0<\lambda\le d/2$ use $r=\lceil\lambda\rceil$.
+At every positive integer the Poisson mass at $\lambda$ is at
+most $e\min(1,\lambda)$ times the mass at $r$.
+If $\lambda>d/2$, independently retain each counted item with
+probability $d/(2\lambda)$. The new count has Poisson mean $d/2$
+under the product law. An original count of zero still gives zero.
+Use $P$ at $r=d/2$ for the upper bound and zero for the lower bound.
+The upper expectation is at most $e^{-d/2}+\E_{d/2}(P-P_-)$.
+Since $\min(1,\lambda)\asymp p$, in every case the mean gap is
+$O(p\varphi^{-d})$ by the maximum of $h$.
 
-For either choice, the number of $r_j/d$ in $[0,x]$ differs from
-$d\nu_a([0,x])$ by $O(1)$ uniformly in $a,d,x$. Indeed the equally
-spaced quantiles have this property, as do the odd quantiles counted
-twice. Moving each point by at most $1/d$ changes the bound by an
-absolute constant since the density is at most one.
+For $k\ge3$ take the largest even $d<k$. The polynomial expectations
+are preserved, including after thinning. This proves the upper
+bound of Theorem~\ref{thm:or}. For smaller $k$ use the union bound
+$\min(1,\sum_i p_i)\ll p$. On $\eta k\le\lambda\le k/2$ we also
+obtain relative error $O_\eta(\exp(-\mathcal G(k,\lambda)))$.
+Indeed $\partial_d\mathcal G=\operatorname{arcosh}(d/(2\lambda))$
+and $\partial_\lambda\mathcal G=-\sqrt{d^2-4\lambda^2}/\lambda$
+for $d>2\lambda$, and both vanish below the transition.
+Thus rounding $d$ and $r$ costs a bounded factor in this range.
 
-Let $b_n$ denote the Poisson mass at $n$ for mean $ad$. For integers
-$0\le n\le 6d$ we have
-\begin{equation}\label{eq:lattice-potential}
-  \log\bigg(b_n\prod_{j:r_j\ne n}|1-n/r_j|\bigg)
-                  = d\Phi_a(n/d)+O(\log(d+1)).
-\end{equation}
-Indeed, use Stirling's estimate for $n!$. In the integral write
-$\log|1-x/u|=\log|x-u|-\log u$, and replace each logarithm by
-its maximum with $-\log d$. On $[0,3]$ the truncated functions
-have variation $O(\log(d+1))$, so partial summation gives the
-claimed error for the sum over the roots. The change to $d$ times
-the integral is $O(1)$ by the density bound. Nonzero lattice
-distances are at least $1/d$ and omitting a coincident root costs
-$O(\log(d+1))$. All constants here are absolute.
+For coprime moduli the mean on $I$ of any nonnegative function of
+$j$ coordinates differs from its product mean by at most $Y^j/X$
+times that mean. This follows by counting the joint residue classes
+and is unaffected by independent auxiliary randomness. To use the
+polynomials here we must also control their coefficients.
 
-With the paired roots put $P(n)=\prod_j(1-n/r_j)$. For nonnegative
-integer $n$,
-\[
-             (1-n)P(n)\le\one_{\{n=0\}}\le P(n).
-\]
-For $N$ of Poisson law with mean $ad$ the gap satisfies
-\begin{equation}\label{eq:poisson-gap}
-                  \E[N P(N)]\le C d^C \exp(d h(a)).
-\end{equation}
-Indeed the terms below the constant region of $\Phi_a$ vanish.
-Apply \eqref{eq:lattice-potential} to the remaining terms through
-$6d$. Above this point use $r_j\le2d+1$ to bound the ratio of
-successive terms by
-\[
-        \frac{ad}{n}\exp\left(\frac{d}{n-2d-1}\right)<\frac12
-                     \qquad(n\ge6d).
-\]
-This proves \eqref{eq:poisson-gap}.
-
-\subsection{Changing the marginals and sampling on an interval}
-
-Discard coordinates of marginal zero, which cannot affect the union. Write $\lambda_i=-\log(1-p_i)$ and $\lambda=\sum_i\lambda_i=-\log F$,
-excluding the trivial cases $p=0$ and $F=0$. Attach to each successful
-coordinate an independent Poisson count of mean parameter $\lambda_i$
-conditioned to be positive. Give an unsuccessful coordinate count zero.
-Under the product law the counts are independent Poisson variables,
-and their sum has mean $\lambda$. This construction preserves the
-event of no successes under every law.
-
-Take $d$ even and $k\ge d+1$. If $1\le\lambda\le d/2$, use the
-two polynomials at $a=\lambda/d$. If $0<\lambda<1$, use the roots
-for mean one. Each positive Poisson mass at mean $\lambda$ is at
-most $e\lambda$ times its value at mean one. Finally, if
-$\lambda>d/2$, independently retain each counted item with probability
-$d/(2\lambda)$. The new total has mean $d/2$ under the product law
-and is again Poisson there. Use its upper polynomial with $a=1/2$
-and use zero for the lower polynomial. This works because an
-original total of zero forces a thinned total of zero. The product
-mean of the upper polynomial is then at most
-$e^{-d/2}+Cd^Ce^{-d/2}$. Thus in every case the two bounds have
-product mean gap at most $Cd^C\varphi^{-d}p$.
-
-On $k$-wise independent inputs, the expectations of these polynomials
-are unchanged. Indeed each monomial involves at most $k$ coordinates,
-including their independent auxiliary randomness. Taking $d$ to be
-the largest even integer below $k$ proves the upper bound of
-Theorem~\ref{thm:or} for $k\ge3$. For smaller $k$, the union bound
-gives probability of a hit at most $\min(1,\sum_i p_i)\ll p$.
-
-For coprime moduli the Chinese remainder theorem gives a precise
-substitute. The mean on $I$ of any nonnegative function of $j$
-coordinates differs from its product mean by at most $Y^j/X$
-times that mean. This follows by counting each joint class, and
-is unaffected by the independent randomness. Write either polynomial
-in the binomial basis $\sum_{j=0}^{d+1} c_j\binom{n}{j}$. The
-coefficient $c_j$ is the $j$th forward difference at zero. Since
-the roots are distinct positive integers,
-\[
-      |P(n)|\le\prod_{r=1}^n n/r\le e^n\qquad(n\ge 1).
-\]
-Hence $|c_j|\le 2^j(d+2)e^{d+1}$. For the total $N$ used in the
-polynomial, $\binom{N}{j}$ is a sum of nonnegative products
-involving at most $j$ coordinates, with product mean
-$\lambda_0^j/j!$ where $\lambda_0=\min(\lambda,d/2)$.
-The constant term has no error and
-$\sum_{j\ge1}(2\lambda_0)^j/j!\ll e^d p$.
-Consequently for an absolute $C_0$,
+For $n\ge\ell+1$ the generating function gives
+$|C_j(n-\ell-1)|\le(r+n)^j$ and $|C_j(-\ell-1)|\ge r^j$.
+Since $V$ is a convex combination of the normalized polynomials,
+$|V(n-\ell-1)|\le(1+n/r)^r\le e^n$. Thus $P,P_-$ are bounded by
+$C^d$ at $0,\ldots,d+1$, including the initial zeros. In the
+binomial basis $\sum_{j=0}^{d+1}c_j\binom{n}{j}$, the coefficient
+$c_j$ is the $j$th forward difference at zero, so
+$|c_j|\le2^j C^d$. For the count $N$ in the polynomial,
+$\binom Nj$ is a sum of nonnegative products on at most $j$
+coordinates with total product mean $\lambda_0^j/j!$, where
+$\lambda_0=\min(\lambda,d/2)$. The constant term has no error and
+$\sum_{j\ge1}(2\lambda_0)^j/j!\ll e^d p$. Consequently
 \begin{equation}\label{eq:coprime-free}
- |F_I-F|\le p\left(Cd^C\varphi^{-d}+C_0^d Y^{d+1}/X\right).
+       |F_I-F|\ll p\left(\varphi^{-d}+C_0^d Y^{d+1}/X\right)
 \end{equation}
+for an absolute $C_0$. In the range $1\le\lambda\le d/2$ one may
+replace $\varphi^{-d}$ by $F\exp(-\mathcal G(d,\lceil\lambda\rceil))$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:coprime}]
-Take $d$ the largest even integer with $d+1\le(1-\eta)\rho$,
-where $0<\eta<1$ and $(1-\eta)\log\varphi>\gamma$.
-For large $\rho$ the first term of \eqref{eq:coprime-free} is
-$O_\gamma(e^{-\gamma\rho})$. The second is at most
-$C_0^\rho Y^{-\eta\rho}$, which suffices once $Y$ is large
-in terms of $\gamma,\eta$. Bounded $Y$ is covered by the common
-period bound $O_Y(p/X)$. For bounded $\rho$ the union bound on
-the interval gives $p_I\le\min(1,2\sum_i p_i)\ll p$.
+Take the largest even $d$ with $d+1\le(1-\xi)\rho$, where
+$0<\xi<1$ and $(1-\xi)\log\varphi>\gamma$. For large $\rho$
+the first term in \eqref{eq:coprime-free} suffices. The second
+is at most $C_0^\rho Y^{-\xi\rho}$, which suffices once $Y$
+is large in terms of $\gamma,\xi$. Bounded $Y$ is covered by the
+common period bound $O_Y(p/X)$. For bounded $\rho$ the union
+bound on the interval gives $p_I\le\min(1,2\sum_i p_i)\ll p$.
 
-For the relative estimate on survivors choose $\eta$ small enough
-that $\lambda\le (1/2-\varepsilon/2)d$ for large $\rho$.
-For $\lambda\ge1$ use \eqref{eq:poisson-gap} before maximizing in $a$.
-The continuous function $h(a)+a$ is strictly negative and bounded
-away from zero on $0<a\le 1/2-\varepsilon/2$, by the integral
-in Lemma~\ref{lem:potential}. The polynomial gap is therefore
-$O_\varepsilon(F e^{-c_\varepsilon\rho})$.
-For $\lambda<1$ the first conclusion suffices. The arithmetic error
+For the relative estimate on survivors choose $\xi$ small enough
+that $\lceil\lambda\rceil\le(1/2-\varepsilon/2)d$ for large $\rho$.
+For $\lambda\ge1$ we then have
+$\mathcal G(d,\lceil\lambda\rceil)\gg_\varepsilon d$.
+For $\lambda<1$ use the first conclusion. The arithmetic error
 is still acceptable after division by $F$, since $1/F\le e^{\rho/2}$.
 For bounded $Y$ the common period is bounded and $F>0$ is bounded
 below. For bounded $\rho$ use $1/F\le e^{\rho/2}$ again.
 \end{proof}
 
-\subsection{Why the probabilistic exponent is sharp}
+A more precise sufficient condition follows from the free cutoff.
+For $Y,\rho\to\infty$ the relative error for survivors tends to
+zero if, for a sufficiently large absolute $C_1$,
+\[
+            (\rho-2\lambda-C_1\rho/\log Y)/\rho^{1/3}
+                         \longrightarrow+\infty .
+\]
+Take $d$ just below $\rho-1-C_1\rho/\log Y$, subject to parity.
+The arithmetic error after division by $F$ tends to zero for
+$C_1>\log C_0+1$. Use $\operatorname{arctanh}s-s\ge s^3/3$ for
+the remaining term, or the first estimate when $\lambda<1$.
 
-\begin{proof}[Lower bound in Theorem~\ref{thm:or}]
-Set $d=k+1$, $a=1/\sqrt5$ and take the unpaired roots. Put
-$M=d^3$ and let $B_n$ be binomial masses with parameters $M,ad/M$.
-For $0\le n\le 2d$,
+\subsection{A signed perturbation with a large constant coefficient}
+
+We prove the lower bounds using a Laurent series. The idea is to
+annihilate the required moments by multiplication by $e^{-\lambda/z}$.
+A factor that vanishes at $1$ and $-1$ controls the coefficients
+near the endpoints of the oscillation. Related coefficient estimates
+for powers of Blaschke factors occur in Wiener interpolation,
+see Szehr and Zarouf~\cite[Section~3]{SZ} and the discussion in
+\cite[Section~6.3]{Chen}.
+
+Take $d=k+1$, $\lambda\ge c d$ for fixed $c>0$, $2\lambda<d$,
+and put $s=\sqrt{1-4\lambda^2/d^2}$. We first assume $d s^3\ge C_2$
+for a sufficiently large absolute constant $C_2$. Set
 \[
-     \frac{B_n}{b_n}
-     =\prod_{j=0}^{n-1}(1-j/M)\,(1-ad/M)^{M-n}e^{ad}
-     =\exp(O(1/d)).
+ A_s(z)=\sqrt s\,\frac{1-z^2}{1-(1-s)z},\qquad
+      \sum_{n\in\mathbb Z} b_n z^n
+         =z^d A_s(z)\exp\big(\lambda(z^{-1}-z)\big).
 \]
-Use a signed perturbation on $0,r_1,\ldots,r_d$ with weights
+The Laurent coefficients are real and satisfy
+\begin{equation}\label{eq:laurent}
+ \sup_n|b_n|\ll_c d^{-1/2},\qquad
+                 b_0\gg d^{-1/2}\exp(-\mathcal G(d,\lambda)).
+\end{equation}
+
+\begin{proof}
+On the unit circle the phase for $b_n$ is
+$(d-n)\theta-2\lambda\sin\theta$. Split the circle at $0,\pi$
+and at the midpoints between them. On each piece use dyadic
+intervals on which the distance to the nearest endpoint $0$ or
+$\pi$ modulo $2\pi$ is comparable to $u$. The second derivative
+has constant sign and modulus $\gg\lambda u$. Near $0$ the maximum
+plus total variation of the amplitude is
+$O(\sqrt s\min(1,u/s))$, and near $\pi$ it is $O(\sqrt s\,u)$.
+For the first estimate use $|1-(1-s)e^{i\theta}|\asymp s+u$
+and differentiate the quotient. Near $\pi$ the denominator
+is bounded below by one.
+
+The integral on each interval is bounded by this amplitude estimate
+times $O((\lambda u)^{-1/2})$. Indeed the set where the first
+derivative has modulus at most $\sqrt{\lambda u}$ has length
+$O((\lambda u)^{-1/2})$. On either remaining interval integrate
+by parts, using monotonicity of the reciprocal derivative.
+Summation costs $O(1/\sqrt\lambda)$, since near zero the factors
+after removing $1/\sqrt\lambda$ are
+$O(\min(\sqrt{u/s},\sqrt{s/u}))$.
+
+For $b_0$ take the circle of radius
+$R=e^{-\operatorname{arctanh}s}$, so that
+$\lambda(R^{-1}+R)=d$ and $\lambda(R^{-1}-R)=ds$.
+The coefficient is $e^{-\mathcal G(d,\lambda)}$ times
 \[
-        \sigma_0=1,\qquad
-        \sigma_{r_i}=-\prod_{j\ne i}(1-r_i/r_j)^{-1}.
+ \frac1{2\pi}\int_{-\pi}^{\pi}
+       A_s(Re^{i\theta})e^{-ds(1-\cos\theta)}
+                         e^{id(\theta-\sin\theta)}\,d\theta .
 \]
-By interpolation at zero, these weights annihilate every polynomial
-of degree at most $d-1$. Here $\sigma_n=0$ away from the nodes. All nodes lie at or to the left of the
-right endpoint of the constant region of $\Phi_a$. Thus
-\eqref{eq:lattice-potential} and $h(a)=-\log\varphi$ give
-\[
-            \min_{n:\sigma_n\ne0}\frac{B_n}{|\sigma_n|}
-                            \ge d^{-C}\varphi^{-d}.
-\]
-Taking the minimum as $b$, both $B+b\sigma$ and $B-b\sigma$ are
-probability laws. Conditional on the resulting count, choose that
-many successful positions uniformly among the $M$ positions.
-The probability that a specified set of $j\le k$ positions all
-succeed is unchanged, since it is the expectation of
-$\binom{n}{j}/\binom{M}{j}$. Inclusion--exclusion gives $k$-wise
-independence. The probabilities at zero differ from the product
-value by $b$ in opposite directions.
+Here $1-R\asymp s$, $A_s(R)\asymp\sqrt s$,
+$|A_s(Re^{i\theta})|\ll\sqrt s$, and
+$|A_s(Re^{i\theta})-A_s(R)|\ll|\theta|/\sqrt s$.
+These follow directly from the formula for $A_s$.
+Outside $|\theta|\le L/\sqrt{ds}$ the integral is
+$O(d^{-1/2}e^{-c_0L^2})$ with $c_0>0$ absolute.
+Fix a sufficiently large $L$. Inside this interval the change in
+amplitude relative to $A_s(R)$ is $O(L/\sqrt{ds^3})$, and the
+phase has modulus $O(L^3/\sqrt{ds^3})$. Taking $C_2$ large,
+the real part is positive there and its integral over
+$|\theta|\le1/\sqrt{ds}$ is $\gg d^{-1/2}$. This proves
+\eqref{eq:laurent}.
 \end{proof}
+
+Define $f_n=(-1)^n b_n/\sup_j|b_j|$ for $n\ge0$. On multiplying
+the series by $e^{-\lambda/z}$, the result starts at degree $d$.
+Hence for $0\le j<d$,
+\[
+          \sum_{u\ge0} f_{u+j}\lambda^u/u!=0 .
+\]
+This means $\E_\lambda[\binom Nj f_N]=0$. Multiplying the Poisson
+masses by $1+f_n$ or $1-f_n$ gives two probability laws with all
+the required moments. Their relative discrepancies at zero are
+$\pm f_0$ with $f_0\gg_c e^{-\mathcal G(d,\lambda)}$.
+Pass back to Bernoulli variables by the equal-marginal argument.
+
+Each $D_\pm(k,\lambda)$ is nondecreasing in $\lambda$, since one
+can append an independent test to multiply both no-hit probabilities
+by the same factor. For $ds^3<C_2$ or $2\lambda\ge d$, use the lower
+bound at the smaller parameter with $ds^3=C_2$. This gives an
+absolute positive lower bound for large $d$, since
+$\operatorname{arctanh}s-s=O(s^3)$ there. Changing $d=k+1$ to
+$k$ in the exponent costs a bounded factor for $\lambda\ge\eta k$.
+This proves the two-sided estimate of Theorem~\ref{thm:transition}.
+For $\eta k\le\lambda\le k/2$,
+$\mathcal G(k,\lambda)\asymp_\eta (k-2\lambda)^{3/2}/\sqrt k$.
+For smaller $\lambda$ take $\eta<\log\varphi$ and use the absolute
+upper bound. This proves the criterion. Taking $\lambda=k/\sqrt5$
+proves both lower bounds of Theorem~\ref{thm:or}.
 
 \subsection{Interleaved tests and disjoint blocks}
 
@@ -290,15 +413,15 @@ Suppose each test reads one coordinate of a finite product.
 There may be arbitrarily many tests on a coordinate, in any order.
 Under matching of all $k$-coordinate marginals, the total variation
 distance between the laws of $J$ is at most
-$(k+1)^C\varphi^{-k}p$. For a list of prime-power moduli on an
+$O(k\varphi^{-k}p)$. For a list of prime-power moduli on an
 interval, this distance is $O_\gamma(p e^{-\gamma\rho})$ for
 every $0<\gamma<\log\varphi$.
 
 More generally, partition independent letters into blocks of size at
 most $w$, and let each test read a single block. Under matching of
 all $k$-letter marginals with $k\ge w$, the bound is
-$(t+1)^C\varphi^{-t}p$ with $t=\lfloor k/w\rfloor$. This rate in
-$t$ is sharp up to polynomial factors, even with uniform letters
+$O(t\varphi^{-t}p)$ with $t=\lfloor k/w\rfloor$. This rate in
+$t$ is sharp in the exponent, even with uniform letters
 on a common finite alphabet.
 \end{corollary}
 \begin{proof}
@@ -309,7 +432,7 @@ condition that the earlier tests on the other coordinates all fail.
 Given $A_i$ of positive mass, matching still holds on $k-1$ of the
 other coordinates. Combine the earlier tests at each such coordinate
 and apply Theorem~\ref{thm:or}. The error at $i$ is
-$O(a_i(k+1)^C\varphi^{-k})$.
+$O(a_i\varphi^{-k})$ for $k\ge2$.
 
 For integers use the largest power $q$ in the whole list at the
 prime of test $i$ as the coordinate modulus. On each residue of
@@ -339,10 +462,10 @@ use the union bound with the same $a_i$ and the trivial bound one.
 
 Matching $k$ letters implies matching $t$ whole blocks.
 For sharpness, in the lower construction of Theorem~\ref{thm:or}
-with order $t$ take a rational marginal sufficiently close to
-$ad/M$. The minimum defining the permitted perturbation is
-continuous in that marginal with the nodes fixed, so one can keep
-at least half the gap. Write the new marginal as $b/N$. In each
+with order $t$, choose a rational success probability slightly
+below the common marginal. Independently thinning the successes
+to this probability preserves $t$-wise independence. By continuity
+for the fixed finite list, one can keep at least half the gap. Write the new marginal as $b/N$. In each
 block of $w$ letters from $\Z/N\Z$, test whether their sum belongs
 to a fixed set of $b$ residues. Generate the success indicators
 by either perturbed law. Given the indicators, fill each block
