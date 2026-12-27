@@ -121,8 +121,9 @@ status = "prose"
 
 [[claim]]
 result = "Sharper coprime sieve"
-scope = "For pairwise coprime moduli and for systems of prime powers, any discrepancy rate below log φ. Exponentially small relative error for survivors when −log F ≤ (1/2−ε)ρ."
-status = "prose"
+scope = "For pairwise coprime moduli and for systems of prime powers, any discrepancy rate below log φ. Exponentially small relative error for survivors when −log F ≤ (1/2−ε)ρ. Includes the finite bounds in terms of D = log X/(log Y+6)."
+status = "checked"
+declarations = ["HypercubeSieve.Counts.Blocks.crt", "HypercubeSieve.Counts.Blocks.product", "HypercubeSieve.Counts.Blocks.trials", "HypercubeSieve.Counts.Trials.tilted", "HypercubeSieve.Counts.Trials.relative", "HypercubeSieve.Counts.GroupedTests.effective_bound", "HypercubeSieve.Counts.GroupedTests.rare", "HypercubeSieve.sieve_coprime", "HypercubeSieve.sieve_rare"]
 
 [[claim]]
 result = "Poisson polynomial gap"

@@ -87,3 +87,8 @@
 
 - Proved orthogonality of the Charlier polynomials, constructed the kernel and the polynomial bounds, and estimated their gap uniformly. The proof handles the endpoint with no initial zeros.
 - Constructed the conditional count distributions and their moments, including thinning. Proved the relative hit error for arbitrary finite events with matching intersections through order $k$. No hypothesis about a Poisson estimate or a polynomial approximation enters the final theorem.
+
+### Coprime coordinates and rare survivors
+
+- Gave a finite form in terms of $\log X/(\log Y+6)$ and an explicit exponent in the estimate relative to the survivor probability.
+- Proved both interval bounds in Lean for arbitrary translated windows and every positive common period, including repeated prime powers, degenerate tests and small parameters.

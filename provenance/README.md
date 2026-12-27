@@ -35,3 +35,5 @@ Codex developed the ordered first-hit comparison, the second approximation for a
 Codex replaced the logarithmic-potential proof of the golden-ratio bound by a Charlier kernel and signed Laurent perturbations. The earlier proof is preserved at `a0806b3`. The paper distinguishes the constant-factor results from related preprints on the high-bias problem and the finite-table transition.
 
 Codex formalized the upper bound at no successes for arbitrary finite event families and the estimate with approximate intersection probabilities. The Lean proofs use recurrences, summation by parts and a tangent inequality to obtain the same exponential bound as the written argument.
+
+Codex formalized the arithmetic transfer of the coprime estimates, including grouping prime powers and explicit bounds throughout the finite range of parameters.

@@ -16,8 +16,8 @@ $0<\gamma<\log\varphi$,
                    |F_I-F|\ll_\gamma p e^{-\gamma\rho}.
 \]
 If $F>0$, $0<\varepsilon<1/2$ and
-$-\log F\le(1/2-\varepsilon)\rho$, then for some
-$c_\varepsilon>0$,
+$-\log F\le(1/2-\varepsilon)\rho$, then with
+$c_\varepsilon=(\varepsilon/2)^{3/2}/20$,
 \[
                    |F_I-F|\ll_\varepsilon F e^{-c_\varepsilon\rho}.
 \]
@@ -265,51 +265,68 @@ polynomials here we must also control their coefficients.
 For $n\ge\ell+1$ the generating function gives
 $|C_j(n-\ell-1)|\le(r+n)^j$ and $|C_j(-\ell-1)|\ge r^j$.
 Since $V$ is a convex combination of the normalized polynomials,
-$|V(n-\ell-1)|\le(1+n/r)^r\le e^n$. Thus $P,P_-$ are bounded by
-$C^d$ at $0,\ldots,d+1$, including the initial zeros. In the
-binomial basis $\sum_{j=0}^{d+1}c_j\binom{n}{j}$, the coefficient
-$c_j$ is the $j$th forward difference at zero, so
-$|c_j|\le2^j C^d$. For the count $N$ in the polynomial,
-$\binom Nj$ is a sum of nonnegative products on at most $j$
-coordinates with total product mean $\lambda_0^j/j!$, where
-$\lambda_0=\min(\lambda,d/2)$. The constant term has no error and
-$\sum_{j\ge1}(2\lambda_0)^j/j!\ll e^d p$. Consequently
+$|V(n-\ell-1)|\le(1+n/r)^r\le e^n$. Using $\binom{n-1}{\ell}\le 2^{n-1}$ for $n>0$,
+we have $|P(n)|,|P_-(n)|\le e^{4n}$ on the nonnegative integers,
+including the initial zeros. In the binomial basis
+$\sum_{j=0}^{d+1}c_j\binom{n}{j}$, the coefficient $c_j$ is the
+$j$th forward difference at zero, so $|c_j|\le 2^j e^{4(d+1)}$.
+For the count $N$ in the polynomial, $\binom Nj$ is a sum of
+nonnegative products on at most $j$ coordinates, with total
+product mean $\lambda_0^j/j!$, where $\lambda_0=\min(\lambda,d/2)$.
+Indeed, expand by allocating the $j$ choices among the counts.
+The constant term has no error and
+$\sum_{j\ge1}(2\lambda_0)^j/j!\le 2e^d p$. Consequently
 \begin{equation}\label{eq:coprime-free}
-       |F_I-F|\ll p\left(\varphi^{-d}+C_0^d Y^{d+1}/X\right)
+       |F_I-F|\ll p\left(\varphi^{-d}+ e^{5(d+1)} Y^{d+1}/X\right).
 \end{equation}
-for an absolute $C_0$. In the range $1\le\lambda\le d/2$ one may
-replace $\varphi^{-d}$ by $F\exp(-\mathcal G(d,\lceil\lambda\rceil))$.
+For $0<\lambda\le d/2$ one may replace $p\varphi^{-d}$ by
+$F\exp(-\mathcal G(d,\lceil\lambda\rceil))$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:coprime}]
-Take the largest even $d$ with $d+1\le(1-\xi)\rho$, where
-$0<\xi<1$ and $(1-\xi)\log\varphi>\gamma$. For large $\rho$
-the first term in \eqref{eq:coprime-free} suffices. The second
-is at most $C_0^\rho Y^{-\xi\rho}$, which suffices once $Y$
-is large in terms of $\gamma,\xi$. Bounded $Y$ is covered by the
-common period bound $O_Y(p/X)$. For bounded $\rho$ the union
-bound on the interval gives $p_I\le\min(1,2\sum_i p_i)\ll p$.
+\begin{proposition}\label{prop:effective}
+In the setting of Theorem~\ref{thm:coprime} put
+$D=\log X/(\log Y+6)$. Then
+\[
+                 |F_I-F|\ll p\varphi^{-D}.
+\]
+If $F>0$, $0\le t\le1$ and $2\lambda+5\le D(1-t^2)$, then
+\[
+                 |F_I-F|\ll F\exp(-Dt^3/10).
+\]
+The implied constants are absolute.
+\end{proposition}
+\begin{proof}
+For $D\ge3$ take the largest even $d$ with $d+1\le D$. The
+arithmetic term in \eqref{eq:coprime-free} is at most $p e^{-(d+1)}$,
+and $D-3\le d$. For smaller $D$ use the union bound
+$p_I\le\min(1,2\sum_i p_i)\ll p$ since $Y\le X$.
 
-For the relative estimate on survivors choose $\xi$ small enough
-that $\lceil\lambda\rceil\le(1/2-\varepsilon/2)d$ for large $\rho$.
-For $\lambda\ge1$ we then have
-$\mathcal G(d,\lceil\lambda\rceil)\gg_\varepsilon d$.
-For $\lambda<1$ use the first conclusion. The arithmetic error
-is still acceptable after division by $F$, since $1/F\le e^{\rho/2}$.
-For bounded $Y$ the common period is bounded and $F>0$ is bounded
-below. For bounded $\rho$ use $1/F\le e^{\rho/2}$ again.
+For the second bound assume $0<F<1$. Now $D\ge5$, $d\ge 2D/5$
+and $2r=2\lceil\lambda\rceil\le d(1-t^2)$. Thus
+$\sqrt{1-4r^2/d^2}\ge t$, so
+$\mathcal G(d,r)\ge dt^3/3$ by $\operatorname{arctanh}s-s\ge s^3/3$.
+The arithmetic term divided by $F$ is at most $e^{-d/2}$.
 \end{proof}
 
-A more precise sufficient condition follows from the free cutoff.
-For $Y,\rho\to\infty$ the relative error for survivors tends to
-zero if, for a sufficiently large absolute $C_1$,
+\begin{proof}[Proof of Theorem~\ref{thm:coprime}]
+As $Y\to\infty$, $D/\rho\to1$, giving the first bound for large $Y$.
+For the second take $t=\sqrt{\varepsilon/2}$.
+If $\log Y\ge12/\varepsilon$ and $\rho\ge5/\varepsilon$, then
+$D\ge(1-\varepsilon/2)\rho$ and
+$2\lambda+5\le(1-\varepsilon)\rho\le D(1-t^2)$.
+Use Proposition~\ref{prop:effective} and $D\ge\rho/2$.
+For bounded $\rho$ use $1/F\le e^{\rho/2}$.
+For bounded $Y$ splitting the interval into periods gives both
+$O_Y(p/X)$ and $O_Y(F/X)$, which suffice since $\log Y\ge\log2$.
+\end{proof}
+
+In particular as $Y,\rho\to\infty$ the relative error for survivors
+tends to zero if
 \[
-            (\rho-2\lambda-C_1\rho/\log Y)/\rho^{1/3}
+            (\rho-2\lambda-6\rho/\log Y)/\rho^{1/3}
                          \longrightarrow+\infty .
 \]
-Take $d$ just below $\rho-1-C_1\rho/\log Y$, subject to parity.
-The arithmetic error after division by $F$ tends to zero for
-$C_1>\log C_0+1$. Use $\operatorname{arctanh}s-s\ge s^3/3$ for
-the remaining term, or the first estimate when $\lambda<1$.
+Indeed $D\ge \rho-6\rho/\log Y$. Choose $t^2=(D-2\lambda-5)/D$
+in the proposition.
 
 \subsection{A signed perturbation with a large constant coefficient}
 
