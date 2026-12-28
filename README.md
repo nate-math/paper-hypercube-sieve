@@ -6,7 +6,7 @@ For each modulus at most $Y$, forbid any set of residue classes. Let $p$ be the 
 
 $$|p_I-p|\ll p\exp(-0.148\rho)\qquad(\rho\ge C H_r^2).$$
 
-The error is relative to the hits and additive for the survivors. There is a [sharper exponent](paper/sections/encoding.tex) at each fixed rank. For moduli divisible by at most two distinct primes we can use 0.215. The paper gives the precise range of simultaneous savings of all fixed powers of $Y$. For bounded $r$, the worst absolute error tends to zero exactly when $Y=X^{o(1)}$. Sufficiency for unrestricted moduli at this last scale remains open in this draft.
+The error is relative to the hits and additive for the survivors. There is a [sharper exponent](paper/sections/encoding.tex) at each fixed rank. For moduli divisible by at most two distinct primes we can use 0.215. The paper gives the precise range of simultaneous savings of all fixed powers of $Y$. For bounded $r$, the worst absolute error tends to zero exactly when $Y=X^{o(1)}$. Sufficiency for unrestricted moduli at this last scale remains open. We show that it would suffice to [rule out discrepancy arbitrarily close to one at a single fixed power](paper/sections/amplification.tex). Such a gap would already yield a relative hit error of order $1/\rho$.
 
 The hypothesis on $r$ can also be replaced by a bound on the [VC dimension](paper/sections/families.tex) of the prime-power divisibility patterns. This covers products of arbitrarily long consecutive prime blocks, and extends to groups of tests whose weighted overlap is controlled.
 

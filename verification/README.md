@@ -53,6 +53,7 @@ done
 - **charlier.py** checks the polynomial gap by exact differences and Poisson factorial moments for all 78 choices of even degree $2\le d\le24$ and integer mean $1\le r\le d/2$. It verifies both signs on 18 finite binomial laws for $1\le k\le9$, using a rational version of the Laurent multiplier. The displayed maximum gap and minimum deviation, normalized by the proposed scales, are diagnostics.
 - **records.py** checks the tensor expansion for 10,080 combinations of records and boundaries with 10,024 stopped branches. It checks 2,336,040 small-atom inequalities on all translates of five windows, plus 3,240 marginal probabilities on signed perturbations of binary product laws. All the identities use integer or rational arithmetic.
 - **families.py** checks 1,920 evaluations of averaged trace interpolants with rational complex phases. For five weighted groups, under two product measures, it checks the support, low frequencies and pointwise envelope at 256 corners. The exponential clock law is integrated by summing over its 120 possible orderings. There are 21,870 group and face combinations. The sampled checks use rational probabilities and the rational upper bound 0.7 on the natural logarithm of two.
+- **amplify.py** checks 54,630 evaluations of translated intersections on compatible and incompatible residue classes. It verifies 1,080 exact averages and 5,400 geometric probabilities including the tail, the fixed point relation, and an upper bound on the probability of a threshold error.
 
 ## Lean
 

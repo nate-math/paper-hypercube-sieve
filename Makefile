@@ -36,5 +36,6 @@ check:
 	python3 paper/anc/charlier.py
 	python3 paper/anc/records.py
 	python3 paper/anc/families.py
+	python3 paper/anc/amplify.py
 
 verify release: check

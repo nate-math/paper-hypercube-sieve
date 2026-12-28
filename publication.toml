@@ -3,10 +3,11 @@ sources = [
   "main.tex", "references.bib",
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex", "sections/families.tex",
-  "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
+  "sections/applications.tex", "sections/sharpness.tex", "sections/amplification.tex",
+  "sections/products.tex",
   "sections/first-law.tex", "sections/coprime.tex", "sections/records.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py", "anc/records.py", "anc/families.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py", "anc/records.py", "anc/families.py", "anc/amplify.py"]
 
 [lean]
 module = "Paper"
@@ -113,6 +114,11 @@ scope = "Uniform first-harmonic profile with exponentially small remainder and s
 status = "prose"
 
 [[claim]]
+result = "Amplification and the unrestricted range question"
+scope = "Equivalence of subpower convergence, a fixed-power gap from one, and uniform relative hit error of order 1/rho. Quantitative amplification from the ratio of the extreme window means. None of these equivalent assertions is assumed in the interval theorem or claimed as proved individually."
+status = "prose"
+
+[[claim]]
 result = "Bounded independence and DNF sandwiching"
 scope = "Arbitrary finite product distributions and unions of events on at most w coordinates. Comparison against any law matching k-coordinate marginals. Includes the pointwise sandwiches with rate γ<β*/2, the improved γ<β* for fair bits, explicit multilinear representations and exact uniformity on patterns. The size bound uses formulas with one assignment per term, after ordinary simplification."
 status = "checked"
@@ -187,7 +193,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, trace interpolation, grouped envelopes, stopped record expansions, small atoms, signed laws, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, trace interpolation, grouped envelopes, stopped record expansions, small atoms, signed laws, random translated intersections and unions, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]

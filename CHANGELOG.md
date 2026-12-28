@@ -110,3 +110,8 @@
 - Adopted *The hypercube sieve for systems of congruences* as a working title. Updated the abstract, citation metadata, printed title and running head.
 - Adopted the standard AMS layout and BibTeX in the updated publication template. The source inventory and CI use the same bibliography. Corrected publication details, distinguished cited preprints from published versions, and linked the checked archived author copies where necessary.
 - Added a [literature comparison](verification/literature.md), including the overlap at the transition, the scope of the DNF comparison and source access notes.
+
+### Amplification, 28 December 2026
+
+- Reduced subpower convergence to ruling out discrepancy arbitrarily close to one at one fixed power. A quantitative converse would give relative hit error of order $1/\rho$. This is an equivalence. Sufficiency for unrestricted moduli remains open.
+- Used a geometric number of intersections of translates for a sharper threshold. Added exact checks of the shift distribution, intersections and success probability.

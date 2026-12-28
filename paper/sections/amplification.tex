@@ -1,0 +1,136 @@
+\section{A reduction to a single fixed power}\label{sec:amplification}
+
+There is a large difference between positive discrepancy and nearly
+complete disagreement. The prime examples give the former at each
+fixed power of $X$. The latter, even at a very small fixed power,
+is the issue for unrestricted moduli.
+
+\begin{theorem}\label{thm:equivalent}
+The following assertions are equivalent for unrestricted systems.
+\begin{enumerate}
+\item For every sequence with $\rho\to\infty$ we have
+      $\Delta(X,Y)\to0$.
+\item For some fixed $R\ge1$ we have
+      $\limsup_{X\to\infty}\Delta(X,X^{1/R})<1$.
+\item Uniformly in the system and the interval, for all sufficiently
+      large $\rho$ we have $|p_I-p|\ll p/\rho$.
+\end{enumerate}
+\end{theorem}
+
+The last assertion concerns relative error, even for an arbitrarily
+rare hit. None of the three assertions is established here.
+The proof uses the freedom to take an unlimited union at no cost
+in the modulus bound. Taking an intersection of $m$ hits costs a
+factor $m$ in its logarithm.
+
+\subsection{A random union}
+For $t>0$ and a positive integer $m$ put
+\[
+                  H_{m,t}(x)=\frac{x^m}{t^m+x^m}.
+\]
+Suppose a random translated copy of a system with moduli at most
+$Y$ hits a fixed integer $n$ with probability $x$. Make a trial
+by intersecting $m$ independent copies, so the probability is
+$x^m$. Take the union of $K$ independent trials, where independently
+$\Pr(K=j)=(1-a)a^j$ for $j\ge0$, $a=1/(1+t^m)$. The probability
+of a miss is
+\[
+           \sum_{j\ge0}(1-a)a^j(1-x^m)^j=1-H_{m,t}(x).
+\]
+Every realization is a finite union of classes of moduli at most
+$Y^m$. Indeed, distribute the intersections over the unions.
+A compatible intersection is a class modulo the least common
+multiple. The new system has the original common period.
+
+For $0\le x\le1$ and $0<t\le1$ the probability of being on the
+wrong side of the threshold is at most
+\begin{equation}\label{eq:gate}
+ \left|H_{m,t}(x)-\one_{\{x\ge t\}}\right|
+                          \le e^{-m|x-t|}.
+\end{equation}
+For $0<x<t$ use $(x/t)^m$, and for $x\ge t$ use $(t/x)^m$.
+The logarithm has derivative at least one on $(0,1]$.
+This estimate has a transition of width $1/m$.
+
+\subsection{From local oscillation to almost total disagreement}
+Let $p_+,p_-$ be the maximum and minimum hit proportions of a
+fixed system over intervals of length $X$. For a nonempty union put
+$d=(p_+-p_-)/p_+$. As $p$ is the average of these window proportions,
+$p_+\ge p\ge1/Y$.
+
+\begin{proposition}\label{prop:amplify}
+Let $N=\lfloor X^{1/3}\rfloor$. For $1\le m\le\rho/3$ integral
+and $Y^m\le N$ we have, with absolute constants,
+\begin{equation}\label{eq:amplify}
+                 1-\Delta(N,Y^m)\ll \exp(-md/64).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $L=\lfloor X^{2/3}\rfloor$. We may suppose $md>1$ and
+$d>128YX^{-1/3}$. Otherwise $md$ is bounded since
+$\rho Y^{1-\rho/3}$ is bounded for $\rho\ge3$. We can likewise
+take $\rho$ sufficiently large.
+
+First randomize the system with $m=1$ in the random union above,
+threshold $t=p_+$ and shifts uniform in $\{0,\ldots,X-1\}$.
+The input probability as a function of $n$ is the proportion
+in the length-$X$ window starting at $n$. It moves by at most
+$1/X$ per step. On the two length-$L$ intervals beginning at
+maximizing and minimizing starts, the expected hit proportions
+therefore differ by at least
+\[
+ H_{1,p_+}(p_+)-H_{1,p_+}(p_-)-2YL/X
+   \ge d/4-2YX^{-1/3}\ge d/8 ,
+\]
+since $H_{1,p_+}$ has derivative at most $1/p_+$. Fix a realization
+with at least this signed difference. Its hit indicator $V$ still
+uses moduli at most $Y$. On one length-$L$ interval its mean $b_0$
+differs from its periodic mean $b_*$ by at least $d/16$.
+
+For the second randomization put
+\[
+                b(n)=\frac1L\sum_{h=0}^{L-1} V(n+h).
+\]
+On the first $N$ starts of the chosen interval we have
+$|b(n)-b_0|\le N/L\le d/64$. Over a full period,
+\begin{equation}\label{eq:windowvariance}
+             \E |b-b_*|^2\ll e^{-\rho/8}.
+\end{equation}
+Indeed a nonconstant character of order $D$ has average of modulus
+at most $\min(1,D/L)$ by complete periods and a remainder. The
+square of this bound is at most $(D/L)^{1/(4\log Y)}$.
+Apply Parseval and Theorem~\ref{thm:moment} with $\beta=1/4$,
+using $L\ge\sqrt X$. In particular, over the period,
+$|b(n)-b_*|>d/64$ on a proportion $\ll m^2 e^{-\rho/8}$.
+
+Now use $m$ as in the proposition, $t=(b_0+b_*)/2$, and shifts
+uniform in $\{0,\ldots,L-1\}$. The expected indicator is
+$H_{m,t}(b(n))$. Except on the indicated exceptional set for the
+periodic mean, the two input probabilities are on opposite sides
+of $t$, each at distance at least $d/64$. By \eqref{eq:gate}
+the expected difference of the two means, taken with the sign of
+$b_0-b_*$, is at least
+\[
+              1-2e^{-md/64}-O(m^2 e^{-\rho/8}).
+\]
+Each realization contributes at most $\Delta(N,Y^m)$.
+Since $m\le\rho/3$ and $d\le1$, this proves \eqref{eq:amplify}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equivalent}]
+If the second assertion fails, take increasing $X_j$ with
+$X_j^{1/j}\ge2$ and $\Delta(X_j,X_j^{1/j})>1-1/j$.
+This contradicts the first assertion. Assume the second and
+take $m=\lfloor\rho/(4R)\rfloor$ in Proposition~\ref{prop:amplify}.
+For sufficiently large $\rho$ we have $Y^m\le X^{1/(4R)}\le N^{1/R}$.
+Monotonicity in the modulus bound gives $md\ll1$. Consequently
+$d\ll1/\rho$ and $p\ge(1-d)p_+$, which gives the third assertion.
+The empty case is exact. The third implies the first.
+\end{proof}
+
+In particular, a counterexample would give much more than a
+nonvanishing discrepancy. Starting from an absolute gap bounded
+below and taking $m=\lfloor\sqrt\rho\rfloor$ produces examples
+still in the subpower range, now with one of the two hit
+proportions exponentially small in $\sqrt\rho$ and the other
+exponentially close to one.
