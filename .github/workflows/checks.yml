@@ -51,21 +51,18 @@ jobs:
           for script in paper/anc/*.py; do
             uv run --no-project --python 3.12 python "$script"
           done
-      - name: Compile print edition when TeX is installed
+      - name: Compile print edition
+        working-directory: paper
         run: |
-          if command -v pdflatex >/dev/null && command -v bibtex >/dev/null; then
-            cd paper
-            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-            bibtex main
-            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-            if grep -Ei 'undefined (references|citations)|multiply defined|Missing character:|(Citation|Reference).*undefined' main.log; then
-              exit 1
-            fi
-          else
-            echo "::notice::No TeX on this runner. Verify the PDF with make release locally."
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          bibtex main
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          if grep -Ei 'undefined (references|citations)|multiply defined|Missing character:|(Citation|Reference).*undefined' main.log; then
+            exit 1
           fi
+          test -s main.pdf
 
   lean:
     needs: check
