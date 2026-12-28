@@ -22,10 +22,10 @@ Lean checks the interval theorem and its fixed-power corollary, from residue set
 
 ## Build
 
-Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/8ad962d56508da4eab8d3637ba36bd817cef2611).
+Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7).
 
 ```sh
-uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@8ad962d56508da4eab8d3637ba36bd817cef2611'
+uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7'
 make cache
 make paper
 make verify
@@ -33,4 +33,16 @@ make arxiv
 make hexagon
 ```
 
-Edit the TeX directly. `make check` runs the computations. `make verify` also builds and audits the declared Lean proofs. `make release` checks a clean revision and builds both local archives. The arXiv archive contains the TeX only. The Hexagon archive includes the scripts and the pinned Lean project under `anc/lean/`. Extract it into an empty directory and follow the [rebuild instructions](verification/README.md). No command above submits the paper. Author declarations and licensing remain open for review.
+Edit the TeX directly. `make check` runs the computations. `make verify` also builds and audits the declared Lean proofs. `make release` checks a clean revision and builds both local archives. The arXiv archive contains the print sources and licensing files. The Hexagon archive includes the scripts and the pinned Lean project under `anc/lean/`. Extract it into an empty directory and follow the [rebuild instructions](verification/README.md). No command above submits the paper.
+
+## Licensing
+
+[LICENSE.md](LICENSE.md) covers the manuscript, LaTeX sources, original
+figures and PDF under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean proofs,
+scripts and build tooling use [Apache 2.0](LICENSES/Apache-2.0.txt).
+Third-party material keeps its original terms. See [CITATION.cff](CITATION.cff)
+for citation details.
+
+Both source archives include the notice and the manuscript license under
+`anc/`. The Hexagon archive also includes the software license when it
+contains code. Review the terms and the author declarations before submission.

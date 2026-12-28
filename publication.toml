@@ -9,6 +9,10 @@ sources = [
 ]
 ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py", "anc/records.py", "anc/families.py", "anc/amplify.py"]
 
+[licenses]
+manuscript = "CC-BY-4.0"
+software = "Apache-2.0"
+
 [lean]
 module = "Paper"
 
@@ -207,7 +211,7 @@ tags = ["sieve methods", "congruences", "decision lists"]
 authors = [{name = "Nathan M. Nichols"}]
 submittingContributorIndex = 0
 sponsorName = "Nathan M. Nichols"
-license = ""
+license = "CC BY 4.0"
 authorshipMode = ""
 humanUnderstanding = ""
 provenance = "Developed with assistance from ChatGPT and Codex (OpenAI) in mathematical arguments, writing, computations and Lean. Formal verification is partial. The paper records its scope."
