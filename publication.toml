@@ -10,9 +10,11 @@ ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/families.py", "anc/am
 [licenses]
 manuscript = "CC-BY-4.0"
 software = "Apache-2.0"
+software_at_root = true
 
 [lean]
 module = "Paper"
+exclude = ["Challenge.lean", "Solution.lean"]
 
 [[claim]]
 result = "Interval comparison"

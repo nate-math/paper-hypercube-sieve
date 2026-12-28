@@ -33,3 +33,7 @@ check:
 	python3 paper/anc/amplify.py
 
 verify release: check
+
+.PHONY: palomar
+palomar:
+	$(PUBLISH) palomar check

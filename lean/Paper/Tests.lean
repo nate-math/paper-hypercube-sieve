@@ -34,9 +34,8 @@ structure Test where
 
 def Test.hit (a : Test) (n : ℤ) : ℝ :=
   if (⟨(n % (a.q : ℤ)).toNat, by
-    have hq : (0 : ℤ) < a.q := by exact_mod_cast a.pos
-    have h := Int.emod_lt_of_pos n hq
-    omega⟩ : Fin a.q) ∈ a.bad then 1 else 0
+    have hq : (0 : ℤ) < a.q := Int.natCast_pos.mpr a.pos
+    exact (Int.toNat_lt (Int.emod_nonneg n hq.ne')).mpr (Int.emod_lt_of_pos n hq)⟩ : Fin a.q) ∈ a.bad then 1 else 0
 
 abbrev Tests := ℕ → Test
 
