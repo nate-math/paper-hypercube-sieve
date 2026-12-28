@@ -59,8 +59,9 @@ equal to $t$ on a hit of test $i$ and one elsewhere.
 Let $G$ be any simple graph on a finite set $\mathcal P$ of primes
 at most $\sqrt Y$. We count integers for which no edge $\{p,r\}$
 has both endpoints dividing the integer. For each edge we forbid
-$n\equiv0\pmod{pr}$. Edges incident to one vertex share a prime, with
-no bound on how often it occurs. Since $\omega(pr)=2$, for any fixed
+$n\equiv0\pmod{pr}$. Thus $n$ survives exactly when the vertices
+dividing $n$ form an independent set in $G$. A vertex may belong
+to arbitrarily many edges. Since $\omega(pr)=2$, for any fixed
 $0<\gamma<\beta_2/2$ the proportion of such integers in $I$ is
 \[
  \prod_{p\in\mathcal P}(1-1/p)

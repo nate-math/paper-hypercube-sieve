@@ -38,8 +38,18 @@ Theorem~\ref{thm:range} therefore holds as well, since the prime
 examples have dimension at most one.
 
 \subsection{Interpolation on a trace}
-We need a way to factor a function of an intersection when the
-trace is small. The following argument uses partial identification,
+The link with the cutoff is the identity
+\[
+ \log\frac{d}{\gcd(d,q)}
+   =\log d-\sum_{(\ell,a)\in J_d\cap J_q}\log\ell .
+\]
+Here we may enlarge the common period to include $d$. For fixed
+$d$ only the trace of the rows $J_q$ on $J_d$ matters. We first
+interpolate a function on a small trace. We then use this
+interpolation to bound the cost of factoring the high frequencies
+of the cutoff.
+
+The following argument uses partial identification,
 as in Wigderson and Yehudayoff~\cite[p.~36, footnote~4]{WY}.
 
 \begin{lemma}\label{lem:interpolate}
@@ -71,6 +81,11 @@ $D$, whereas the prescribed values give at most $D$.
 \end{proof}
 
 \subsection{Two bounds for an oscillatory matrix}
+We will expand the cutoff in a Fourier series in the variable
+$\log(d/\gcd(d,q))/\log Q$. Write $t$ for a frequency in this
+expansion. The original frequency $\theta$ of a function of the
+integer $n$ enters here only through its order $d=d_\theta$.
+
 Write $\gamma_2(H)$ for the minimum product of the maximum row and
 column vector norms in a Hilbert space factorization of a finite
 matrix $H$. We may use complex vectors and a bilinear pairing.
@@ -148,7 +163,7 @@ This proves \eqref{eq:fast}.
 The first estimate has a small coefficient of $|t|$ in the
 exponent. The second is useful far out, where it allows the
 Fourier coefficients of a compactly supported cutoff to dominate
-the cost. We give the construction also for later use with products.
+the cost.
 
 \begin{lemma}\label{lem:vc-mask}
 Under the hypotheses of Lemma~\ref{lem:oscillatory}, let
@@ -225,8 +240,13 @@ Unit weights allow multiplicity up to $K$ even if every prime
 divisor pattern occurs.
 
 \begin{proof}
-All the functions are taken as zero on misses when division by
-$h$ is involved. Let $I_{gi}$ indicate that test $i$ is the
+We adapt the proof of Proposition~\ref{prop:comparison}. First
+we divide the contribution of each hit among its active groups
+and prove a single moment bound summed over groups. This controls
+the error over a period. To control it on $I$ we will also need
+a pointwise bound that uses the witnesses in those groups.
+
+Take quotients by $h$ to be zero on misses. Let $I_{gi}$ indicate that test $i$ is the
 first hit \emph{within} group $g$. Put
 \[
         G_{gi}=\sqrt{a_g}\,I_{gi}/h,\qquad G_g=\sum_i G_{gi}.
@@ -254,7 +274,14 @@ $a_g>1/2$. Otherwise, given that the clock rings at time $u$,
 at an active corner the competing rate is $h-a_g\ge1/2$.
 The union bound gives at most
 $\int_0^\infty a_g\min(1,2^b e^{-u/2})\,du$.
-Cauchy--Schwarz restricted to the event of winning somewhere gives
+Let $A_g$ be the event that $g$ wins somewhere on the face.
+Off $A_g$ all its corner labels vanish. Thus
+\[
+ a_g\|D_J V_g\|^2
+ =\|\E_{\rm clocks} \one_{A_g}D_J L_g\|^2
+ \le\Pr(A_g)\,\E_{\rm clocks}\|D_J L_g\|^2 .
+\]
+Divide by $a_g$, insert the probability bound and sum to get
 \[
   \sum_g \|D_J V_g\|^2\le
       2(1+b\log 2)\E_{\rm clocks}\sum_g\|D_J L_g\|^2 .
@@ -296,14 +323,20 @@ On a hit of test $i$ in group $g$,
                 =\mathcal S_{gi}(1-P)=1-P .
 \]
 The middle equality uses the vanishing of the difference on the
-whole witnessing class. Consequently
+whole witnessing class. On a hit, each active group therefore
+satisfies $\|Z_g\|^2\ge(1-P)^2$. Their weights sum to $h\ge1$.
+For the periodic mean we use the other inequality $h\le KU$ and
+$U(1-P)^2\le(U-P)^2$. Thus
 \begin{align*}
  |U-W|^2&\le 2(W-P)^2+2\sum_g a_g\|Z_g\|^2,\\
  \sum_g a_g\|Z_g\|_2^2&\le B^2\E h(1-P)^2
                     \ll_\beta K B^2pR .
 \end{align*}
-This is the polynomial envelope used in \eqref{eq:local}. Repeating
-the centered comparison gives
+Since $W$ and $U$ agree up to order $L$, we have
+$\|W-P\|_2^2\le\|W-U\|_2^2$. Thus the right side of the pointwise
+bound has mean $O_\beta(KB^2pR)$ over a period. Apply
+Lemma~\ref{lem:spacing} to $W-P$ and each $Z_g$ as in
+\eqref{eq:local}. Using $UW=W$ in \eqref{eq:center} now gives
 \[
           |p_I-p|\ll_\beta DpF+(1+D)K B^2pR,\qquad D=T^2/X .
 \]

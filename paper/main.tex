@@ -41,17 +41,21 @@ and the overlaps among them. A constant threshold suffices if the
 sets of prime-power divisors of the moduli have bounded VC dimension.
 This includes moduli with a bounded number of distinct prime factors.
 
-We label each integer by the first class that contains it. A weighted
-count on a Boolean cube controls the Fourier spectrum of this label.
-Smooth cutoffs on the individual progressions then give a comparison
-in mean square.
+Order the classes and assign each a vector of norm at most one.
+Label each integer by the vector of the first class containing it,
+or by zero if it belongs to none. A weighted count on a Boolean
+cube bounds the sum of squared Fourier coefficients of this label
+at large denominators. We then compare the union indicator in mean
+square with a sum of functions smoothed along the individual
+progressions.
 
 The worst absolute error is $O_A(Y^{-A})$ for every fixed $A>0$
 exactly when $\log Y=o(\sqrt{\log X})$. For moduli with a bounded
 number of distinct prime factors the worst error tends to zero
-exactly when $Y=X^{o(1)}$. For unrestricted moduli we show that
-sufficiency would follow if the worst error stayed bounded away
-from one at a single fixed power $Y=X^\delta$, $0<\delta\le1$.
+exactly when $Y=X^{o(1)}$. For unrestricted moduli, we prove that
+the worst error tends to zero for all $Y=X^{o(1)}$ if and only
+if it stays bounded away from one at some fixed power
+$Y=X^\delta$, $0<\delta\le1$.
 \end{abstract}
 \maketitle
 \input{sections/introduction}

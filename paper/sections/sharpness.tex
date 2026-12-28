@@ -10,6 +10,12 @@ The survivors are precisely $n\equiv11j+7\ell\pmod{77}$ with
 $0\le j<3$ and $0\le\ell<5$. At frequency $1/77$ the phase
 $n/77$ therefore splits as $j/7+\ell/11$ modulo one.
 
+This splitting lets us build a large Fourier coefficient one
+modulus at a time. Averaging over an interval of length at most
+half the period retains a fixed fraction of its magnitude. As
+the interval moves, the error has mean zero, so this coefficient
+forces deviations of both signs.
+
 \subsection{One large Fourier coefficient}
 \begin{proposition}\label{prop:one-frequency}
 Let $q_1,\ldots,q_k$ be pairwise coprime integers in $[2,Y]$ with
@@ -100,7 +106,9 @@ Thus
  \big((1-2/256)\log 2-o(1)\big)Y\ge0.68Y .
 \]
 On the other hand $k\log Y\le(1+O(1/\log Y))\log(2X)+\log Y
-\le(2/3+o(1))Y$. This proves the claim uniformly. We will use
+\le(2/3+o(1))Y$. Since each prime in $(Y/256,Y]$ contributes at most $\log Y$
+to the difference of the two $\vartheta$ values, there are at
+least $k$ such primes. We will use
 \[
     k=\rho+O\left(1+\frac{\rho}{\log Y}\right).
 \]

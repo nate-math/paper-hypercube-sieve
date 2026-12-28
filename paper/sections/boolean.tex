@@ -1,12 +1,13 @@
 \section{A weighted count on the cube}\label{sec:boolean}
 
-A test of an integer reads some of its prime-power digits. Two tests
-may share any of these digits. We first study a model in which the
-input consists of independent bits, and the cost of reading a bit
-can depend on the bit. Section~\ref{sec:encoding} will give a bit at
-the prime $\ell$ a cost proportional to $\log\ell$. The total cost
-of the bits used by one test will then be proportional to the logarithm
-of its modulus.
+How can one bit account for a digit with $\ell$ possible values?
+In Section~\ref{sec:encoding} we start at a random residue and let
+each bit decide whether to add a particular shift. Once we fix the
+starting residue and the shifts, every congruence test becomes a
+test on bits. Two tests may read many of the same bits. We give
+each bit at the prime $\ell$ a cost proportional to $\log\ell$, so
+the total cost for a test is proportional to the logarithm of its
+modulus.
 
 Let $\mathcal B$ be a finite set of bit positions.
 A \emph{decision list} is a sequence of tests. Test $i$ reads the
@@ -53,9 +54,14 @@ In particular, if each test reads at most $w\ge1$ bits we may take
 $t_j=\beta/w$. The argument below uses the face sums directly.
 
 \begin{proof}
-We count the possible ways in which a face can have a nonzero
-alternating sum. Write $S(x)$ for the bit set of the first hit at $x$,
-using the empty set on a miss. Put $t_A=\prod_{j\in A}t_j$.
+For $J=\varnothing$ the squared sum is just $\|g(x)\|^2$. On each
+positive-dimensional face we bound the squared sum by nonnegative
+charges at the corners. Fix a corner and sum its charges over all
+faces through it, with weights $t_J=\prod_{j\in J}t_j$. This sum
+is bounded uniformly and vanishes on a miss, giving the factor
+$\nu$ after averaging.
+Write $S(x)$ for the bit set of the first hit at $x$, using the
+empty set on a miss.
 
 \smallskip
 \noindent\emph{Selecting a group.}
@@ -79,8 +85,8 @@ alternating sum zero. Hence
           \sum_{\varnothing\ne A\subseteq B}\|D_Kg(y^A)\|^2.
           \label{eq:branch}
 \end{align}
-Some other answers can also be successful. Counting all the
-nonempty masks is an upper bound.
+The selected test may still accept after we flip the bits in
+a nonempty set $A$. We include all such sets in the upper bound.
 
 \smallskip
 \noindent\emph{Reading the choices from a complete string.}
@@ -116,7 +122,7 @@ determines its own first hit.
 \noindent\emph{Summing the charges.}
 For a fixed complete string $x$ we can choose $B$ only inside
 $S=S(x)$. A terminal group costs $4^bt_B$. For a continuing
-group there are $2^b-1$ possible masks in addition to the factor
+group there are $2^b-1$ choices of $A$ in addition to the factor
 $2^b-1$ in \eqref{eq:branch}. Its cost is thus
 \[
           t_B(2^b-1)^2=4^bt_B(1-2^{-b})^2 .
@@ -129,9 +135,13 @@ $A_4-1$, and the total continuation cost is
      \le (A_2-1)^2+A_1-1\le D(\beta).
 \]
 Here $A_4\le A_2^2$, $1\le A_2\le A_1^2$ and $A_1\le e^\beta$.
-Let $R=\max_x\sum_J t_Jc(J,x)$. After choosing a group and
-a mask, summing over the remaining subsets costs at most $R$,
-since they belong to the complement of $S$. Consequently
+Let $R=\max_x\sum_J t_Jc(J,x)$. For fixed $B$ and $A$ we
+have $t_J=t_Bt_K$, and the remaining sum is bounded by
+\[
+ \sum_{K\subseteq\mathcal B\setminus S}t_Kc(K,x^A)
+       \le\sum_{K\subseteq\mathcal B}t_Kc(K,x^A)\le R .
+\]
+Consequently
 $R\le e^{4\beta}-1+D(\beta)R$, giving $R\le K_\beta-1$.
 On a miss all charges vanish.
 

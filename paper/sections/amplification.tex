@@ -1,9 +1,9 @@
 \section{A reduction to a single fixed power}\label{sec:amplification}
 
-There is a large difference between positive discrepancy and nearly
-complete disagreement. The prime examples give the former at each
-fixed power of $X$. The latter, even at a very small fixed power,
-is the issue for unrestricted moduli.
+For every fixed $0<\delta\le1$ the prime examples keep
+$\Delta(X,X^\delta)$ bounded away from zero. Could it approach
+one along a subsequence? Ruling this out for even one such $\delta$
+would settle the vanishing question for all $Y=X^{o(1)}$.
 
 \begin{theorem}\label{thm:equivalent}
 The following assertions are equivalent for unrestricted systems.
@@ -71,8 +71,14 @@ $d>128YX^{-1/3}$. Otherwise $md$ is bounded since
 $\rho Y^{1-\rho/3}$ is bounded for $\rho\ge3$. We can likewise
 take $\rho$ sufficiently large.
 
-First randomize the system with $m=1$ in the random union above,
-threshold $t=p_+$ and shifts uniform in $\{0,\ldots,X-1\}$.
+We use the random union twice. The first use converts the
+relative oscillation $d$ into an absolute gap on a shorter
+interval, keeping the modulus bound $Y$. We fix a system with
+this gap. The second use spends the larger modulus bound $Y^m$
+to move the two proportions close to opposite ends of $[0,1]$.
+
+First use the function $H_{1,p_+}$ with shifts uniform in
+$\{0,\ldots,X-1\}$.
 The input probability as a function of $n$ is the proportion
 in the length-$X$ window starting at $n$. It moves by at most
 $1/X$ per step. On the two length-$L$ intervals beginning at
@@ -100,8 +106,9 @@ Indeed a nonconstant character of order $D$ has average of modulus
 at most $\min(1,D/L)$ by complete periods and a remainder. The
 square of this bound is at most $(D/L)^{1/(4\log Y)}$.
 Apply Parseval and Theorem~\ref{thm:moment} with $\beta=1/4$,
-using $L\ge\sqrt X$. In particular, over the period,
-$|b(n)-b_*|>d/64$ on a proportion $\ll m^2 e^{-\rho/8}$.
+using $L\ge\sqrt X$. By Chebyshev's inequality the proportion
+of the period with $|b(n)-b_*|>d/64$ is
+$\ll d^{-2}e^{-\rho/8}\le m^2 e^{-\rho/8}$, since $md>1$.
 
 Now use $m$ as in the proposition, $t=(b_0+b_*)/2$, and shifts
 uniform in $\{0,\ldots,L-1\}$. The expected indicator is
@@ -123,9 +130,20 @@ $X_j^{1/j}\ge2$ and $\Delta(X_j,X_j^{1/j})>1-1/j$.
 This contradicts the first assertion. Assume the second and
 take $m=\lfloor\rho/(4R)\rfloor$ in Proposition~\ref{prop:amplify}.
 For sufficiently large $\rho$ we have $Y^m\le X^{1/(4R)}\le N^{1/R}$.
-Monotonicity in the modulus bound gives $md\ll1$. Consequently
-$d\ll1/\rho$ and $p\ge(1-d)p_+$, which gives the third assertion.
-The empty case is exact. The third implies the first.
+By the second assertion there is an $\epsilon>0$ such that, for
+all sufficiently large $N$,
+\[
+ \epsilon\le 1-\Delta(N,N^{1/R})\le 1-\Delta(N,Y^m)
+                      \ll e^{-md/64}.
+\]
+Thus $md\ll1$ and $d\ll1/\rho$. Both $p_I$ and $p$ lie between
+$p_-=(1-d)p_+$ and $p_+$. For sufficiently large $\rho$ this gives
+\[
+ \frac{|p_I-p|}{p}\le\frac{p_+-p_-}{p_-}
+                  =\frac{d}{1-d}\ll\frac1\rho .
+\]
+The empty case is exact. The third assertion implies the first
+since $p\le1$.
 \end{proof}
 
 In particular, a counterexample would give much more than a

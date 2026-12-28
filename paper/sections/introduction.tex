@@ -9,11 +9,11 @@ falls to $22/30$. Even with the same moduli and the same number of
 excluded residues, the answer depends on how the residues agree at
 the shared prime $2$.
 
-For a large system we separate two questions. What proportion survives
-over a full period? How accurately does this proportion describe a
-given interval, possibly much shorter than the period? We address the
-second question uniformly, keeping all the dependence in the answer
-to the first.
+What proportion survives over a full period? How accurately does
+that proportion describe a given interval, possibly much shorter
+than the period? We address the second question. We compare the
+interval density with the actual periodic density, allowing
+arbitrary overlaps among the exclusions.
 
 Let $2\le Y\le X$, with $X$ an integer, and let $I$ be any $X$
 consecutive integers. For each $1\le q\le Y$ choose a set
@@ -28,14 +28,20 @@ and $\E_I$ averages over $I$. All logarithms are natural.
 A \emph{test} is a condition $n\bmod q_i\in S_i$, where
 $S_i\subseteq\Z/q_i\Z$ and $1\le q_i\le Y$. We also allow a finite
 ordered list of such tests with repetitions. A test \emph{hits} when
-its condition holds. Grouping by modulus gives the sets $\Omega_q$
-above. Write
+its condition holds. Taking $\Omega_q=\bigcup_{i:q_i=q} S_i$
+preserves the set of integers hit. We keep the original order
+when we need to know which test hits first. Write
 \[
  U=1-f,\qquad p=\E U=1-F,\qquad p_I=\E_I U=1-F_I,\qquad
  \rho=\frac{\log X}{\log Y}.
 \]
-Thus $p$ counts the proportion hit at least once, regardless of
-multiplicity. For a positive integer $r$ set $H_r=\sum_{j=1}^r1/j$.
+Thus $p$ is the proportion hit at least once. In the first example,
+take $Y=10$ and $I=\{1,\ldots,12\}$, so $X=12$. Seven integers
+in a period of length $30$ are hit. In $I$ the hits are $6,10,12$.
+Hence $p=7/30$ and $p_I=3/12$. The hit proportion rises by $1/60$
+and the surviving proportion falls by the same amount.
+
+For a positive integer $r$ set $H_r=\sum_{j=1}^r1/j$.
 Let $\omega(q)$ count distinct prime divisors, with $\omega(1)=0$.
 Let $\bstar=0.296460\ldots$ be the unique positive solution of
 \[
@@ -70,7 +76,8 @@ primes. Section~\ref{sec:families} gives a more general hypothesis
 in terms of which patterns of divisibility occur among the moduli.
 It also proves a limitation of the cutoff method. We do not know
 whether $\rho\to\infty$ alone suffices for vanishing absolute error
-for all systems. Section~\ref{sec:amplification} shows that an affirmative
+for all systems. Since $Y=X^{1/\rho}$, this asks whether every
+bound $Y=X^{o(1)}$ suffices. Section~\ref{sec:amplification} shows that an affirmative
 answer would already imply relative error $O(1/\rho)$ for hits.
 
 To see why the distinction between the two errors matters, suppose that only $0$ is
@@ -129,16 +136,26 @@ show that, for some fixed $\delta>0$, the worst discrepancy stays
 bounded away from one.
 
 \subsection{Why keep the first hit?}
-An order $d$ character, restricted to a class modulo $q$, has
+Every test that hits at $n$ supplies a \emph{witness}, the entire
+class of $n$ modulo that test's modulus. For instance, $30$ has
+two witnesses in our first example, the multiples of $6$ and the
+multiples of $10$. If we test divisibility by $6$ first, we assign
+$30$ to that test alone.
+
+Write $U_i$ for the indicator that test $i$ is the first hit.
+Then $U=\sum_i U_i$ with disjoint supports. On a witnessing class
+$U$ is identically one, but $U_i$ can vary. For example, $10$ and
+$30$ lie in the same class modulo $10$ and have different first
+hits.
+
+A character of order $d$, restricted to a class modulo $q$, has
 order $d/\gcd(d,q)$ in the progression variable. A smooth cutoff
 in this smaller order preserves a function that is constant on
 the class. This fact lets one use the certainty that $U=1$ on a
 witnessing class, even if the witness changes with the integer.
 
 The difficulty is to pay for all these different cutoffs.
-If $U_i$ indicates that $i$ is the first hit, the $U_i$ have
-disjoint supports and sum to $U$. But smoothing them separately
-can destroy disjointness. Adding the errors by Cauchy--Schwarz
+Smoothing the $U_i$ separately can destroy disjointness. Adding the errors by Cauchy--Schwarz
 then costs a factor equal to the number of tests.
 We instead write the cutoff at $(q,d)$ as an inner product
 $v_q\cdot w_d$ of two bounded vectors. Give each integer the label
@@ -163,8 +180,8 @@ comparison costs a square root.
 Sections~\ref{sec:boolean} and~\ref{sec:encoding} bound the Fourier
 spectrum of any bounded first-hit label. Sections~\ref{sec:cutoff}
 and~\ref{sec:intervals} construct the vectors and prove
-Theorem~\ref{thm:main}. The last part of Section~\ref{sec:intervals} gives a bound with a free
-cutoff for short lists. Section~\ref{sec:families} gives the extension
+Theorem~\ref{thm:main}. The last part of Section~\ref{sec:intervals}
+gives a sharp cutoff for systems with few distinct moduli. Section~\ref{sec:families} gives the extension
 to families of bounded VC dimension and identifies a limitation of
 the cutoff argument. Section~\ref{sec:apps} illustrates the estimates
 with sparse residue sets, weighted tests and a graph on primes.

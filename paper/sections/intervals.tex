@@ -31,18 +31,19 @@ second such sum divided by $H$, so the off-diagonal entry in
 the weighted square has modulus at most $1/(4Hu^2)$.
 Distances between distinct frequencies are at least $T^{-2}$
 by putting the fractions over a common denominator. On either
-side within a half-circle, the $j$th neighbor is therefore at
-distance at least $j/T^2$. The absolute off-diagonal row sums
-are $O(T^4\sum_{j\ge1}j^{-2}/H)=O(T^2)$.
+side of a fixed frequency, up to a half-circle, the scaled
+distances $t=Hu$ start at least at one and differ by at least one.
+Since
+\[
+ \frac{1}{4Hu^2}=\frac{H}{4t^2}
+        \le H\left(\frac1t-\frac1{t+1}\right),
+\]
+each side contributes at most $H$ to the absolute row sum.
 Using $2|ab|\le |a|^2+|b|^2$ on the coefficients and Parseval,
-the weighted sum of $|P|^2$ is $(X+O(T^2))\|P\|_2^2$.
-For an explicit constant put $H=\lceil T^2\rceil$.
-In each direction scale the positive distances by $H$, writing
-$t=Hu$. The scaled distances on a half-circle start at least at
-one and differ by at least one. Since
-$1/(4t^2)\le 1/t-1/(t+1)$, each direction contributes at most
-$H$ to the row sum. With the change in mass of at most $H$,
-this proves the assertion with $3H/X$ in place of the implicit bound.
+the off-diagonal terms contribute at most $2H\|P\|_2^2$ in
+absolute value. The mass differs from $X$ by at most $H$, so
+the two weights bound the interval average from above and below
+with error at most $(3H/X)\|P\|_2^2$.
 \end{proof}
 
 For a linear average one can save another factor of $\sqrt T$.
@@ -56,9 +57,13 @@ Indeed the geometric sum bound and Cauchy--Schwarz give
 pairing opposite arcs and dropping the coprimality condition.
 
 \subsection{A comparison for any factored cutoff}
-The next proposition isolates the cost of choosing a cutoff.
-The only property of a witnessing progression used here is
-\eqref{eq:constant}.
+The cutoff leaves orders up to $L$ unchanged and removes those
+above $T$. There are two costs. For polynomials of orders at most
+$T$, frequency spacing bounds the relative error in the mean
+square by a constant times $D=T^2/X$.
+The tail estimate~\eqref{eq:tail} supplies a factor
+$R=L^{-\beta/\log Y}$ for the discarded mass. To use the latter
+estimate on $I$, we need the preservation property~\eqref{eq:constant}.
 
 \begin{proposition}\label{prop:comparison}
 Suppose $1\le L\le T$, $T\ge Y$ and for each test modulus $q$
@@ -156,11 +161,17 @@ In fact, writing $D_0=3\lceil T^2\rceil/X$, the finite bound is
 \begin{equation}\label{eq:finite}
   |p_I-p|\le 3D_0 pF+(2+8D_0)\,2B^2 K_\beta pR.
 \end{equation}
-To check constants, apply the same reciprocal sum to the row at
-frequency zero, where the scaled distances start at $H/T\ge T$.
-The sum of squared geometric sums on the nonzero frequencies is
-at most $2H^2/T$. Thus $|\E_I W-p|\le D_0\|W\|_2^2$, using
-$\|W\|_2^2\ge1/T$. Also $e\le2B^2 K_\beta pR$ and both means
+To check constants, put $H=\lceil T^2\rceil$ and
+$t=H\|\theta\|_{\RZ}$ for each nonzero frequency of $W$. The
+squared geometric sum is at most $H^2/(4t^2)$. On each side of
+zero the $t$'s start at $H/T\ge T$ and are spaced at least one
+apart. Summing $1/(4t^2)\le1/t-1/(t+1)$ gives at most $H^2/T$
+on each side. Cauchy--Schwarz now gives
+\[
+ |\E_I W-p|\le\frac{\sqrt2 H}{X\sqrt T}\|W\|_2
+                    \le D_0\|W\|_2^2,
+\]
+since $\|W\|_2^2\ge1/T$. Also $e\le2B^2 K_\beta pR$ and both means
 of $(U-W)^2$ lie in $[0,2(1+D_0)e]$. Substitution in
 \eqref{eq:center} gives \eqref{eq:finite} and hence
 \eqref{eq:comparison}. The small quantity $e$ enters
@@ -171,7 +182,10 @@ already a square.
 \subsection{Applying the smooth cutoff}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 The empty union gives equality. Otherwise $p\ge 1/Y$.
-Choose parameters, depending only on $\gamma$, with
+With $Q=X^u$, increasing $u$ improves the tail bound but raises
+the spacing cost $(YQ)^2/X$. We take $u$ just below $1/2$ and
+keep $L$ close to $Q$ on the logarithmic scale. More precisely,
+choose parameters, depending only on $\gamma$, with
 \[
  0<\beta<\bstar,\qquad 0<u<1/2,\qquad 0<\delta<1,\qquad
                    \beta u(1-\delta)>\gamma .
