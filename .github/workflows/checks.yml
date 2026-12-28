@@ -5,7 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  # A later prose edit must not cancel an earlier push's proof check.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -20,32 +21,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
       - name: Check source list and coverage metadata
         id: claims
-        run: |
-          uv run --no-project --python 3.12 python - <<'PY'
-          from pathlib import Path
-          import os
-          import tomllib
-          doc = tomllib.loads(Path("publication.toml").read_text())
-          assert "mode" not in doc["paper"]
-          assert "main.tex" in doc["paper"]["sources"]
-          for path in doc["paper"]["sources"] + doc["paper"].get("ancillary", []):
-              p = Path("paper") / path
-              assert p.resolve().is_relative_to(Path("paper").resolve()) and p.is_file(), path
-          needs_lean = False
-          for claim in doc.get("claim", []):
-              assert claim["result"].strip() and claim["scope"].strip()
-              assert claim["status"] in {"prose", "computational", "checked", "conditional"}
-              if claim["status"] in {"checked", "conditional"}:
-                  assert claim["declarations"] and doc["lean"]["module"]
-                  needs_lean = True
-              if claim["status"] == "conditional":
-                  assert claim["assumptions"]
-          if needs_lean:
-              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  print("lean=yes", file=f)
-          PY
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: uv run --no-project --python 3.12 python .github/check_publication.py
       - name: Run the ancillary arithmetic checks
         run: |
           for script in paper/anc/*.py; do
@@ -66,7 +47,7 @@ jobs:
 
   lean:
     needs: check
-    if: github.event_name == 'workflow_dispatch' && github.event.repository.private && needs.check.outputs.lean == 'yes'
+    if: github.event_name != 'pull_request' && github.event.repository.private && needs.check.outputs.lean == 'yes'
     runs-on: nate-k3s
     timeout-minutes: 30
     env:
