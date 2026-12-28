@@ -1,5 +1,24 @@
 # Reproduction and scope
 
+## Rebuild the proofs from the Hexagon ZIP
+
+Extract the archive into an empty directory. From the extracted root, run
+the following commands with elan and Git installed. The first build fetches
+the pinned dependencies and needs network access.
+
+```sh
+cd anc/lean
+lake exe cache get
+lake build Paper
+```
+
+The archive supplies the Lean sources, Lake configuration, dependency manifest
+and toolchain pin. Mathlib and compiled outputs are fetched or built locally.
+In a repository checkout, `make verify` also audits the declarations in
+`publication.toml`. Hexagon hosts the source files without checking the proofs.
+
+## Reproduce the computations
+
 Run `make check` with Python 3.12 and assertions enabled, or run the scripts in [paper/anc](../paper/anc) directly. They use the standard library, fixed inputs and no external data. From an extracted Hexagon source archive run the following shell loop to repeat the finite checks.
 
 ```sh
