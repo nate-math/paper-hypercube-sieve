@@ -115,8 +115,9 @@ status = "prose"
 
 [[claim]]
 result = "Amplification and the unrestricted range question"
-scope = "Equivalence of subpower convergence, a fixed-power gap from one, and uniform relative hit error of order 1/rho. Quantitative amplification from the ratio of the extreme window means. None of these equivalent assertions is assumed in the interval theorem or claimed as proved individually."
-status = "prose"
+scope = "Equivalence of subpower convergence, a fixed-power gap from one, and uniform relative hit error of order 1/rho. Quantitative amplification for rho at least one million from the ratio of the extreme window means. None of these equivalent assertions is assumed in the interval theorem or claimed as proved individually."
+status = "checked"
+declarations = ["HypercubeSieve.Amplify.Admits.realize", "HypercubeSieve.Amplify.Admits.bound", "HypercubeSieve.Amplify.Admits.randomize", "HypercubeSieve.Amplify.window_variance", "HypercubeSieve.Amplify.lift_gap", "HypercubeSieve.Amplify.gate_comparison", "HypercubeSieve.Amplify.amplify_windows", "HypercubeSieve.Amplify.equivalent"]
 
 [[claim]]
 result = "Bounded independence and DNF sandwiching"

@@ -115,3 +115,5 @@
 
 - Reduced subpower convergence to ruling out discrepancy arbitrarily close to one at one fixed power. A quantitative converse would give relative hit error of order $1/\rho$. This is an equivalence. Sufficiency for unrestricted moduli remains open.
 - Used a geometric number of intersections of translates for a sharper threshold. Added exact checks of the shift distribution, intersections and success probability.
+
+- Verified the amplification inequality in Lean for sufficiently large ratios. Proved all three equivalences for the actual supremum and arbitrary sequences of lengths and modulus bounds.

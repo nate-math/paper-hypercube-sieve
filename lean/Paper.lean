@@ -13,3 +13,4 @@ public import Paper.Lower
 public import Paper.Blocks
 public import Paper.NoSuccess
 public import Paper.RareSieve
+public import Paper.SinglePower
