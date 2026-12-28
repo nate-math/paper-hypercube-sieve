@@ -205,20 +205,21 @@ systems with few tests.
 
 \subsection{Related work}
 Helfgott~\cite{Helfgott} asked for sieve bounds with composite,
-possibly noncoprime moduli. Ruzsa~\cite{Ruzsa} studied extremal
-questions for sets of excluded divisors. S\'ark\"ozy~\cite{Sarkozy}
+possibly noncoprime moduli. Ruzsa~\cite[Theorems~I and~II]{Ruzsa} studied extremal
+questions for sets of excluded divisors. S\'ark\"ozy~\cite[Section~4]{Sarkozy}
 treated the arithmetic large sieve for several families of composite
 moduli. Our objective is a comparison with the actual periodic density
 for a prescribed system. Its usefulness as an upper bound depends on
 what can be proved about that density.
 
-The restriction count draws on the encoding in
-H{\aa}stad's switching lemma~\cite{Hastad,ODonnell} and from work on
-decision lists by Lovett, Wu and Zhang~\cite{LWZ}. We keep the
+For the restriction count we use two ideas from Boolean complexity.
+One is H{\aa}stad's switching lemma, as presented by
+O'Donnell~\cite[Section~4.4]{ODonnell}. The other is the decision-list
+encoding of Lovett, Wu and Zhang~\cite[Algorithm~1]{LWZ}. We keep the
 squared coefficient cost of each unsuccessful branch. The support
 constraint and first-hit decomposition are related to the method
 of Bazzi~\cite{Bazzi} and the observation of Wigderson recorded
-by Razborov~\cite{Razborov}. The progression cutoff and its use
+by Razborov~\cite[remark after Theorem~7]{Razborov}. The progression cutoff and its use
 with vector labels arose in parallel work on Erd\H os problem 25.
 We give the argument here in full. The comparison concerns a fixed
 system on an interval. In the original density question the active

@@ -1,4 +1,4 @@
-# A uniform sieve for arbitrary systems of congruences
+# The hypercube sieve for systems of congruences
 
 **Nathan M. Nichols** · Working manuscript
 
@@ -16,13 +16,13 @@ For [coprime tests](paper/sections/coprime.tex), including every system of prime
 
 For [sparse residue trees](paper/sections/records.tex) a separate argument controls the full joint distribution of marked residues without limiting the number of prime factors. It covers all Boolean functions of the divisibility data of finitely many translates. The paper gives upper and lower bounds on total variation and distinguishes the arithmetic law from the abstract problem of matching marginals.
 
-[Article](paper/main.tex) · [References](paper/references.tex) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
+[Article](paper/main.tex) · [References](paper/references.bib) · [Lean](lean/Paper.lean) · [Claim inventory](publication.toml) · [Reproduction](verification/README.md) · [Literature](verification/literature.md) · [Contributions](provenance/README.md) · [Changes](CHANGELOG.md)
 
 Lean checks the interval theorem and its fixed-power corollary, from residue sets to the exponential rate. [Sieve.lean](lean/Paper/Sieve.lean) states the bounds for arbitrary integer starts and common periods. The [range theorem](lean/Paper/Range.lean) and the [bounded-rank criterion](lean/Paper/Subpower.lean) are also proved. The new proofs construct the arithmetic estimates and obstructing prime systems directly. The [DNF](lean/Paper/DNF.lean) and [general finite-product](lean/Paper/Independence.lean) results, including the [parity obstruction](lean/Paper/Blocks.lean), are verified in Lean. The [no-success probability](lean/Paper/NoSuccess.lean) has a verified golden-ratio upper bound on finite probability spaces. The sharper [coprime](lean/Paper/Coprime.lean) and [rare-survivor](lean/Paper/RareSieve.lean) interval estimates are also verified. The inventory lists independent formal results and finite checks separately.
 
 ## Build
 
-Install GNU Make, Python 3.12, pdfLaTeX (including AMS, Latin Modern, mathtools, geometry, microtype, xcolor and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/8ad962d56508da4eab8d3637ba36bd817cef2611).
+Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/8ad962d56508da4eab8d3637ba36bd817cef2611).
 
 ```sh
 uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@8ad962d56508da4eab8d3637ba36bd817cef2611'

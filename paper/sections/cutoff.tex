@@ -17,11 +17,13 @@ There exists a function $\psi$ equal to one
 on $(-\infty,1-\delta]$ and zero on $[1,\infty)$ such that
 \begin{equation}\label{eq:factor}
  A(q,d):=\psi\left(\frac{\log(d/\gcd(d,q))}{\log Q}\right)
-       =v_q\cdot w_d,\qquad
- \|v_q\|,\|w_d\|\le\sqrt2,\qquad w_d=0\quad(d>YQ).
+       =v_q\cdot w_d .
 \end{equation}
-Here $q$ ranges over test moduli, $d$ over positive integers,
-and the vectors are real and finite-dimensional.
+Here $q$ ranges over test moduli and $d$ over positive integers.
+The vectors lie in a finite-dimensional real space and satisfy
+\[
+    \|v_q\|,\|w_d\|\le\sqrt2,\qquad w_d=0\quad(d>YQ).
+\]
 \end{lemma}
 
 \begin{proof}
@@ -67,9 +69,9 @@ others applied to a step function bounded by one. Thus
    \le \left(\frac{2H_r}{\delta}\right)^s s!
       \prod_{\ell\mid h,\ \ell\ {\rm prime}}\frac{\log\ell}{\log Q}.
 \]
-Square and divide by $B_h$. Each prime now contributes
-$(8H_r^2\eta/\delta^2)\log\ell/\log Q\le\log\ell/(4\log Q)$.
-Hence
+Squaring and dividing by $B_h$ leaves a factor $8H_r^2\eta/\delta^2$
+per prime in front of $\log\ell/\log Q$. By hypothesis this
+factor is at most $1/4$, so
 \[
              |w_d(h)|^2\le s!\prod_{\ell\mid h,\ \ell\ {\rm prime}}
                                    \frac{\log\ell}{4\log Q}.

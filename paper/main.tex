@@ -1,13 +1,9 @@
-\documentclass[11pt,oneside,reqno]{amsart}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[letterpaper,textwidth=6.2in,textheight=9.45in,centering]{geometry}
-\usepackage{amssymb,mathtools}
-\usepackage[expansion=false]{microtype}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{174866}
-\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={A uniform sieve for arbitrary systems of congruences},
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The hypercube sieve for systems of congruences},
  pdfauthor={Nathan M. Nichols},
  pdfsubject={Interval densities for unions of residue classes with bounded moduli}}
 \newtheorem{theorem}{Theorem}[section]
@@ -21,40 +17,34 @@
 \newcommand{\wh}{\widehat}
 \newcommand{\ee}{\mathrm e}
 \newcommand{\lcm}{\operatorname{lcm}}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
-\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \numberwithin{equation}{section}
 \allowdisplaybreaks[1]
-\raggedbottom
 \newcommand{\bstar}{\beta_*}
 \newcommand{\Norm}[1]{\left\|#1\right\|}
-\title[A uniform sieve for systems of congruences]{A uniform sieve for arbitrary systems of congruences}
+\title[The hypercube sieve]{The hypercube sieve for systems of congruences}
 \author{Nathan M. Nichols}
-\date{27 December 2026}
+\date{28 December 2026}
 \keywords{Sieve methods, arithmetic progressions, Fourier concentration,
 decision lists, switching lemma}
 \begin{document}
 \begin{abstract}
-For each modulus at most $Y$, forbid an arbitrary set of residues.
-Let $p$ be the density of their union over a common period, and let
-$p_I$ be its density on any interval of $X$ consecutive integers.
-Writing $\rho=\log X/\log Y$, we prove
-$|p_I-p|\ll p\exp(-0.148\rho)$ once $\rho$ exceeds a sufficiently
-large multiple of $(1+\log(1+\log Y))^2$. If each modulus has at most
-a fixed number of distinct prime factors, this threshold is constant.
-For arbitrary tests the worst absolute error is $O_A(Y^{-A})$
-for every fixed $A>0$ exactly when $\log Y=o(\sqrt{\log X})$.
-The upper bound assigns a vector to the first test that hits.
-A weighted count of restrictions bounds the Fourier spectrum of
-this vector. Random shifts at prime-power levels convert
-bit flips into an exact weight on character order. A smooth cutoff on each
-witnessing progression then compares interval and periodic means
-without a loss for the number of tests. Combining the two
-approximations in a squared error gives the same rate in both
-directions. On the Boolean cube the method gives relative error
-$\varepsilon$ for width-$w$ DNF formulas under
-$O(w(\log^2(2w)+\log(1/\varepsilon)))$-wise independence,
-uniformly in the number of terms.
+Let $p$ be the periodic density of any union of residue classes
+with moduli at most $Y$, and let $p_I$ be its density on any $X$
+consecutive integers. Put $\rho=\log X/\log Y$. We prove
+$|p_I-p|\ll p\exp(-0.148\rho)$ for
+$\rho\ge C(1+\log(1+\log Y))^2$. A constant threshold suffices
+if the number of distinct prime factors per modulus is bounded.
+The worst absolute error is $O_A(Y^{-A})$ for every fixed $A>0$
+exactly when $\log Y=o(\sqrt{\log X})$.
+
+We label each integer by the first class that contains it.
+A weighted count of restrictions on a Boolean cube controls
+the Fourier spectrum of this label. Smooth cutoffs on the
+witnessing progressions give a comparison in mean square
+independent of the number of classes. For Boolean decision lists
+of width $w$, matching uniform marginals on
+$O(w(\log^2(2w)+\log(1/\varepsilon)))$ bits suffices to control
+the law of the first hit to total variation error $\varepsilon$.
 \end{abstract}
 \maketitle
 \input{sections/introduction}
@@ -92,5 +82,6 @@ are proved in prose.
 
 ChatGPT and Codex (OpenAI) contributed to the mathematical arguments,
 the exposition, the computational checks and the Lean formalization.
-\input{references}
+\bibliographystyle{amsplain}
+\bibliography{references}
 \end{document}

@@ -1,5 +1,21 @@
 # Reproduction and scope
 
+See the [mathematical review](review.md) and [literature comparison](literature.md) for the independent reconstruction and scope of comparisons with previous work.
+
+## Rebuild the article from either archive
+
+Extract the ZIP into a fresh directory. In that directory run the following commands with pdfLaTeX, BibTeX, AMS classes and fonts, mathtools, microtype and hyperref installed.
+
+```sh
+pdflatex -no-shell-escape -halt-on-error main.tex
+bibtex main
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+```
+
+The PDF is self-contained and the bibliography is generated from `references.bib`. The sources require no network access for typesetting. The arXiv ZIP contains just these print sources.
+
 ## Rebuild the proofs from the Hexagon ZIP
 
 Extract the archive into an empty directory. From the extracted root, run

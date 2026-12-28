@@ -104,3 +104,9 @@
 - Replaced the rank in the threshold by the VC dimension of prime-power supports, allowing enlargement of witnessing moduli and giving the corresponding improvement for finite products.
 - Combined sparse traces with fractional covers by groups. The estimate can apply even when the full family shatters arbitrarily many levels.
 - Included a lower bound on the uniform factorization cost and separated this obstruction from the unresolved discrepancy question.
+
+### Print edition and reference check, 28 December 2026
+
+- Adopted *The hypercube sieve for systems of congruences* as a working title. Updated the abstract, citation metadata, printed title and running head.
+- Adopted the standard AMS layout and BibTeX in the updated publication template. The source inventory and CI use the same bibliography. Corrected publication details, distinguished cited preprints from published versions, and linked the checked archived author copies where necessary.
+- Added a [literature comparison](verification/literature.md), including the overlap at the transition, the scope of the DNF comparison and source access notes.

@@ -40,7 +40,7 @@ examples have dimension at most one.
 \subsection{Interpolation on a trace}
 We need a way to factor a function of an intersection when the
 trace is small. The following argument uses partial identification,
-as in Wigderson and Yehudayoff~\cite{WY}.
+as in Wigderson and Yehudayoff~\cite[p.~36, footnote~4]{WY}.
 
 \begin{lemma}\label{lem:interpolate}
 On $M\ge1$ distinct binary words of length $n\ge1$ every complex
@@ -286,8 +286,10 @@ Thus $W$ is supported on hits, agrees with $P$ on low orders and
 satisfies $\|W-U\|_2^2\ll_\beta K B^2pR$ by Cauchy--Schwarz
 over the active groups.
 
-For the other half of the argument, form $Z_g$ with coefficients
-$w_{g,d_\theta}\wh{U_g(1-P)}(\theta)$ at \emph{all} orders.
+For the pointwise bound define $Z_g$ at \emph{all} orders by
+\[
+      \wh Z_g(\theta)=w_{g,d_\theta}\wh{U_g(1-P)}(\theta).
+\]
 On a hit of test $i$ in group $g$,
 \[
       v_{gi}\cdot Z_g=\mathcal S_{gi}\big(U_g(1-P)\big)
@@ -295,11 +297,11 @@ On a hit of test $i$ in group $g$,
 \]
 The middle equality uses the vanishing of the difference on the
 whole witnessing class. Consequently
-\[
- |U-W|^2\le 2(W-P)^2+2\sum_g a_g\|Z_g\|^2,\qquad
- \sum_g a_g\|Z_g\|_2^2\le B^2\E h(1-P)^2
+\begin{align*}
+ |U-W|^2&\le 2(W-P)^2+2\sum_g a_g\|Z_g\|^2,\\
+ \sum_g a_g\|Z_g\|_2^2&\le B^2\E h(1-P)^2
                     \ll_\beta K B^2pR .
-\]
+\end{align*}
 This is the polynomial envelope used in \eqref{eq:local}. Repeating
 the centered comparison gives
 \[

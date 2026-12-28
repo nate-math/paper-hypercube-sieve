@@ -105,7 +105,7 @@ Write $S_b$ for the sum of squares of the base-$b$ digits.
 A base is happy if every positive integer eventually reaches $1$
 under iteration of $S_b$. A nontrivial cycle therefore excludes
 a base. The propagation of cycles along arithmetic progressions
-was studied by Lorenzini et al.~\cite{IntegerDynamics}.
+was studied by Lorenzini et al.~\cite[Theorem~2.7]{IntegerDynamics}.
 
 For instance, take $b=17k+8$ with $k\ge0$. The two integers
 \[
@@ -132,8 +132,8 @@ integers is
  \ll_\alpha X\exp(-\alpha\sqrt{\log X})
  \qquad\left(0<\alpha<\sqrt{\bstar\kappa/2}\right).
 \]
-Indeed choose $c$ strictly between $\alpha/\kappa$ and
-$\sqrt{\bstar/(2\kappa)}$ and take $Y=\exp(c\sqrt{\log X})$.
+To see this, put $Y=\exp(c\sqrt{\log X})$, choosing $c$ strictly
+between $\alpha/\kappa$ and $\sqrt{\bstar/(2\kappa)}$.
 There are at most $Y$ smaller bases and at most $XF_I$ surviving
 candidates in the remaining range. By Corollary~\ref{cor:rare},
 \[

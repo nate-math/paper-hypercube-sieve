@@ -1,6 +1,6 @@
 [paper]
 sources = [
-  "main.tex", "references.tex",
+  "main.tex", "references.bib",
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex", "sections/families.tex",
   "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
@@ -191,8 +191,8 @@ scope = "Rational bracket for β*, decision lists, tree labels, restricted order
 status = "computational"
 
 [hexagon]
-title = "A uniform sieve for arbitrary systems of congruences"
-abstract = "We compare the density of a union of residue classes on any interval of X integers with its density over a common period. For moduli at most Y with at most r distinct prime factors, the relative error for hits is exponentially small in log X / log Y once this ratio exceeds an absolute multiple of the square of the r-th harmonic number. We determine the range of simultaneous savings of all fixed powers of Y."
+title = "The hypercube sieve for systems of congruences"
+abstract = "For any union of residue classes with moduli at most Y, let p be its periodic density. On any X consecutive integers we bound the error in this density by O(p exp(-0.148 rho)), where rho = log X / log Y exceeds a constant times (1 + log(1 + log Y))^2. A constant threshold suffices for bounded numbers of distinct prime factors per modulus. We determine the precise range of simultaneous savings of all fixed powers of Y. We also give size-independent bounds for the degree of independence needed to approximate the law of the first accepting term in a Boolean decision list."
 subject = "Number Theory"
 mscCodes = ["11N35", "11B25", "42A16"]
 crossListSubjects = []
