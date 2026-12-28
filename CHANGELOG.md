@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Palomar preparation
+
+- Added independent statements for the interval bound, the range theorem and the fixed-rank criterion. The solution imports their original proofs.
+- Used the elementary remainder inequalities directly in the definition of the hit indicator so its bound proof is independent of the Lean module name.
+- Moved the full software license to the repository root and the scope notice to `NOTICE.md`. The licensing terms and archive paths are unchanged.
+
 ### Interval sieve edition
 
 - Focused the abstract, introduction and nine sections on interval discrepancy, the VC-dimension extension, the sharp range and the single-power reduction. The unrestricted subpower question remains open.

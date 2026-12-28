@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HypercubeSieve.sieve148",
+    "ProgressionSieve.intervalRange",
+    "ProgressionSieve.Scales.vanishing_rank"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: The hypercube sieve for systems of congruences
+  description: >-
+    Given arbitrary forbidden residues for moduli up to Y, compare the proportion
+    hit in an interval of length X with the proportion hit over a full period.
+    With at most r distinct primes per active modulus, the relative error
+    decays exponentially in log X / log Y once this ratio exceeds an absolute
+    constant times the square of the r-th harmonic number. We also determine
+    the exact range for absolute savings of every fixed power of Y and the
+    vanishing range for bounded r.
+  authors: ["Nathan M. Nichols"]
+  responsible_maintainers: ["Nathan M. Nichols"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N35", "11B25", "42A16"]
+sources:
+  - title: The hypercube sieve for systems of congruences
+    authors: ["Nathan M. Nichols"]
+    type: article
+    id: "paper/main.tex in this repository at the submitted commit"
+    location: "paper/sections/introduction.tex and paper/sections/sharpness.tex"
+    relationship: formalizes
+    note: >-
+      The manuscript and the proofs were developed together. See
+      verification/literature.md for earlier sieve estimates, related work
+      and the references behind the Boolean encoding.
+status:
+  scope: >-
+    The selected declarations cover the interval bound at rate 0.148, the
+    all-powers range and the bounded-rank criterion. Other results have
+    separate entries in publication.toml. The VC dimension extension and
+    the applications have written proofs only.
+  main_results:
+    - declaration: HypercubeSieve.sieve148
+      file: Paper/Sieve.lean
+      comparator_config: comparator.json
+    - declaration: ProgressionSieve.intervalRange
+      file: Paper/Range.lean
+      comparator_config: comparator.json
+    - declaration: ProgressionSieve.Scales.vanishing_rank
+      file: Paper/Subpower.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: ChatGPT (OpenAI)
+      tool_setup: "Mathematical arguments, exposition and computational checks."
+    - method: agent
+      framework: Codex (OpenAI)
+      tool_setup: "Proof development in Lean and Mathlib, computations, manuscript and verification inventory."
+  notes: >-
+    provenance/README.md records the development history and earlier
+    formalizations incorporated into this project.
+review:
+  status: unchecked
+  notes: >-
+    The local builds, axiom reports and computational checks are described
+    in verification/README.md. No human review is asserted.
+fidelity:
+  divergences: >-
+    Absolute hit discrepancy equals absolute survival discrepancy. The
+    interval theorem uses finite lists and arbitrary common periods.
+    The range theorems group tests by modulus and use the factorial of
+    floor Y as a full period. The unrestricted vanishing question remains open.
+alignment:
+  - lean: HypercubeSieve.sieve148
+    note: >-
+      For rho = log X / log Y at least C times the square of the harmonic
+      number H_r, the absolute error is at most C p exp(-0.148 rho), where
+      p is the periodic hit proportion. The constant is absolute and all
+      integer starts are allowed.
+  - lean: ProgressionSieve.intervalRange
+    note: >-
+      Along sequences with X tending to infinity and 2 ≤ Y ≤ X, uniform
+      absolute error O_A(Y^(-A)) for every fixed A > 0 is equivalent to
+      log Y = o(sqrt(log X)). The equivalence holds for arbitrary systems
+      and also when only prime moduli carry nonempty forbidden sets.
+  - lean: ProgressionSieve.Scales.vanishing_rank
+    note: >-
+      For each fixed positive r the supremum of the absolute error over
+      admissible systems and intervals tends to zero if and only if
+      log Y = o(log X), under the same assumptions on X and Y.

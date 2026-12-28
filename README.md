@@ -22,10 +22,10 @@ The [research repository](https://github.com/nate-math/proj-hypercube-sieve/tree
 
 ## Build
 
-Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7).
+Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/b546c74b86f5f82751de8fd8f434410faedb6d56).
 
 ```sh
-uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7'
+uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@b546c74b86f5f82751de8fd8f434410faedb6d56'
 make cache
 make paper
 make verify
@@ -44,11 +44,38 @@ abstract or manuscript alone skip Lean.
 To run Lean on any branch, select **Actions → Check publications → Run workflow**
 and choose the branch.
 
+## Palomar
+
+[Challenge.lean](lean/Challenge.lean) states three results using only
+Mathlib and Lean. [Solution.lean](lean/Solution.lean) imports the proofs
+from this repository. The [Comparator configuration](lean/comparator.json)
+selects the following declarations.
+
+| Declaration | Scope |
+| --- | --- |
+| [HypercubeSieve.sieve148](lean/Paper/Sieve.lean) | Interval bound with exponent 0.148 |
+| [ProgressionSieve.intervalRange](lean/Paper/Range.lean) | Exact range for all fixed powers, including the prime-only case |
+| [ProgressionSieve.Scales.vanishing_rank](lean/Paper/Subpower.lean) | Vanishing discrepancy at each fixed positive rank |
+
+Run `make palomar` at a clean commit for local file checks and the exact
+GitHub URL, SHA and paths. Run `math-publish palomar check --compare` to
+also invoke Lake Comparator on a machine with Bubblewrap support. The
+three deliberate proof holes in the Challenge serve as statements for
+comparison. Both comparison modules stay out of the Hexagon archive.
+
+Review [formalization.yaml](lean/formalization.yaml), especially the scope,
+credits and automation. Once the chosen commit is public, use the
+[Palomar form](https://submit.palomar-registry.org/) with project `lean`
+and configuration `lean/comparator.json`. Verification makes the repository
+and revision public on Palomar. Retain the private status link and decide
+whether to register after review. Record the versioned link in the
+changelog and `hexagon.formalizations` only after registration.
+
 ## Licensing
 
-[LICENSE.md](LICENSE.md) covers the manuscript, LaTeX sources, original
+[NOTICE.md](NOTICE.md) covers the manuscript, LaTeX sources, original
 figures and PDF under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean proofs,
-scripts and build tooling use [Apache 2.0](LICENSES/Apache-2.0.txt).
+scripts and build tooling use [Apache 2.0](LICENSE).
 Third-party material keeps its original terms. See [CITATION.cff](CITATION.cff)
 for citation details.
 
