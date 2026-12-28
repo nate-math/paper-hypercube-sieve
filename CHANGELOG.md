@@ -98,3 +98,9 @@
 - Added a separate proof for the joint law of the deepest local matches. The result covers simultaneous valuations of several translates and all divisor exclusions.
 - Gave a finite version with a sum of errors on prescribed local vertices, proved sharpness of the exponent through its linear term under exact matching, and bounded actual interval discrepancies from below by counting small atoms.
 - Added exact checks of stopped branches, integer translates and both signed laws.
+
+### Beyond bounded prime rank
+
+- Replaced the rank in the threshold by the VC dimension of prime-power supports, allowing enlargement of witnessing moduli and giving the corresponding improvement for finite products.
+- Combined sparse traces with fractional covers by groups. The estimate can apply even when the full family shatters arbitrarily many levels.
+- Included a lower bound on the uniform factorization cost and separated this obstruction from the unresolved discrepancy question.

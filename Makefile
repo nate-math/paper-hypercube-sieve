@@ -35,5 +35,6 @@ check:
 	python3 paper/anc/coprime.py
 	python3 paper/anc/charlier.py
 	python3 paper/anc/records.py
+	python3 paper/anc/families.py
 
 verify release: check

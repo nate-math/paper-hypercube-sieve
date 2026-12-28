@@ -1,0 +1,409 @@
+\section{Which families of witnesses suffice?}\label{sec:families}
+
+The number of prime factors of one modulus can be a poor measure
+of the difficulty of choosing a witness. Consider the products of
+consecutive blocks in some ordering of the primes. Any one block
+may be long. But on three specified primes there is a pattern we
+cannot see, namely the two endpoints without the middle one. This
+observation suffices for a constant threshold in $\rho$.
+
+For a family of sets, a \emph{trace} on $J$ consists of the distinct
+intersections of its members with $J$. The family \emph{shatters} $J$
+if every subset occurs. Its VC dimension is the largest size of a
+shattered set, taken as zero for the empty family. Apply this to
+the sets $J_{q_i}$ of prime-power levels defined in
+Section~\ref{sec:encoding}. Two levels of the same prime cannot
+be shattered. Hence the dimension is at most $\max_i\omega(q_i)$.
+
+\begin{theorem}\label{thm:vc}
+In Theorem~\ref{thm:main} one may replace the hypothesis on $\rho$
+by
+\[
+             \rho\ge C_\gamma\log^2(2+v),
+\]
+where $v$ is the VC dimension of the sets of levels.
+More generally, fix $A\ge1$ and choose any multiples $b_i$ of
+the $q_i$ with $b_i\le Y^A$. One may use the dimension of the
+$J_{b_i}$ instead, allowing the constants to depend also on $A$.
+\end{theorem}
+
+The consecutive blocks have dimension at most two. Unions of at
+most $b$ blocks have dimension at most $2b$, by the alternating
+pattern on $2b+1$ points. If any given $a$ primes divide at most
+$m$ distinct test moduli in common, then $v\le a+\log_2 m$ for
+$m\ge1$. Indeed any $a$ positions in a shattered set of size
+$v\ge a$ must occur together in at least $2^{v-a}$ distinct rows.
+For each fixed dimension bound $v\ge1$ the vanishing criterion in
+Theorem~\ref{thm:range} therefore holds as well, since the prime
+examples have dimension at most one.
+
+\subsection{Interpolation on a trace}
+We need a way to factor a function of an intersection when the
+trace is small. The following argument uses partial identification,
+as in Wigderson and Yehudayoff~\cite{WY}.
+
+\begin{lemma}\label{lem:interpolate}
+On $M\ge1$ distinct binary words of length $n\ge1$ every complex
+function bounded in modulus by $D$ agrees with a multilinear
+polynomial of degree at most $b=\lfloor\log_2 M\rfloor$ whose
+sum of absolute coefficients is at most $2D(8n)^b$.
+\end{lemma}
+\begin{proof}
+Give the words complex masses of total absolute value one. For
+each position choose the less frequent bit by \emph{number of
+words}, breaking ties arbitrarily. If for some position the chosen
+side has at least $1/(4n)$ of the absolute mass, restrict to it,
+renormalize and repeat. There can be at most $b$ steps since the
+number of words at least halves. When no position qualifies,
+more than three quarters of the absolute mass is on the word
+avoiding all chosen sides. The signed total then has modulus at
+least $1/2$. The product of the literals used in the restrictions
+thus pairs with the original masses to modulus at least $(4n)^{-b}/2$.
+Expanding at most $2^b$ monomials gives one monomial pairing to
+modulus at least $(8n)^{-b}/2$.
+
+If the vector of prescribed values were outside the image of the
+claimed coefficient ball, separate it strictly by a real linear
+functional. Write the functional as the real part of pairing with
+complex masses and normalize as above. By the monomial just found,
+using an appropriate phase, the supremum on the image is at least
+$D$, whereas the prescribed values give at most $D$.
+\end{proof}
+
+\subsection{Two bounds for an oscillatory matrix}
+Write $\gamma_2(H)$ for the minimum product of the maximum row and
+column vector norms in a Hilbert space factorization of a finite
+matrix $H$. We may use complex vectors and a bilinear pairing.
+For a real matrix, taking the real part gives a real factorization
+at the same cost. Orthogonal sums after balancing the norms give
+the triangle inequality, and tensor products give submultiplicativity
+for entrywise products. For convergent sums of costs we can use
+the Hilbert direct sum and project onto the span of the rows.
+
+\begin{lemma}\label{lem:oscillatory}
+Give a finite ground set positive weights $a_i$. Suppose the rows
+$R$ have total weight at most $\eta\le1$ and VC dimension at most
+$v$, and the columns $C$ have total weight at most two. Put
+$z(R,C)=\sum_{i\in R\cap C}a_i$. For real $t$ we have
+\begin{align}
+ \gamma_2(e^{it z})&\le \exp(|t|\sqrt{2\eta}), \label{eq:slow}\\
+ \gamma_2(e^{it z})&\le \exp\{C_0(v+1)\log^2(2+|t|)\}
+                        \qquad(|t|\ge v+1),\label{eq:fast}
+\end{align}
+where $C_0$ is absolute.
+\end{lemma}
+\begin{proof}
+For \eqref{eq:slow} use entries $\sqrt{a_i}$ on each set to
+factor $z$, then expand the exponential. For \eqref{eq:fast}
+we can take $t\ge v+1$ by conjugation. For a given column $C$
+sample $S\subseteq C$ independently with inclusion probabilities
+$\pi_i=\min(1,t^2a_i)$. On the trace of the rows put $x_i=\one_{i\in R}$.
+The random product
+\[
+             \prod_{i\in S}\left(1+\frac{e^{it a_i}-1}{\pi_i}x_i\right)
+\]
+has mean $e^{it z}$ by independence. Factors with $\pi_i=1$
+have modulus one. Each remaining factor has squared modulus at
+most $1+t^2a_i^2/\pi_i^2=1+1/t^2$, using the nonpositive real
+part of $e^{it a_i}-1$. Thus the product is bounded in modulus
+by $\exp(n/(2t^2))$ for $n=|S|$.
+
+The trace has size at most $\sum_{j\le v}\binom nj\le (n+1)^v$.
+Indeed, deleting one position gives a trace of dimension at most
+$v$, and the words with both extensions form a family of dimension
+at most $v-1$. Induction gives the binomial sum, and subsets of
+size at most $v$ can be encoded by sorted lists padded with zeros.
+Apply Lemma~\ref{lem:interpolate} on this trace, taking just the
+constant one for $n=0$. Write $c_J(S)$ for the coefficient of the
+monomial indexed by $J\subseteq S$. For $j=|J|$ we have
+\[
+       t^{2j}|c_J(S)|
+           \le H\exp(2n/t^2),\qquad
+       H=\exp\{C_1(v+1)\log^2(2+t)\}.
+\]
+To check this, $j\le b\le v\log_2(n+1)$ for a nonzero coefficient.
+For $n\le(2+t)^4$ use the lemma directly. For larger $n$,
+$b\log(8nt^2)\ll t\log^2(n+2)\le n/t^2$ once $n$ exceeds
+an absolute constant, since $t\le n^{1/4}$.
+
+Average this polynomial over the samples in the column and write
+$u_C(J)$ for the resulting coefficient, zero unless $J\subseteq C$.
+Condition on $J\subseteq S$, which has probability at most
+$t^{2j}\prod_{i\in J}a_i$. The remaining independent draws give
+\[
+ \E\exp(2|S\setminus J|/t^2)
+         \le\exp\{2t^2(e^{2/t^2}-1)\}\ll1 .
+\]
+Consequently $|u_C(J)|\ll H e^{2j}\prod_{i\in J} a_i$.
+Take row coordinates $\one_{J\subseteq R}\prod_{i\in J}\sqrt{a_i}$
+and column coordinates $u_C(J)/\prod_{i\in J}\sqrt{a_i}$.
+Their pairing evaluates the averaged polynomial. The squared row
+norm is at most $e^\eta$, and the squared column norm is at most
+a constant times
+$H^2\prod_{i\in C}(1+e^4a_i)\le H^2\exp(2e^4)$.
+This proves \eqref{eq:fast}.
+\end{proof}
+
+\subsection{Building the cutoff from the two bounds}
+The first estimate has a small coefficient of $|t|$ in the
+exponent. The second is useful far out, where it allows the
+Fourier coefficients of a compactly supported cutoff to dominate
+the cost. We give the construction also for later use with products.
+
+\begin{lemma}\label{lem:vc-mask}
+Under the hypotheses of Lemma~\ref{lem:oscillatory}, let
+$0<\delta<1$. If $\eta\log^2(2+v)\le c_\delta$ for a sufficiently
+small $c_\delta>0$, there is a real $\psi$, equal to one up to
+$1-\delta$ and zero from one onwards, such that
+\[
+                 \gamma_2\big(\psi(a(C)-z(R,C))\big)\ll_\delta 1,
+           \qquad a(C)=\sum_{i\in C}a_i .
+\]
+\end{lemma}
+\begin{proof}
+On a circle of length four convolve the indicator of
+$[-1,1-\delta]$ with the law of a sum of independent uniforms
+starting at zero. Take $D=\lceil C_\delta(2+v)^4\rceil$ with a
+sufficiently large constant, and use intervals with lengths
+\[
+ \delta/3,\qquad \delta/(3jH_D)\ (1\le j\le D),\qquad
+                  \delta/(6j^2)\ (j\ge1).
+\]
+The lengths total at most $\delta$, so the sum converges and the
+two constant regions are as required on $[0,2]$. Extend by constants
+outside this interval. At frequency $t=\pi n/2$, the original
+indicator and the first uniform give a bound
+$O_\delta((1+|t|)^{-2})$ for the Fourier coefficient. Every uniform
+of length $l$ has transform bounded by $\min(1,2/(|t|l))$ for
+$t\ne0$. Counting lengths with $|t|l\ge4$ in the two remaining
+groups gives the additional factor
+\[
+        O\left(\exp\{-c'_\delta\min(D,|t|/H_D)
+                          -c'_\delta\sqrt{|t|}\}\right).
+\]
+These bounds also justify Fourier inversion at every point by
+absolute convergence and continuity.
+
+In the Fourier series evaluated at $a(C)-z$, the factor $e^{it a(C)}$
+only changes the column phase. For $|t|\le D$ use \eqref{eq:slow}.
+Since $H_D\ll_\delta\log(2+v)$, we may arrange
+$\sqrt{2\eta}\le c'_\delta/H_D$. For $|t|>D$ use \eqref{eq:fast}.
+Our choice of $D$ ensures
+$C_0(v+1)\log^2(2+|t|)\le c'_\delta\sqrt{|t|}$ throughout this
+range, using $\log^2(2+x)\ll x^{1/4}$ for $x\ge1$.
+The sum of the costs is bounded in terms of $\delta$ alone.
+\end{proof}
+
+We prove Theorem~\ref{thm:vc} together with the next statement, which
+takes account of actual residue sets as well.
+
+\subsection{Groups with controlled overlap}
+Suppose the hit set is covered by groups of tests. Write $U_g$
+for the indicator of a hit in group $g$. Each group may use its
+own moduli and residue sets, provided the union is unchanged.
+
+\begin{theorem}\label{thm:cover}
+Assume the tests in each group have moduli at most $Y$ and
+dimension at most $v$, allowing the enlargement by $A$ in
+Theorem~\ref{thm:vc} within each group. Suppose there are positive
+weights $a_g$ such that, throughout a common period,
+\[
+               U\le h:=\sum_g a_g U_g\le K U .
+\]
+For $0<\gamma<\bstar/2$ and $\rho\ge C_{\gamma,A}\log^2(2+v)$,
+\[
+                       |p_I-p|\ll_{\gamma,A} K p e^{-\gamma\rho}.
+\]
+\end{theorem}
+
+One group gives Theorem~\ref{thm:vc}. Taking one test per group
+gives a bound in terms of fractional covers by congruence classes
+or residue sets, without a dimension restriction. In this latter
+case the estimate holds for all $\rho$, since
+$p_I\le\E_I h\le(1+Y/X)\E h\le2Kp$ covers the initial range.
+Unit weights allow multiplicity up to $K$ even if every prime
+divisor pattern occurs.
+
+\begin{proof}
+All the functions are taken as zero on misses when division by
+$h$ is involved. Let $I_{gi}$ indicate that test $i$ is the
+first hit \emph{within} group $g$. Put
+\[
+        G_{gi}=\sqrt{a_g}\,I_{gi}/h,\qquad G_g=\sum_i G_{gi}.
+\]
+Then $\sum_g\sqrt{a_g}\,G_g=U$. We claim that for vectors $v_{gi}$
+of norm at most one, and $V_g=\sum_i v_{gi}G_{gi}$,
+\begin{equation}\label{eq:covermoment}
+ \sum_g\sum_\theta d_\theta^{\beta/\log Y}
+                 \|\wh V_g(\theta)\|^2\ll_\beta p
+              \qquad(0<\beta<\bstar).
+\end{equation}
+
+Order the groups by independent exponential clocks of rates $a_g$,
+using the same clocks at every input. Use the original order
+within groups. In the direct sum over groups give each test its
+label $v_{gi}$, and let $L_g$ be the $g$-component of the resulting
+first-hit label. Among the active groups, $g$ wins with probability
+$a_g/h$ by integration of its clock density. Thus
+$\E_{\rm clocks} L_g=\sqrt{a_g}\,V_g$.
+
+On a Boolean face of dimension $b=|J|$ in the construction of
+Section~\ref{sec:encoding}, the chance that group $g$ wins at some
+corner is at most $2a_g(1+b\log 2)$. Indeed this is trivial if
+$a_g>1/2$. Otherwise, given that the clock rings at time $u$,
+at an active corner the competing rate is $h-a_g\ge1/2$.
+The union bound gives at most
+$\int_0^\infty a_g\min(1,2^b e^{-u/2})\,du$.
+Cauchy--Schwarz restricted to the event of winning somewhere gives
+\[
+  \sum_g \|D_J V_g\|^2\le
+      2(1+b\log 2)\E_{\rm clocks}\sum_g\|D_J L_g\|^2 .
+\]
+Choose $\beta<\beta'<\bstar$. Each face weight
+$t_j=\ell^{\beta/\log Y}-1$ grows by a factor at least
+$\beta'/\beta$ on replacing $\beta$ by $\beta'$, by convexity.
+This absorbs the extra linear factor uniformly in $b$. Now
+the proof of Theorem~\ref{thm:moment}, applied for each clock
+order at $\beta'$, gives \eqref{eq:covermoment} by the averaged
+face identity. Scalar labels one give the same bound for the $G_g$.
+
+For each group take multipliers $\mathcal S_{gi}$ as in
+Proposition~\ref{prop:comparison}, with common parameters $L,T,B$
+and a separate factorization $v_{gi}\cdot w_{g,d}$ in each group.
+Take
+\[
+      W_g=\sum_i \mathcal S_{gi}G_{gi},\quad
+      W=\sum_g\sqrt{a_g}\,W_g,\quad P=\Pi_L U .
+\]
+The Fourier coefficients of $W_g$ up to order $L$ are those of
+$G_g$. On higher orders use $w_{g,d_\theta}\cdot\wh V_g(\theta)$
+and \eqref{eq:covermoment}. With $R=L^{-\beta/\log Y}$ this gives
+\[
+    \sum_g\|W_g-G_g\|_2^2\ll_\beta B^2 pR.
+\]
+Every $W_g$ vanishes off its own group by \eqref{eq:constant}.
+Thus $W$ is supported on hits, agrees with $P$ on low orders and
+satisfies $\|W-U\|_2^2\ll_\beta K B^2pR$ by Cauchy--Schwarz
+over the active groups.
+
+For the other half of the argument, form $Z_g$ with coefficients
+$w_{g,d_\theta}\wh{U_g(1-P)}(\theta)$ at \emph{all} orders.
+On a hit of test $i$ in group $g$,
+\[
+      v_{gi}\cdot Z_g=\mathcal S_{gi}\big(U_g(1-P)\big)
+                =\mathcal S_{gi}(1-P)=1-P .
+\]
+The middle equality uses the vanishing of the difference on the
+whole witnessing class. Consequently
+\[
+ |U-W|^2\le 2(W-P)^2+2\sum_g a_g\|Z_g\|^2,\qquad
+ \sum_g a_g\|Z_g\|_2^2\le B^2\E h(1-P)^2
+                    \ll_\beta K B^2pR .
+\]
+This is the polynomial envelope used in \eqref{eq:local}. Repeating
+the centered comparison gives
+\[
+          |p_I-p|\ll_\beta DpF+(1+D)K B^2pR,\qquad D=T^2/X .
+\]
+
+Finally choose $\beta<\bstar$, $0<u<1/2$ and $0<\delta<1$
+with $\beta u(1-\delta)>\gamma$. Take $Q=X^u$, $L=Q^{1-\delta}$,
+$T=Y^A Q$, enlarging the period to contain all $b_i$.
+Use Lemma~\ref{lem:vc-mask} within each group with rows $J_{b_i}$,
+columns $J_d$ for $d\le T$ and weights $\log\ell/\log Q$.
+The row bound is $\eta=A/(u\rho)$ and the column bound is
+$1+\eta\le2$ under our threshold. This yields $B\ll_\delta1$
+after rescaling. Attach zero columns above $T$. The multiplier is
+$\psi(\log(d/\gcd(b_i,d))/\log Q)$, so respects
+\eqref{eq:constant} since each original class is a union of
+enlarged classes. We have $R\le e^{-\gamma\rho}$ and
+$D=Y^{2A-(1-2u)\rho}\le e^{-\gamma\rho}$ once $Y$ and $\rho$
+are sufficiently large. For bounded $Y$ use the common period
+of the original tests. This proves both theorems.
+\end{proof}
+
+\subsection{A limitation of class-preserving multipliers}\label{sec:obstruction}
+It is natural to try harder to smooth the cutoff and so to remove
+the condition on $\rho$. There is an obstruction even if the
+multiplier can see the full character and can vary with the list.
+
+\begin{proposition}\label{prop:obstruction}
+Take $n$ distinct primes in $[P,2P]$, all products of $w$ of
+them as test moduli, and $Y=(2P)^w$. Work modulo the product of
+all $n$ primes. Suppose each row has a Fourier multiplier which
+preserves the value on every class of its modulus whenever the
+input is constant on that class. Suppose the symbol vanishes on
+orders above $Y^R$, and the matrix of symbols has
+$\gamma_2\le B$. If this is possible for arbitrarily large $n$ at
+fixed $w\ge128$, $R\ge1$, $B\ge1$, then
+\[
+                   1+\log B\gg w\exp(-C\sqrt R)
+\]
+for an absolute $C$. In particular, allowing even $B=\exp(O(R))$
+requires $R\gg\log^2 w$ as $w\to\infty$.
+\end{proposition}
+\begin{proof}
+Index each row by its $w$-set $A$ of primes. Two characters agreeing
+outside $A$ agree on the zero class of this modulus. Their difference
+vanishes there, so the symbols must coincide by evaluation at zero.
+The symbol for the trivial character is one. Factor using row norms
+at most one and column norms at most $B$. For each support $S$ average
+the column vectors over all characters nontrivial exactly on $S$.
+Their pairings with row $A$ depend only on $S\setminus A$ for this row.
+
+Let $M=\lceil (R+2)w\rceil$. For $0\le l\le M$, average the
+pairing over a uniform $A$ and a uniform disjoint $l$-set $S$.
+Pass to a subsequence on which all these numbers converge, to
+$f(l)$ say. Then $f(0)=1$ and $f(l)=0$ for $M-w\le l\le M$,
+since $P^{(R+1)w}>(2P)^{Rw}$ for all sufficiently large $P$.
+
+Write $\nabla f(m)=f(m)-f(m-1)$. We claim
+\[
+    H_j(m):=\sqrt{\binom wj\binom mj}\,|\nabla^j f(m)|\le B
+       \quad(0\le j\le\min(w,m),\ m\le M).
+\]
+Generate the row using $w$ independent uniform indices, taking
+the zero vector on a repetition. Do the same for the averaged
+column with $m$ indices. Share the first $b$ indices of the two
+lists, drawing the rest independently. The mean pairing tends to
+$f(m-b)$ since accidental coincidences have probability
+$O((w+m)^2/n)$. Decompose each vector function orthogonally by
+subsets of its arguments, using $1-E_i$ on the subset and $E_i$
+elsewhere, where $E_i$ averages one argument. Only identical
+subsets of the shared positions contribute. By symmetry the
+squared norms in mean of any one component of size $j$ are at
+most $1/\binom wj$ and $B^2/\binom mj$ respectively. The mean
+pairing is therefore $\sum_{j\le b}\binom bj c_{j,n}$, with
+$|c_{j,n}|\le B/\sqrt{\binom wj\binom mj}$ independently of $b$.
+Binomial inversion gives $c_{j,n}\to(-1)^j\nabla^j f(m)$,
+proving the claim.
+
+The difference recursion now propagates the zero boundary. For
+$j<\min(w,m)$ it gives
+\[
+ H_j(m-1)\le H_j(m)+\frac{j+1}{\sqrt{(w-j)m}}H_{j+1}(m).
+\]
+Put $J=\lfloor w/2\rfloor$ and define
+\[
+  G_m=\max\left(B2^{-J},\max_{j\le\min(w,m)}2^{-j}H_j(m)\right),
+                \qquad L_m=1+\log(B/G_m).
+\]
+At step $m$ take $b=\max(1,\lceil\log_2(B/G_m)\rceil)\le J$.
+Indices $j\ge b$ contribute at most $G_m$ to $G_{m-1}$ by the
+claim. At $j<b$ use the recursion, giving
+\[
+  G_{m-1}\le\left(1+\frac{2\sqrt2\,b}{\sqrt{wm}}\right)G_m,\qquad
+  L_{m-1}\ge\left(1-\frac{2\sqrt2}{(\log 2)\sqrt{wm}}\right)L_m .
+\]
+Here $b\le L_m/\log 2$. The subtracted quantity is at most
+$1/2$, so taking logarithms gives
+$\log(L_M/L_0)\ll\sum_{m=1}^M(wm)^{-1/2}\ll\sqrt R$.
+Since $L_M=1+J\log2$ and $L_0\le1+\log B$, this proves the bound.
+\end{proof}
+
+These families have dimension $w$ when $n\ge2w$. Thus the scale
+of Theorem~\ref{thm:vc} is necessary for a uniform factorization
+at the cost used here. The proposition does not imply that the
+interval error is large. Its hypotheses demand preservation for
+all inputs on all classes, whereas the sieve needs estimates for
+the actual union and its witnesses together.

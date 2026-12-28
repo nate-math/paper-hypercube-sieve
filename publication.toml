@@ -2,11 +2,11 @@
 sources = [
   "main.tex", "references.tex",
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
-  "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex",
+  "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex", "sections/families.tex",
   "sections/applications.tex", "sections/sharpness.tex", "sections/products.tex",
   "sections/first-law.tex", "sections/coprime.tex", "sections/records.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py", "anc/records.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py", "anc/records.py", "anc/families.py"]
 
 [lean]
 module = "Paper"
@@ -26,6 +26,21 @@ declarations = ["HypercubeSieve.Cube.rank_group", "HypercubeSieve.Cutoff.Chains.
 [[claim]]
 result = "Endpoint of the vector moment on primes"
 scope = "The moment with exponent log 2 has no dimension-independent constant even for prime moduli, as shown by disjoint orthogonal first-hit labels."
+status = "prose"
+
+[[claim]]
+result = "Witness families of bounded VC dimension"
+scope = "Partial identification on traces, oscillatory factorization by independent sampling, interval and finite-product bounds with log²(2+v) in place of the harmonic square, and controlled enlargement of moduli."
+status = "prose"
+
+[[claim]]
+result = "Groups with bounded weighted overlap"
+scope = "A fractional cover by groups of tests with bounded VC dimension within groups. Normalized first-hit estimate and comparison for the actual union. No rank restriction for one test per group."
+status = "prose"
+
+[[claim]]
+result = "Limitation of class-preserving Fourier multipliers"
+scope = "The square-logarithmic threshold for this uniform factorization method follows from testing all w-subsets of arbitrarily many comparable primes. This is a lower bound on a method, not on the interval discrepancy."
 status = "prose"
 
 [[claim]]
@@ -172,7 +187,7 @@ declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_low
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, stopped record expansions, small atoms, signed laws, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, trace interpolation, grouped envelopes, stopped record expansions, small atoms, signed laws, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]

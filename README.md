@@ -8,6 +8,8 @@ $$|p_I-p|\ll p\exp(-0.148\rho)\qquad(\rho\ge C H_r^2).$$
 
 The error is relative to the hits and additive for the survivors. There is a [sharper exponent](paper/sections/encoding.tex) at each fixed rank. For moduli divisible by at most two distinct primes we can use 0.215. The paper gives the precise range of simultaneous savings of all fixed powers of $Y$. For bounded $r$, the worst absolute error tends to zero exactly when $Y=X^{o(1)}$. Sufficiency for unrestricted moduli at this last scale remains open in this draft.
 
+The hypothesis on $r$ can also be replaced by a bound on the [VC dimension](paper/sections/families.tex) of the prime-power divisibility patterns. This covers products of arbitrarily long consecutive prime blocks, and extends to groups of tests whose weighted overlap is controlled.
+
 The same method gives explicit polynomial sandwiches for width-$w$ DNF formulas. For fixed relative error, $O(w\log^2(2w))$-wise uniformity suffices regardless of the number of terms. The result extends to the [distribution of the first accepting test](paper/sections/first-law.tex) in an ordered list. See also [bounded independence](paper/sections/products.tex).
 
 For [coprime tests](paper/sections/coprime.tex), including every system of prime powers after grouping, the paper proves every rate below the logarithm of the golden ratio. Under limited independence the worst absolute error is of order $\varphi^{-k}$ up to absolute constants. At prescribed product survival probability $F$ the worst relative error vanishes exactly when $(k+2\log F)/k^{1/3}$ tends to infinity. The best rate on integer intervals remains open.

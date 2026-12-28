@@ -140,6 +140,20 @@ work pointwise, since $U-P_-=(U-W)^2$. Their gap has the claimed
 mean because $b L/w=b(1-\delta)(k/(2w)-1)$.
 \end{proof}
 
+\begin{corollary}\label{cor:productvc}
+In Theorems~\ref{thm:dnf} and~\ref{thm:product} it suffices that
+$k\ge C_\gamma w\log^2(2+v)$ if the sets read by the tests have
+VC dimension at most $v$.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:vc-mask} for rows $A$, columns $S$ with
+$|S|\le Q+w$, and weights $1/Q$. The row weight is at most $w/Q$
+and the column weight at most two. This gives the same properties
+of $a(A,S)$ with a column norm bound depending only on $\delta$.
+Attach zero columns beyond $Q+w$. The two polynomial bounds
+then follow without any other change.
+\end{proof}
+
 \begin{corollary}\label{cor:size}
 For $0<\varepsilon<1/2$, independence of order
 \[
