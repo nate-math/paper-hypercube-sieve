@@ -118,6 +118,78 @@ def check_matching(bound, s):
     return checked
 
 
+def check_decreasing():
+    """All downsets for a fork, a chain and a binary coordinate."""
+    alphabets = (("", "0", "1"), ("", "a", "ab"), ("", "z"))
+    worlds = sorted(product(*alphabets), key=lambda x: sum(map(len, x)))
+    # Test two bands, first two coordinates together, depth budget two in each.
+    def below(x, y):
+        return all(y[i].startswith(x[i]) for i in range(3))
+
+    ideals = [frozenset()]
+    for x in worlds:
+        pred = {y for y in worlds if y != x and below(y, x)}
+        ideals += [a | {x} for a in ideals if pred <= a]
+    assert len(ideals) == len(set(ideals))
+    weights = ((254, 1, 1), (65280, 255, 1), (255, 1))
+    local = [
+        {v: Q(w, sum(row)) for v, w in zip(tree, row)}
+        for tree, row in zip(alphabets, weights)
+    ]
+    mu = {x: prod(t[v] for t, v in zip(local, x)) for x in worlds}
+    z = 32
+    cost = []
+    for t in local:
+        cost.append(
+            (1 + 2 * sum(m * sum(z**a for a in range(1, len(v) + 1))
+                         for v, m in t.items())) / t[""]
+        )
+    # One perturbation is invisible until total depth three in the first
+    # band. The second, optional perturbation gives a nonzero input error.
+    scale = min(mu.values()) / 2
+    hidden = {x: (int(x[0] == "1") - int(x[0] == "")) *
+              (int(x[1] == "ab") - int(x[1] == "a")) *
+              (int(x[2] == "z") - int(x[2] == "")) for x in worlds}
+    visible = {x: int(x == ("1", "", "")) - int(x == ("", "", ""))
+               for x in worlds}
+    tests = 0
+    for sgn, perturb in product((-1, 1), (0, 1)):
+        nu = {x: mu[x] + sgn * scale * (hidden[x] + perturb * visible[x])
+              for x in worlds}
+        assert sum(nu.values()) == 1 and min(nu.values()) >= 0
+        errors = []
+        for x in worlds:
+            if len(x[0]) + len(x[1]) > 2:
+                continue
+            above = [y for y in worlds if below(x, y)]
+            errors.append(abs(sum(nu[y] - mu[y] for y in above)) /
+                          sum(mu[y] for y in above))
+        eps = max(errors)
+        assert (eps > 0) == bool(perturb)
+        r = cost[0] * cost[1] * (cost[2] * (eps + Q(2, z**2)) + Q(2, z**2))
+        assert 0 < r < Q(1, 100)
+        changed = 0
+        for a in ideals:
+            ref = sum(mu[x] for x in a)
+            delta = abs(sum(nu[x] for x in a) - ref)
+            assert delta <= r * ref
+            changed += delta > 0
+            tests += 1
+        assert changed
+        losses = {x for x in worlds if mu[x] > nu[x]}
+        total = sum(mu[x] - nu[x] for x in losses)
+        pos = set(ideals)
+        c = []
+        for h in range(5):
+            lower = frozenset(x for x in worlds if sum(map(len, x)) < h)
+            upper = lower | {x for x in losses if sum(map(len, x)) == h}
+            for ideal in (lower, upper):
+                assert ideal in pos
+                c.append(abs(sum(mu[x] - nu[x] for x in ideal)))
+        assert 10 * max(c) >= total > 0
+    return tests
+
+
 def main():
     for p, levels in TREE.items():
         for a, level in enumerate(levels, 1):
@@ -132,6 +204,7 @@ def main():
     print("Record expansions, stopped branches:", PERIOD * len(cuts), stopped)
     print("Small atom inequalities:", atom_tests)
     print("Signed-law marginal probabilities:", patterns)
+    print("Relative downset inequalities:", check_decreasing())
 
 
 if __name__ == "__main__":

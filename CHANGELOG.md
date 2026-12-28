@@ -117,3 +117,9 @@
 - Used a geometric number of intersections of translates for a sharper threshold. Added exact checks of the shift distribution, intersections and success probability.
 
 - Verified the amplification inequality in Lean for sufficiently large ratios. Proved all three equivalences for the actual supremum and arbitrary sequences of lengths and modulus bounds.
+
+### Relative error for decreasing events
+
+- Proved a finite estimate with a different depth budget in each band. Combined it with the stopped expansion to retain the full exponential rate even relative to a rare decreasing event. Added the small-prime depth condition and an example that shows its purpose.
+- Applied this to individual first-hit probabilities after restricting to a progression. For arbitrary lists of divisors the estimate holds relative to the probability of any collection of outcomes.
+- Derived sharpness of the linear term in the exponent for decreasing events on initial intervals using Tenenbaum's formula and a decomposition by total valuation. Added checks on branching trees with exact and approximate reach probabilities.

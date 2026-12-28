@@ -1,0 +1,259 @@
+\section{Relative error for sparse residue trees}\label{sec:decreasing}
+
+Call an event \emph{decreasing} if replacing any recorded vertex
+by an ancestor preserves membership. Avoiding a list of simultaneous
+vertex requirements is decreasing. A total variation estimate gives
+little information if the event is very rare. In this case we can
+keep the rate and gain a factor equal to the probability of the event.
+
+\begin{theorem}\label{thm:decreasing}
+In Theorem~\ref{thm:records} assume that at primes $\ell\le2s$
+the marked levels satisfy $\ell^a\le Y$. For every decreasing event $A$,
+\[
+ |\nu(A)-\mu(A)|\le
+       \mu(A)\exp\{-\rho(\min(h,\log Y)-O(1))\}.
+\]
+For $r\le Y^{1-\delta}$ the exponent can again be replaced by
+$-\rho(h-1-\log2+o(1))$. The same results hold for the abstract
+laws of Proposition~\ref{prop:recordabstract} with $u$ in place
+of $\rho$ if $e_d=0$ for all $d\le T$.
+
+The linear term $1+\log2$ cannot be decreased uniformly, even for
+the interval $[1,X]$, $s=1$ and the zero paths, with levels
+$\ell^a\le Y$ at all primes.
+\end{theorem}
+
+Some restriction at small primes is needed for decreasing events
+on trees with branching. At the prime two mark both children of
+the root and then both children of the zero vertex at each step
+through depth $a$. Accept only the zero path, including its
+ancestors. This uses $s=2$ and requires $2^a\mid n$. For
+$2^a>X$ there need be no survivors in the interval.
+
+\subsection{A preliminary estimate by bands}
+The following finite inequality also works with unequal local costs.
+Take any product law $\mu$ on finite rooted trees and order the
+coordinates in bands $j=0,\ldots,m$. Let $D_i$ be the recorded
+depth at coordinate $i$. Assume positive mass at each root. For
+$z>1$ put
+\[
+ c_i=\log\frac{1+2\sum_{a\ge1}z^a\mu(D_i\ge a)}{\mu(D_i=0)},
+ \qquad C_j=\sum_{i\text{ in band }j}c_i,\qquad B_j=\sum_{l\le j} C_l.
+\]
+\begin{lemma}\label{lem:downbands}
+Fix positive integers $k_j$. Suppose the error under $\nu$ in the
+probability of any prescription of vertices to be reached is at
+most $\varepsilon$ times its probability under $\mu$, whenever
+the sum of prescribed depths in each band $j$ is at most $k_j$.
+Then for every decreasing event $A$,
+\[
+ |\nu(A)-\mu(A)|\le\mu(A)
+       \left(\varepsilon e^{B_m}+2\sum_{j=0}^m e^{B_j}z^{-k_j}\right).
+\]
+\end{lemma}
+\begin{proof}
+Allow a prescription $E$ in bands before $j$ within the given
+budgets, and let $A$ now be decreasing on the remaining bands.
+We bound the error on $E\cap A$ by $R_j\mu(E)\mu(A)$, starting
+with $R_{m+1}=\varepsilon$. In band $j$ use the expansion of
+Section~\ref{sec:records}, stopping on reaching total depth $k_j$.
+Let $A_0$ be the section of $A$ obtained by putting all roots
+in this band. Every section of $A$ is decreasing and contained
+in $A_0$, and
+\[
+       \mu(A_0)\prod_{i\text{ in band }j}\mu(D_i=0)\le\mu(A).
+\]
+
+A completed term with prescription $E'$ in the band and $b$
+selected coordinates contributes at most
+$2^b R_{j+1}\mu(E)\mu(E')\mu(A_0)$ to the error. Indeed each
+choice of endpoints in the differences gives a fixed section.
+For a stopped term the section can depend on the actual record.
+Bound it by $A_0$ under both measures. Applying the induction
+bound to $E\cap E'\cap A_0$ gives the same estimate with
+$2+R_{j+1}$ in place of $R_{j+1}$.
+
+The sum of $2^b\mu(E')$ over all terms, each weighted also by
+$z$ to its total depth, is bounded by the product of the numerators
+in $c_i$ for this band. This follows by summing the reach
+probabilities at each depth. Stopped terms have depth $k_j$.
+It follows that we may take
+\[
+                   R_j=e^{C_j}(R_{j+1}+2z^{-k_j}).
+\]
+Iteration proves the lemma, including the case $\mu(A)=0$.
+\end{proof}
+
+For example, let the coordinates be marked residue trees for powers
+of any pairwise coprime integers $2\le b_i\le Y$. Take $z=3/2$ and
+$H=\sum_i c_i\log b_i$. If
+\begin{equation}\label{eq:downcost}
+          H\le(\log X)/256,\qquad \rho\ge256,
+\end{equation}
+the relative error on decreasing events is $O(e^{-c\rho})$ for an
+absolute $c>0$. Indeed take the bands of Section~\ref{sec:records}
+for the $b_i$, and set $k_j=\lceil8(B_j+\rho/256+j+1)\rceil$.
+Then $\sum_j2^{-j}B_j\le4H/\log Y$ and
+\[
+ \sum_j2^{-j} k_j\le 32H/\log Y+\rho/16+34\le\rho/2 .
+\]
+Each prescription uses a modulus at most $\sqrt X$, allowing
+$\varepsilon=X^{-1/2}$. Since $B_m\le H/\log2$ and $8\log(3/2)>3$,
+the lemma gives the assertion. For exact matching through product
+$T$ the same argument uses $T$ instead of $X$ and $\varepsilon=0$.
+
+\subsection{Keeping the sharp rate}
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:decreasing}]
+First fix the residues at primes $\ell\le2s$ up to their last
+marked levels. Their product modulus $D$ is at most $Y^{2s}$.
+The relative error on each such class is at most $D/X$.
+For exact matching fix the corresponding records. Their law agrees
+exactly, also jointly with any reach prescription on the remaining
+primes of product at most $T/D$. Indeed exact vertices can be
+specified by subtracting the reach indicators of their children
+from their own. In either case every section of $A$ is decreasing.
+
+On the remaining primes we have $c_\ell\ll s/\ell$, since the
+root has probability at least $1-s/\ell>1/2$. In particular on
+any subset of these primes $H\ll s\log Y$. Return to the stopped
+expansion, writing $T=X$ and $u=\rho$ for the interval case. Use
+the modified boundary
+\[
+                    b_j=u-1-s(C+2^{-j/2})
+\]
+with a sufficiently large absolute constant $C$. We may assume
+$r=u/s$ sufficiently large. Thus $d\le T/Y^{Cs}$ throughout.
+In the interval case the error on a reach prescription $E$ of
+index $d$, conditional on the small residues, is at most
+$2Dd\,\mu(E)/X$. After fixing this prescription the induced
+interval has length at least $X/(2Dd)$. The unused trees are
+permuted at each level by invertible affine maps respecting
+reduction. In the abstract case the remaining marginals match
+through product $T/(Dd)$, by independence under $\mu$.
+
+For a stop in band $j$, replace every coordinate through the
+stopping prime by its root, and let $A_0$ be the resulting
+section of the current event. By \eqref{eq:downcost} its probability
+on the remaining primes, conditional on the prescription, is
+at most twice its product probability. Indeed the remaining log
+budget is at least $(C-2)s\log Y-\log2$. As before,
+\[
+                \mu(A_0)\le \exp\{O(s(j+1))\}\mu(A),
+\]
+writing $A$ for the current section after the small primes have
+been fixed. This uses the reciprocal prime sum from $\sqrt{y_j}$
+to $Y$. Thus the bound for stopped terms in \eqref{eq:stopped}
+now has a factor $\mu(A)$ and an extra cost $\exp\{O(s(j+1))\}$.
+For completed terms the interval bound \eqref{eq:complete} has
+upper limit $X/Y^{Cs}$ and an extra factor
+$O(D)\exp\{O(s(1+\log L))\}\mu(A)$, since the all-root record
+has probability at least $\exp\{-O(s(1+\log L))\}$.
+If $A$ is empty its contribution is zero.
+
+These changes leave the exponent unchanged up to $o(u)$.
+In detail, on stops the boundary shift costs $O(Cs\xi)=o(u)$
+in the exponent. The difference of successive boundaries is
+unchanged. For $t\le1/4$ the extra band cost is absorbed by the
+same $\exp(-cs\,2^{j/2})$ for large $j$. On completed terms
+the saving $(1-t)CsL$ absorbs $2sL+O(s(1+\log L))$ for large $C$.
+For $t>1/4$ all additional costs are $O_C(sL)=o(u)$.
+Finally the error $D/X$ in the initial conditioning is at most
+$T^{-t}\exp\{o(u)\}$ by the same two cases. Summing the estimates
+over the fixed small coordinates proves both upper bounds.
+\end{proof}
+
+\subsection{Sharpness on an initial interval}
+\begin{proof}
+We take $\rho=(\log X)^{1/3}$, so that $\log Y=\rho^2$.
+Use ordinary valuations on $[1,X]$ and independent geometric
+valuations with $\mu(D_\ell\ge a)=\ell^{-a}$. The total variation
+distance between these laws is at least
+\begin{equation}\label{eq:initiallower}
+             \exp\{-\rho(\log\rho+\log\log\rho-1-\log2+o(1))\}.
+\end{equation}
+Indeed Tenenbaum's $K(X,Y)$ is a supremum of distances after
+applying additive functions to the valuation vector. By
+\cite[(1.8), (1.12) and (1.14)--(1.16)]{Tenenbaum} it is
+$\varrho(\rho/2)^2\exp(o(\rho))$, where the Dickman function
+satisfies $\log\varrho(v)=-v(\log v+\log\log v-1+o(1))$.
+Here (1.8) applies, for example with $\varepsilon=1/10$.
+The logarithmic estimate follows in (1.15) by using
+$I(\xi(v))\sim e^{\xi(v)}/\xi(v)\sim v$ in that paper's notation.
+
+Truncate each valuation at the largest level with $\ell^a\le Y$.
+For either law the probability of a change is $O(Y^{-1/2})$.
+For primes through $\sqrt Y$ bound each probability by $1/Y$
+and for the rest sum $\ell^{-2}$. This loss is negligible in
+\eqref{eq:initiallower}.
+
+It remains to restrict the choice of events. On the finite record
+space take the set of atoms on which $\mu>\nu$. Its discrepancy
+is the full variation distance. With $N$ the total recorded depth,
+\[
+                  \E_\mu (3/2)^N
+       \le\prod_{\ell\le Y}\frac{1-1/\ell}{1-3/(2\ell)}
+       \le \exp\{O(\log\log Y)\}.
+\]
+We may discard $N>\rho^2$ at a cost exponentially small in $\rho^2$,
+using the sign of the discrepancy. One of the remaining
+$O(\rho^2)$ layers retains the lower bound \eqref{eq:initiallower}
+up to a change in $o(1)$. Any subset of a layer $N=j$ is the
+difference of two decreasing events, obtained by adjoining the
+whole of $N<j$ and then removing it. One of them has at least
+half this discrepancy. This gives the lower bound even in
+absolute error. The events so obtained need not have witnesses
+of modulus at most $Y$ for their complements.
+\end{proof}
+
+In the abstract problem the same restriction to decreasing events
+works for every $s$ in the lower construction of
+Proposition~\ref{prop:recordabstract}. Retain in $\sigma$ only
+$u+1<w(A)\le u+2u^{2/3}$. The proof of \eqref{eq:many} used
+just these terms, and now every atom of the signed measure lies
+on one of $O_\delta(u)$ layers. The same layer argument applies.
+
+\subsection{Individual first-hit probabilities}
+The following consequence works even if the list as a whole has
+many marked residues. Split the tests into single classes,
+retaining their order. On a class $a_i\bmod q_i$ put
+$n=a_i+q_i m$. Each compatible earlier class becomes one class
+in $m$ of modulus $q_j/\gcd(q_i,q_j)$, by dividing the congruence
+by the gcd. An incompatible class disappears. A reduced modulus
+of one makes this first hit impossible.
+
+\begin{corollary}\label{cor:individual}
+Suppose that for every $i$ the reduced earlier classes on this
+progression use at most $s$ residues at each prime-power level,
+including their ancestors. Let $J$ be the first-hit index.
+For any set $S$ of nondefault indices, as $r=\rho/s\to\infty$,
+\[
+ |\Pr\nolimits_I(J\in S)-\Pr(J\in S)|
+   \le \Pr(J\in S)\exp\{-\rho(\min(h,\log Y)-O(1))\}.
+\]
+For $r\le Y^{1-\delta}$ the exponent can again be taken to be
+$-\rho(h-1-\log2+o(1))$.
+\end{corollary}
+\begin{proof}
+Inside the class the first-hit condition is a decreasing event
+on the reduced trees. The conditional interval has length
+$X/q_i+O(1)$, changing $\rho$ by $O(1)$ and the stated exponent
+by $o(\rho)$. The relative error in the probability of the class
+itself is at most $Y/X$, which fits either estimate.
+Apply Theorem~\ref{thm:decreasing} separately and add over the
+disjoint first hits.
+\end{proof}
+
+For example, take an arbitrary list of divisors through $Y$,
+testing for divisibility. The corollary with $s=1$ and
+Theorem~\ref{thm:decreasing} give relative estimates for every
+collection of outcomes, including the default. More generally
+the same holds for simultaneous requirements from sparse trees
+with $\ell^a\le Y$ and test moduli at most $Y$. On fixing $a$
+digits at a prime, the surviving requirements at depth $d$
+come from a subset of the old marks at depth $a+d$ by an
+invertible affine change. For an example requiring the local
+version, select disjoint residues at one prime and use a
+different translate of a divisor list within each residue,
+keeping the combined moduli at most $Y$. The selector removes
+all other lists on conditioning, so the corollary applies
+with $s=1$.
