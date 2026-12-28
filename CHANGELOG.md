@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Interval sieve edition
+
+- Focused the abstract, introduction and nine sections on interval discrepancy, the VC-dimension extension, the sharp range and the single-power reduction. The unrestricted subpower question remains open.
+- Kept the sparse-residue, weighted-test and graph examples and the one-frequency lower bounds with their parity variant.
+- Moved the full discrepancy profile, small-density and digit-cycle applications, and former Sections 10–14 to [research notes](https://github.com/nate-math/proj-hypercube-sieve/tree/main/notes/extensions). The [longer draft](https://github.com/nate-math/paper-hypercube-sieve/tree/5a2c03800c25f3936a340a69fd610a3e3f6c54da) fixes the original numbering.
+- Narrowed the Lean project, claim inventory, bibliography and ancillary scripts to the retained results. The entries below describe the history of the longer draft.
+
 ### Migration, 27 December 2026
 
 - Imported the first-hit manuscript without mathematical edits. Standardized the author name.

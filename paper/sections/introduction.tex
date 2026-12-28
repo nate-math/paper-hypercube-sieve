@@ -70,10 +70,8 @@ primes. Section~\ref{sec:families} gives a more general hypothesis
 in terms of which patterns of divisibility occur among the moduli.
 It also proves a limitation of the cutoff method. We do not know
 whether $\rho\to\infty$ alone suffices for vanishing absolute error
-for all systems. Section~\ref{sec:amplification} reduces this to
-ruling out discrepancy arbitrarily close to one at some fixed
-power of $X$. Such a gap would already imply relative error
-$O(1/\rho)$ for hits in the subpower range.
+for all systems. Section~\ref{sec:amplification} shows that an affirmative
+answer would already imply relative error $O(1/\rho)$ for hits.
 
 To see why the distinction between the two errors matters, suppose that only $0$ is
 allowed at each modulus. Write $M=\lcm(1,\ldots,\lfloor Y\rfloor)$
@@ -124,50 +122,11 @@ For each fixed $r\ge1$,
 These are two different scales. For example, take
 $Y=\exp((\log X)^{3/4})$. Equation~\eqref{eq:general} holds
 eventually, so the worst error tends to zero. Yet no fixed power
-saving in $Y$ is possible. Section~\ref{sec:sharpness} proves
-Theorem~\ref{thm:range} and gives matching exponential orders
-in $\rho$ over a wide range.
-
-\subsection{A consequence for bounded independence}
-The same argument addresses a question about random bits.
-Suppose a test can read at most $w$ bits and we want to know
-whether at least one test accepts. For any fixed relative error
-in the acceptance probability, it suffices to match the uniform
-distribution on every set of $O(w\log^2(2w))$ bits, regardless of
-the number of tests. In the terminology of Boolean complexity, this
-fools every width-$w$ DNF. Section~\ref{sec:products} gives explicit
-polynomial bounds on both sides and extends them to nonuniform
-product measures. Section~\ref{sec:first-law} shows that the same
-order of independence controls the entire distribution of the
-first accepting test, including the probability of no acceptance.
-For the integer problem this comparison also holds under
-\eqref{eq:general}.
-
-\subsection{Coprime tests}
-For pairwise coprime moduli we can take any discrepancy exponent
-below $\log((1+\sqrt5)/2)=0.481211\ldots$. This includes all
-systems with $r=1$, after combining powers of the same prime.
-Section~\ref{sec:coprime} also gives a relative error tending to
-zero for survivors when $-\log F\le (1/2-\varepsilon)\rho$ and
-$\rho\to\infty$. The golden ratio arises from the sharp exponential
-rate for the error in the probability of a union of $k$-wise
-independent events with arbitrary probabilities. For matching
-marginals through order $k$ we also estimate both relative errors
-for no hits through the cube-root transition at $k=-2\log F$.
-
-\subsection{Local information at the primes}
-Suppose instead that all tests together need only one specified
-residue at each prime power, with consistent reductions. For example,
-one could exclude the multiples of every member of an arbitrary set
-of integers up to $Y$. Here the number of prime factors has no effect
-on the range. Section~\ref{sec:records} gives a separate argument
-controlling the whole joint law of the local answers, even with
-a growing number of residues at each level. In the example, for
-$\rho\to\infty$ and $\rho\le\sqrt Y$ the absolute error is at most
-$\exp\{-\rho(\log\rho+\log\log\rho-O(1))\}$.
-For the list of divisors the same bound holds for the relative
-error in any individual first-hit probability and even in the
-survival probability, by Section~\ref{sec:decreasing}.
+saving in $Y$ is possible. The prime examples in Section~\ref{sec:sharpness} show why the two
+scales differ. At each fixed power $Y=X^\delta$ their discrepancy
+stays positive. To settle the unrestricted question it suffices to
+show that, for some fixed $\delta>0$, the worst discrepancy stays
+bounded away from one.
 
 \subsection{Why keep the first hit?}
 An order $d$ character, restricted to a class modulo $q$, has
@@ -204,10 +163,13 @@ comparison costs a square root.
 Sections~\ref{sec:boolean} and~\ref{sec:encoding} bound the Fourier
 spectrum of any bounded first-hit label. Sections~\ref{sec:cutoff}
 and~\ref{sec:intervals} construct the vectors and prove
-Theorem~\ref{thm:main}. Section~\ref{sec:apps} treats sparse lists,
-weighted tests, graphs on primes and digit dynamics.
-Section~\ref{sec:counts} records bounds with a free cutoff for
-systems with few tests.
+Theorem~\ref{thm:main}. The last part of Section~\ref{sec:intervals} gives a bound with a free
+cutoff for short lists. Section~\ref{sec:families} gives the extension
+to families of bounded VC dimension and identifies a limitation of
+the cutoff argument. Section~\ref{sec:apps} illustrates the estimates
+with sparse residue sets, weighted tests and a graph on primes.
+We prove the lower bounds in Section~\ref{sec:sharpness} and end
+with the single-power reduction in Section~\ref{sec:amplification}.
 
 \subsection{Related work}
 Helfgott~\cite{Helfgott} asked for sieve bounds with composite,

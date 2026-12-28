@@ -163,27 +163,6 @@ theorem thinning (a : Tests) (m : ℕ) (n : ℤ) (t : ℝ) :
     rw [prod_range_succ, sum_range_succ, pow_add, ih]
     rcases hit_cases (a m) n with hv | hv <;> simp [hv]
 
-theorem rare {F FI ε d' r : ℝ} (hF : 0 ≤ F) (hd : 0 ≤ d') (hd' : d' ≤ 1)
-    (hε : 0 ≤ ε) (hu : FI ≤ (1+d')*(F+r)) (hr : r ≤ ε*F) (hs : d' ≤ ε) :
-    FI ≤ (1+3*ε)*F := by
-  have h := mul_le_mul_of_nonneg_left hr (by linarith : 0 ≤ 1+d')
-  linarith [mul_le_mul_of_nonneg_right hs hF, mul_le_mul_of_nonneg_right hd' (mul_nonneg hε hF)]
-
-theorem rareLower {F FI ε d' r : ℝ}
-    (hl : F-3*d'-2*r ≤ FI) (hr : r ≤ ε*F) (hs : d' ≤ ε*F) :
-    (1-5*ε)*F ≤ FI := by linarith
-
-theorem cycle (k : ℕ) :
-    let b := 17*k+8
-    let u := (5*k+3)*b + (3*k+2)
-    let v := (2*k+1)*b + (9*k+5)
-    0 < 5*k+3 ∧ 5*k+3 < b ∧ 3*k+2 < b ∧
-    0 < 2*k+1 ∧ 2*k+1 < b ∧ 9*k+5 < b ∧
-    1 < v ∧ v < u ∧ (5*k+3)^2+(3*k+2)^2 = v ∧ (2*k+1)^2+(9*k+5)^2 = u := by
-  dsimp
-  refine ⟨by omega, by omega, by omega, by omega, by omega, by omega,
-    by nlinarith, by nlinarith, by ring, by ring⟩
-
 def counts (a X : ℕ) := ((range X).filter fun r =>
   (a+r)%7 ∈ ({0,1,4} : Finset ℕ) ∧ (a+r)%11 ∈ ({0,3,6,7,10} : Finset ℕ)).card
 

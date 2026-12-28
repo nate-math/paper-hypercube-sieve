@@ -4,10 +4,8 @@ sources = [
   "sections/introduction.tex", "sections/boolean.tex", "sections/encoding.tex",
   "sections/cutoff.tex", "sections/intervals.tex", "sections/counts.tex", "sections/families.tex",
   "sections/applications.tex", "sections/sharpness.tex", "sections/amplification.tex",
-  "sections/products.tex",
-  "sections/first-law.tex", "sections/coprime.tex", "sections/records.tex", "sections/decreasing.tex",
 ]
-ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/check_sieve_harmonics.py", "anc/profile.py", "anc/products.py", "anc/coprime.py", "anc/charlier.py", "anc/records.py", "anc/families.py", "anc/amplify.py"]
+ancillary = ["anc/first_hit.py", "anc/identities.py", "anc/families.py", "anc/amplify.py"]
 
 [licenses]
 manuscript = "CC-BY-4.0"
@@ -35,7 +33,7 @@ status = "prose"
 
 [[claim]]
 result = "Witness families of bounded VC dimension"
-scope = "Partial identification on traces, oscillatory factorization by independent sampling, interval and finite-product bounds with log²(2+v) in place of the harmonic square, and controlled enlargement of moduli."
+scope = "Partial identification on traces, oscillatory factorization by independent sampling, interval bounds with log²(2+v) in place of the harmonic square, and controlled enlargement of moduli."
 status = "prose"
 
 [[claim]]
@@ -103,7 +101,7 @@ declarations = ["HypercubeSieve.Witness.charge", "HypercubeSieve.Witness.center"
 
 [[claim]]
 result = "Applications"
-scope = "Sparse residues, weighted tests, graph avoidance, rare survivors and the implication for cycle exclusions under a periodic density hypothesis"
+scope = "Sparse residues, weighted tests, and graph avoidance on primes."
 status = "prose"
 
 [[claim]]
@@ -113,8 +111,8 @@ status = "checked"
 declarations = ["HypercubeSieve.oscillation", "HypercubeSieve.rolling_magnitude", "HypercubeSieve.obstruction", "HypercubeSieve.Box.code_bijective", "HypercubeSieve.Box.product_coef", "HypercubeSieve.Box.gaps", "HypercubeSieve.Primes.pool_size", "HypercubeSieve.Primes.Large.fine", "HypercubeSieve.Primes.Large.realize", "HypercubeSieve.Primes.Large.fine_lower", "HypercubeSieve.prime_lower"]
 
 [[claim]]
-result = "Half-block profile and parity variant"
-scope = "Uniform first-harmonic profile with exponentially small remainder and sharp leading constant, and the bounded-density variant obtained by keeping odd integers"
+result = "Parity variant of the prime construction"
+scope = "Both signs at bounded survivor density by accepting all odd integers."
 status = "prose"
 
 [[claim]]
@@ -124,70 +122,10 @@ status = "checked"
 declarations = ["HypercubeSieve.Amplify.Admits.realize", "HypercubeSieve.Amplify.Admits.bound", "HypercubeSieve.Amplify.Admits.randomize", "HypercubeSieve.Amplify.window_variance", "HypercubeSieve.Amplify.lift_gap", "HypercubeSieve.Amplify.gate_comparison", "HypercubeSieve.Amplify.amplify_windows", "HypercubeSieve.Amplify.equivalent"]
 
 [[claim]]
-result = "Bounded independence and DNF sandwiching"
-scope = "Arbitrary finite product distributions and unions of events on at most w coordinates. Comparison against any law matching k-coordinate marginals. Includes the pointwise sandwiches with rate γ<β*/2, the improved γ<β* for fair bits, explicit multilinear representations and exact uniformity on patterns. The size bound uses formulas with one assignment per term, after ordinary simplification."
-status = "checked"
-declarations = ["HypercubeSieve.Product.product_faces", "HypercubeSieve.Product.Family.moment", "HypercubeSieve.Product.Family.bit_moment", "HypercubeSieve.Product.preserve", "HypercubeSieve.Product.Mask.sandwich", "HypercubeSieve.Product.Family.sandwich", "HypercubeSieve.Product.Family.bit_sandwich", "HypercubeSieve.Product.independent", "HypercubeSieve.Product.uniform_iff", "HypercubeSieve.Product.dnf", "HypercubeSieve.Product.size", "HypercubeSieve.Product.width_accuracy", "HypercubeSieve.Product.size_accuracy"]
-
-[[claim]]
-result = "Parity block lower bound"
-scope = "For all positive m,w, a width-w union and a law uniform on every proper marginal on mw bits, with excess acceptance probability 2^(−m)"
-status = "checked"
-declarations = ["HypercubeSieve.Product.odd_uniform", "HypercubeSieve.Product.blocks_fair", "HypercubeSieve.Product.blocks_odd", "HypercubeSieve.Product.parity_example"]
-
-[[claim]]
-result = "Distribution of the first hit"
-scope = "Total variation for ordered tests on integers and fair bits. Degree-k sandwiches for Boolean decision lists with a relative gap on the scale of the hit probability. Includes the selection of useful indices under uniform inputs."
-status = "prose"
-
-[[claim]]
-result = "Interleaved tests and disjoint blocks"
-scope = "Golden-ratio rate for the first-hit law on prime powers and under independence up to order k for tests on one coordinate. Sharp exponent in floor(k/w) for uniform letters in disjoint blocks, up to polynomial factors."
-status = "prose"
-
-[[claim]]
-result = "Sharper coprime sieve"
-scope = "For pairwise coprime moduli and for systems of prime powers, any discrepancy rate below log φ. Exponentially small relative error for survivors when −log F ≤ (1/2−ε)ρ. Includes the finite bounds in terms of D = log X/(log Y+6)."
-status = "checked"
-declarations = ["HypercubeSieve.Counts.Blocks.crt", "HypercubeSieve.Counts.Blocks.product", "HypercubeSieve.Counts.Blocks.trials", "HypercubeSieve.Counts.Trials.tilted", "HypercubeSieve.Counts.Trials.relative", "HypercubeSieve.Counts.GroupedTests.effective_bound", "HypercubeSieve.Counts.GroupedTests.rare", "HypercubeSieve.sieve_coprime", "HypercubeSieve.sieve_rare"]
-
-[[claim]]
-result = "Poisson polynomial gap"
-scope = "The shifted Charlier kernel, orthogonality, exact transfer of a square to the gap, lower bound for the kernel and upper estimate for the gap with any tilt u ≥ 1. Includes the golden-ratio choice and bounds on coefficients for transferring to an interval."
-status = "checked"
-declarations = ["HypercubeSieve.Counts.Poly.newton", "HypercubeSieve.Counts.binomial_mean", "HypercubeSieve.Counts.ch_orthogonal", "HypercubeSieve.Counts.normalized_sq", "HypercubeSieve.Counts.bracket", "HypercubeSieve.Counts.gap_formula", "HypercubeSieve.Counts.value_integral", "HypercubeSieve.Counts.Saddle.kernel_floor", "HypercubeSieve.Counts.Saddle.estimate", "HypercubeSieve.Counts.tilted_gap", "HypercubeSieve.Counts.golden_gap", "HypercubeSieve.Counts.Small.coeff_le", "HypercubeSieve.Counts.poisson_bounds"]
-
-[[claim]]
-result = "Upper bound at no successes under limited independence"
-scope = "On every finite law, for any finite family of events matching the product probabilities of intersections through order k ≥ 1, absolute error at no successes is at most 64 exp(13) times the product hit probability times φ^(−k). Includes the finite estimate in terms of relative errors on intersections, the Poisson count construction and thinning."
-status = "checked"
-declarations = ["HypercubeSieve.Counts.Represents.add_counts", "HypercubeSieve.Counts.Input.lift", "HypercubeSieve.Counts.Lift.compare", "HypercubeSieve.Counts.Trials.transfer", "HypercubeSieve.Counts.Trials.precise", "HypercubeSieve.Counts.Trials.bounded", "HypercubeSieve.Counts.no_success"]
-
-[[claim]]
-result = "Sharpness at no successes"
-scope = "Both signs attained up to absolute constant factors by k-wise independent laws with equal marginals. Sharpness on integer intervals is open."
-status = "prose"
-
-[[claim]]
-result = "Relative-error transition for no hits"
-scope = "Supremal relative errors at a prescribed product survival probability F, both signs. Uniform constant-factor bounds at fixed positive ratios of λ = −log F to k up to 1/2, including the transition. The exact vanishing criterion also follows from earlier finite-table results. For coprime intervals a separate sufficient condition pays an additional term of order ρ/log Y."
-status = "prose"
-
-[[claim]]
-result = "Joint law of sparse local records"
-scope = "Any number of primes, arbitrary marked residue trees with at most s vertices per level, arbitrary translates. Upper bound with the first two logarithmic terms and lower bound by atom size. For abstract laws the additional errors are explicit, and with exact matching the linear term of the exponent is sharp in the stated range."
-status = "prose"
-
-[[claim]]
-result = "Decreasing events and individual first hits"
-scope = "Relative error for decreasing events under a bandwise matching hypothesis and for sparse trees, with the same rates as for the joint law. Sharp linear term on initial intervals from the classical Kubilius model. Relative estimates for first-hit probabilities under sparsity on each witnessing progression."
-status = "prose"
-
-[[claim]]
 result = "Examples and finite identities"
-scope = "Counts modulo 30 and 77, digit bounds and both cycle equations for 17k+8, first-hit sum, period and thinning identity"
+scope = "Counts modulo 30 and 77, first-hit sum, period and thinning identity"
 status = "checked"
-declarations = ["ProgressionSieve.overlap", "ProgressionSieve.twoWindows", "ProgressionSieve.cycle", "ProgressionSieve.firstIdentity", "ProgressionSieve.period_miss", "ProgressionSieve.thinning"]
+declarations = ["ProgressionSieve.overlap", "ProgressionSieve.twoWindows", "ProgressionSieve.firstIdentity", "ProgressionSieve.period_miss", "ProgressionSieve.thinning"]
 
 [[claim]]
 result = "Schur bound"
@@ -197,22 +135,22 @@ declarations = ["ProgressionSieve.schur"]
 
 [[claim]]
 result = "Trigonometric estimates"
-scope = "Half-block sine ratio, interval sine ratio for 2X ≤ M, and local upper bound for harmonics up to q/2"
+scope = "Half-block sine ratio and interval sine ratio for 2X ≤ M."
 status = "checked"
-declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_lower", "ProgressionSieve.harmonic_upper"]
+declarations = ["ProgressionSieve.halfRatio_lower", "ProgressionSieve.kernel_lower"]
 
 [[claim]]
 result = "Finite consistency checks"
-scope = "Rational bracket for β*, decision lists, tree labels, restricted orders, divisor and interval identities, examples and pointwise product and ordered-list sandwiches, paired-root sandwiches, signed moment perturbations, shifted Charlier polynomials, finite Laurent coefficients, trace interpolation, grouped envelopes, stopped record expansions, small atoms, signed laws, decreasing events and layers, random translated intersections and unions, numerical harmonic and profile checks. Inputs and limits in verification/README.md."
+scope = "Rational bracket for β*, weighted restrictions, tree labels, additive shifts, restricted orders, interval identities, both signs of the prime obstruction, trace interpolation, grouped envelopes and random translated intersections and unions. Inputs and limits in verification/README.md."
 status = "computational"
 
 [hexagon]
 title = "The hypercube sieve for systems of congruences"
-abstract = "For any union of residue classes with moduli at most Y, let p be its periodic density. On any X consecutive integers we bound the error in this density by O(p exp(-0.148 rho)), where rho = log X / log Y exceeds a constant times (1 + log(1 + log Y))^2. A constant threshold suffices for bounded numbers of distinct prime factors per modulus. We determine the precise range of simultaneous savings of all fixed powers of Y. We also give size-independent bounds for the degree of independence needed to approximate the law of the first accepting term in a Boolean decision list."
+abstract = "Let p be the periodic density of a union of residue classes with moduli at most Y, and let p_I be its density on any X consecutive integers, with 2 ≤ Y ≤ X. Put ρ = log X / log Y. We prove |p_I − p| ≪ p exp(−0.148ρ) for ρ ≥ C(1 + log(1 + log Y))². A constant threshold suffices when the sets of prime-power divisors of the moduli have bounded VC dimension. The proof uses a weighted count on a Boolean cube and a Fourier cutoff on each progression. The worst absolute error is O_A(Y^(−A)) for every fixed A > 0 exactly when log Y = o(√(log X)). For moduli with a bounded number of distinct prime factors the worst error tends to zero exactly when Y = X^o(1). For unrestricted moduli we reduce sufficiency to bounding the worst error away from one at a single fixed power of X."
 subject = "Number Theory"
 mscCodes = ["11N35", "11B25", "42A16"]
 crossListSubjects = []
-tags = ["sieve methods", "congruences", "decision lists"]
+tags = ["sieve methods", "congruences", "VC dimension"]
 authors = [{name = "Nathan M. Nichols"}]
 submittingContributorIndex = 0
 sponsorName = "Nathan M. Nichols"

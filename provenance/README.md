@@ -14,6 +14,10 @@ The publication project began at revision `85e98c0cca5f45dc8dee58820783e60a9a9ef
 
 The author must assess the history, understanding of the proofs, final attribution, rights, licensing and deposit declarations for the version under consideration. No such review is inferred from a build or an axiom report.
 
+## Scope of the current edition
+
+Codex shortened the manuscript at the author's request. The [earlier draft](https://github.com/nate-math/paper-hypercube-sieve/tree/5a2c03800c25f3936a340a69fd610a3e3f6c54da) and [research notes](https://github.com/nate-math/proj-hypercube-sieve/tree/main/notes/extensions) preserve the omitted results. The history below covers both editions. Consult [the current inventory](../publication.toml) for the results and formal proofs in the present paper.
+
 ## Work after the migration
 
 Codex contributed the centered two-sample estimate, the interval weight argument, the analysis of the entire half-block profile, the coordinate-weighted restriction proof and the independent additive-shift transfer. It also wrote the corresponding revisions, checks and new Lean modules. These contributions require author review. The verification inventory identifies the exact claims checked in Lean.

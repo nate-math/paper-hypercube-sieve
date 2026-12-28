@@ -145,16 +145,6 @@ def witnesses(tests):
     return period**2
 
 
-def cycles():
-    # Three distinct values suffice for each polynomial identity of degree <= 2.
-    for k in range(3):
-        b = 17 * k + 8
-        r, s, u, v = 5 * k + 3, 3 * k + 2, 2 * k + 1, 9 * k + 5
-        assert 0 < u < r < b and 0 < s < v < b
-        assert r**2 + s**2 == u * b + v
-        assert u**2 + v**2 == r * b + s
-
-
 def discrepancy(moduli, accept_odd=False):
     """Check both signs for the half-block system and its parity variant."""
     m = prod(moduli)
@@ -205,8 +195,6 @@ if __name__ == "__main__":
     checks += witnesses([(10, {3, 4}), (15, {7}), (12, {8, 10}), (5, {0}),
                          (6, {5}), (20, {11})])
     print("Residue and cutoff pairs:", checks)
-    cycles()
-    print("Both quadratic identities checked")
     families = [(2, 5), (4, 9), (3, 8, 5), (7, 9, 10),
                 (5, 7), (7, 11), (5, 7, 11), (3, 5, 7, 11)]
     lengths = sum(discrepancy(qs) for qs in families)

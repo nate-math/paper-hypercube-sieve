@@ -29,26 +29,29 @@ Accompanying software under
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.}
 \date{28 December 2026}
 \keywords{Sieve methods, arithmetic progressions, Fourier concentration,
-decision lists, switching lemma}
+VC dimension, switching lemma}
 \begin{document}
 \begin{abstract}
-Let $p$ be the periodic density of any union of residue classes
-with moduli at most $Y$, and let $p_I$ be its density on any $X$
-consecutive integers. Put $\rho=\log X/\log Y$. We prove
-$|p_I-p|\ll p\exp(-0.148\rho)$ for
-$\rho\ge C(1+\log(1+\log Y))^2$. A constant threshold suffices
-if the number of distinct prime factors per modulus is bounded.
-The worst absolute error is $O_A(Y^{-A})$ for every fixed $A>0$
-exactly when $\log Y=o(\sqrt{\log X})$.
+Let $p$ be the periodic density of a union of residue classes with
+moduli at most $Y$, and let $p_I$ be its density on any interval of
+$X$ consecutive integers, where $2\le Y\le X$. Put
+$\rho=\log X/\log Y$. We prove $|p_I-p|\ll p\exp(-0.148\rho)$ for
+$\rho\ge C(1+\log(1+\log Y))^2$, uniformly in the number of classes
+and the overlaps among them. A constant threshold suffices if the
+sets of prime-power divisors of the moduli have bounded VC dimension.
+This includes moduli with a bounded number of distinct prime factors.
 
-We label each integer by the first class that contains it.
-A weighted count of restrictions on a Boolean cube controls
-the Fourier spectrum of this label. Smooth cutoffs on the
-witnessing progressions give a comparison in mean square
-independent of the number of classes. For Boolean decision lists
-of width $w$, matching uniform marginals on
-$O(w(\log^2(2w)+\log(1/\varepsilon)))$ bits suffices to control
-the law of the first hit to total variation error $\varepsilon$.
+We label each integer by the first class that contains it. A weighted
+count on a Boolean cube controls the Fourier spectrum of this label.
+Smooth cutoffs on the individual progressions then give a comparison
+in mean square.
+
+The worst absolute error is $O_A(Y^{-A})$ for every fixed $A>0$
+exactly when $\log Y=o(\sqrt{\log X})$. For moduli with a bounded
+number of distinct prime factors the worst error tends to zero
+exactly when $Y=X^{o(1)}$. For unrestricted moduli we show that
+sufficiency would follow if the worst error stayed bounded away
+from one at a single fixed power $Y=X^\delta$, $0<\delta\le1$.
 \end{abstract}
 \maketitle
 \input{sections/introduction}
@@ -61,33 +64,20 @@ the law of the first hit to total variation error $\varepsilon$.
 \input{sections/applications}
 \input{sections/sharpness}
 \input{sections/amplification}
-\input{sections/products}
-\input{sections/first-law}
-\input{sections/coprime}
-\input{sections/records}
-\input{sections/decreasing}
 \section*{Verification and AI assistance}
-The accompanying Lean~4 development proves Theorem~\ref{thm:main}, Corollary~\ref{thm:uniform} and Theorem~\ref{thm:range}.
-The upper bounds allow arbitrary integer starts and positive
-common periods. The proof includes the weighted restriction
-estimate, the additive shifts, the cutoff, the interval comparison
-and the choice of parameters. The improved fixed-rank estimate of Corollary~\ref{cor:rank} is included.
-The one-frequency lower bound
-and the choice of prime moduli are also formalized. For finite
-products the formalization includes Theorems~\ref{thm:dnf}
-and~\ref{thm:product}, the size reduction and the parity example.
-Lean also proves the upper bound of Theorem~\ref{thm:or} for finite
-probability spaces, including the Charlier estimate and Poisson
-transfer, as well as the coprime interval estimates of
-Theorem~\ref{thm:coprime} and Proposition~\ref{prop:effective}.
-The formalization proves the equivalences in Theorem~\ref{thm:equivalent},
-including the quantitative amplification for sufficiently large $\rho$.
-The results on families of witnesses in Section~\ref{sec:families},
-the uniform harmonic profile, the comparison of first-hit laws,
-the joint and relative estimates in Sections~\ref{sec:records}
-and~\ref{sec:decreasing} and
-the sharpness and transition assertions for limited independence
-are proved in prose.
+The accompanying Lean~4 development proves the interval comparison
+(Theorem~\ref{thm:main}), the fixed-power and fixed-rank estimates
+(Corollaries~\ref{thm:uniform} and~\ref{cor:rank}) and the range
+theorem (Theorem~\ref{thm:range}). It includes the restriction count,
+the additive shifts, the smooth cutoff, the interval comparison for
+arbitrary integer starts and positive common periods, and the prime
+construction using one frequency. It also proves the equivalences
+in Theorem~\ref{thm:equivalent}, including quantitative amplification
+for sufficiently large $\rho$.
+
+The proofs in Sections~\ref{sec:families} and~\ref{sec:apps} are
+in prose, as are the alternative digit-tree argument, the endpoint
+example for vector labels and the parity variant of the lower bound.
 
 ChatGPT and Codex (OpenAI) contributed to the mathematical arguments,
 the exposition, the computational checks and the Lean formalization.

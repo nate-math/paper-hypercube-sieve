@@ -1,12 +1,37 @@
 """Exact finite tests for sparse traces and fractional covers by groups."""
 
-import sys
 from fractions import Fraction as Q
 from itertools import permutations
 from math import prod
 
-sys.dont_write_bytecode = True
-from products import submasks, transform
+
+def transform(values, weights, inverse=False):
+    """Tensor basis [1, b] where b(0)=p and b(1)=-q.
+
+    Each bit has masses q/(p+q), p/(p+q). The forward transform
+    includes a factor prod(p+q), the inverse uses the basis itself.
+    """
+    a = list(values)
+    for j, (p, q) in enumerate(weights):
+        h = 1 << j
+        for x in range(len(a)):
+            if x & h:
+                continue
+            u, v = a[x], a[x | h]
+            if inverse:
+                a[x], a[x | h] = u + p * v, u - q * v
+            else:
+                a[x], a[x | h] = q * u + p * v, u - v
+    return a
+
+
+def submasks(a):
+    d = a
+    while True:
+        yield d
+        if not d:
+            break
+        d = (d - 1) & a
 
 
 def multiply(z, w):

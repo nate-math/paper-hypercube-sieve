@@ -5,7 +5,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-/-! Sine estimates for the sieve obstruction and its higher harmonics. -/
+/-! Sine estimates for the one-frequency sieve obstruction. -/
 
 @[expose] public section
 
@@ -63,20 +63,5 @@ theorem kernel_lower {X M : ℝ} (hx : 1 ≤ X) (hm : 2 * X ≤ M) :
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (sin_le ha.le) hx'.le) (by positivity)
     _ = 2 / π * (π * X / M) := by ring
     _ ≤ _ := mul_le_sin (by positivity) hc
-
-/-- At frequencies up to half the local modulus, a geometric sum with
-any cutoff has normalized magnitude at most 1/(2r). -/
-theorem harmonic_upper {r q : ℝ} (hr : 0 < r) (hq : 2 * r ≤ q) (angle : ℝ) :
-    |sin angle| / (q * sin (π * r / q)) ≤ 1 / (2 * r) := by
-  have hp := pi_pos
-  have hq' : 0 < q := by linarith
-  have ht : π * r / q ≤ π / 2 := (div_le_iff₀ hq').mpr (by nlinarith)
-  have hd : 2 * r ≤ q * sin (π * r / q) := by
-    calc
-      _ = q * (2 / π * (π * r / q)) := by field_simp
-      _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_sin (by positivity) ht) hq'.le
-  have h2 : 0 < 2 * r := by positivity
-  rw [div_le_div_iff₀ (lt_of_lt_of_le h2 hd) h2, one_mul]
-  exact (mul_le_of_le_one_left h2.le (abs_sin_le_one angle)).trans hd
 
 end ProgressionSieve
