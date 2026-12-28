@@ -35,6 +35,11 @@ make hexagon
 
 Edit the TeX directly. `make check` runs the computations. `make verify` also builds and audits the declared Lean proofs. `make release` checks a clean revision and builds both local archives. The arXiv archive contains the print sources and licensing files. The Hexagon archive includes the scripts and the pinned Lean project under `anc/lean/`. Extract it into an empty directory and follow the [rebuild instructions](verification/README.md). No command above submits the paper.
 
+Pull requests and pushes to `main` check the source list, claim metadata
+and arithmetic examples and compile the PDF. To build the Lean project
+on GitHub, select **Actions → Check publications → Run workflow** and
+choose the branch to verify.
+
 ## Licensing
 
 [LICENSE.md](LICENSE.md) covers the manuscript, LaTeX sources, original
