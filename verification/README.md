@@ -27,7 +27,7 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The PDF is self-contained and the bibliography is generated from `references.bib`. The sources require no network access for typesetting. The arXiv ZIP contains the print sources, `anc/LICENSE.txt` and `anc/LICENSES/CC-BY-4.0.txt`.
+The PDF is self-contained and the bibliography is generated from `references.bib`. The sources require no network access for typesetting. The default arXiv ZIP contains the print sources, the notice in `anc/LICENSE.txt` and the full license in `anc/LICENSES/Apache-2.0.txt`.
 
 ## Rebuild the proofs from the Hexagon ZIP
 

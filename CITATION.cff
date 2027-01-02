@@ -8,7 +8,7 @@ type: software
 license: Apache-2.0
 preferred-citation:
   type: unpublished
-  license: CC-BY-4.0
+  license: Apache-2.0
   title: "The hypercube sieve for systems of congruences"
   authors:
     - given-names: "Nathan M."

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Repository license and proof history
+
+- Applied Apache 2.0 to the entire repository, including the manuscript and original figures.
+- Linked the earlier conditional range proof in `lean/formalization.yaml` and identified the two hypotheses removed in the current proof. The statements and Lean proofs are unchanged.
+
 ### Reading editions
 
 - Declared the article in `publications.toml` and added `make readers` to build and verify the PDF, offline HTML and EPUB from the same LaTeX source.
@@ -11,7 +16,7 @@
 
 - Added independent statements for the interval bound, the range theorem and the fixed-rank criterion. The solution imports their original proofs.
 - Used the elementary remainder inequalities directly in the definition of the hit indicator so its bound proof is independent of the Lean module name.
-- Moved the full software license to the repository root and the scope notice to `NOTICE.md`. The licensing terms and archive paths are unchanged.
+- Moved the full software license to the repository root and the scope notice to `NOTICE.md`. That layout change preserved the terms and archive paths at the time.
 
 ### Interval sieve edition
 

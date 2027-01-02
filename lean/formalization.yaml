@@ -26,6 +26,17 @@ sources:
       The manuscript and the proofs were developed together. See
       verification/literature.md for earlier sieve estimates, related work
       and the references behind the Boolean encoding.
+related_formalizations:
+  - id: "https://github.com/nate-math/paper-hypercube-sieve/blob/8c604d3505390fc59de48d85cf9e9f689e2ce7cd/lean/Paper/Range.lean"
+    relationship: supersedes
+    note: >-
+      This snapshot preserves the earlier progression sieve development
+      migrated from revision 2665cd16a4e53f2f6d773b5ca5e6c139a068329b.
+      We retained the elementary definitions of integer tests, averages
+      and interval gaps in Paper/Tests.lean. The earlier proof of
+      ProgressionSieve.intervalRange assumed ProjectionInput and WaveInput.
+      Paper/Range.lean replaces that conditional proof using the uniform
+      upper bound and the prime obstruction, with neither extra hypothesis.
 status:
   scope: >-
     The selected declarations cover the interval bound at rate 0.148, the

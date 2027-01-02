@@ -45,10 +45,10 @@ repositories only.
 
 ## Build
 
-Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/b546c74b86f5f82751de8fd8f434410faedb6d56).
+Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/c797f86b5569d114492e7896bd1df3ebec01987e).
 
 ```sh
-uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@b546c74b86f5f82751de8fd8f434410faedb6d56'
+uv tool install --python 3.13 'git+https://github.com/nate-math/math-publish.git@c797f86b5569d114492e7896bd1df3ebec01987e'
 make cache
 make paper
 make verify
@@ -97,12 +97,11 @@ changelog and `hexagon.formalizations` only after registration.
 
 ## Licensing
 
-[NOTICE.md](NOTICE.md) covers the manuscript, LaTeX sources, original
-figures and PDF under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean proofs,
-scripts and build tooling use [Apache 2.0](LICENSE).
-Third-party material keeps its original terms. See [CITATION.cff](CITATION.cff)
+The [Apache License 2.0](LICENSE) covers this entire repository, including
+the manuscript, LaTeX sources, original figures, Lean proofs and scripts.
+See [NOTICE.md](NOTICE.md) for attribution and [CITATION.cff](CITATION.cff)
 for citation details.
 
-Both source archives include the notice and the manuscript license under
-`anc/`. The Hexagon archive also includes the software license when it
-contains code. Review the terms and the author declarations before submission.
+By default both source archives include the notice and the full license
+under `anc/`. Review the deposit terms and author declarations before
+submitting a paper.
