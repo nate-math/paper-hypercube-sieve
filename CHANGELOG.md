@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Reading editions
+
+- Declared the article in `publications.toml` and added `make readers` to build and verify the PDF, offline HTML and EPUB from the same LaTeX source.
+- Numbered results and equations consecutively throughout the paper so the reader's outline and cross-references match the PDF. Preserved the bibliography links and adjusted displays for conversion and small screens. The mathematical statements are unchanged.
+
 ### Palomar preparation
 
 - Added independent statements for the interval bound, the range theorem and the fixed-rank criterion. The solution imports their original proofs.

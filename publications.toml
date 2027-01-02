@@ -1,0 +1,7 @@
+version = 1
+
+[[papers]]
+id = "main"
+title = "The hypercube sieve for systems of congruences"
+engine = "latex"
+source = "paper/main.tex"

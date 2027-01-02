@@ -3,10 +3,12 @@
 \usepackage{mathtools}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+% Keep amsplain's text-only fallback from hiding links in the reader.
+\providecommand{\href}[2]{\hyperref{#1}{}{}{#2}}
 \hypersetup{pdftitle={The hypercube sieve for systems of congruences},
  pdfauthor={Nathan M. Nichols},
  pdfsubject={Interval densities for unions of residue classes with bounded moduli}}
-\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -17,10 +19,10 @@
 \newcommand{\wh}{\widehat}
 \newcommand{\ee}{\mathrm e}
 \newcommand{\lcm}{\operatorname{lcm}}
-\numberwithin{equation}{section}
-\allowdisplaybreaks[1]
 \newcommand{\bstar}{\beta_*}
 \newcommand{\Norm}[1]{\left\|#1\right\|}
+\allowdisplaybreaks[1]
+
 \title[The hypercube sieve]{The hypercube sieve for systems of congruences}
 \author{Nathan M. Nichols}
 \thanks{Manuscript and original figures under

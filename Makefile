@@ -1,10 +1,16 @@
 PUBLISH ?= math-publish
-.PHONY: all paper verify hexagon arxiv release plan clean
+READERS ?= nate-publish
+.PHONY: all paper readers verify hexagon arxiv release plan clean
 
 all: paper verify
 
 paper hexagon:
 	$(PUBLISH) build hexagon
+
+readers:
+	$(READERS) check
+	$(READERS) build
+	$(READERS) verify
 
 verify:
 	$(PUBLISH) verify

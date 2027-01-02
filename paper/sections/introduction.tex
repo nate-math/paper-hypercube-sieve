@@ -41,7 +41,7 @@ in a period of length $30$ are hit. In $I$ the hits are $6,10,12$.
 Hence $p=7/30$ and $p_I=3/12$. The hit proportion rises by $1/60$
 and the surviving proportion falls by the same amount.
 
-For a positive integer $r$ set $H_r=\sum_{j=1}^r1/j$.
+For a positive integer $r$ set $H_r=\sum_{1\le j\le r}1/j$.
 Let $\omega(q)$ count distinct prime divisors, with $\omega(1)=0$.
 Let $\bstar=0.296460\ldots$ be the unique positive solution of
 \[
@@ -49,10 +49,10 @@ Let $\bstar=0.296460\ldots$ be the unique positive solution of
 \]
 
 \begin{theorem}[Interval comparison]\label{thm:main}
-Fix $0<\gamma<\bstar/2$. There is a constant $C_\gamma$ such that,
-if $\omega(q_i)\le r$ for every test, $r\ge1$, then
+Fix $0<\gamma<\bstar/2$. There is a constant $C_\gamma$ such that
+if $r\ge1$, $\omega(q_i)\le r$ for every test and
+$\rho\ge C_\gamma H_r^2$, then
 \begin{equation}\label{eq:main}
- \rho\ge C_\gamma H_r^2\quad\Longrightarrow\quad
  |F_I-F|=|p_I-p|\le C_\gamma p e^{-\gamma\rho}.
 \end{equation}
 In particular the estimate holds for arbitrary systems as soon as

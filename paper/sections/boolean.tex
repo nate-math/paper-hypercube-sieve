@@ -78,13 +78,13 @@ If $B=J$, we use the trivial bound $\|D_Jg(y)\|^2\le4^b$ and stop.
 Otherwise $K$ is nonempty. In the expansion over subsets of $B$,
 the child with no flips is constant on the remaining bits and has
 alternating sum zero. Hence
-\begin{align}
- D_Jg(y)&=\sum_{\varnothing\ne A\subseteq B}(-1)^{|A|}D_Kg(y^A),
- \notag\\
+\begin{equation}\label{eq:branch}
+\begin{aligned}
+ D_Jg(y)&=\sum_{\varnothing\ne A\subseteq B}(-1)^{|A|}D_Kg(y^A),\\
  \|D_Jg(y)\|^2&\le (2^b-1)
           \sum_{\varnothing\ne A\subseteq B}\|D_Kg(y^A)\|^2.
-          \label{eq:branch}
-\end{align}
+\end{aligned}
+\end{equation}
 The selected test may still accept after we flip the bits in
 a nonempty set $A$. We include all such sets in the upper bound.
 

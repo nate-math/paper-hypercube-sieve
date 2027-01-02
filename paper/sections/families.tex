@@ -100,11 +100,13 @@ Give a finite ground set positive weights $a_i$. Suppose the rows
 $R$ have total weight at most $\eta\le1$ and VC dimension at most
 $v$, and the columns $C$ have total weight at most two. Put
 $z(R,C)=\sum_{i\in R\cap C}a_i$. For real $t$ we have
-\begin{align}
- \gamma_2(e^{it z})&\le \exp(|t|\sqrt{2\eta}), \label{eq:slow}\\
- \gamma_2(e^{it z})&\le \exp\{C_0(v+1)\log^2(2+|t|)\}
-                        \qquad(|t|\ge v+1),\label{eq:fast}
-\end{align}
+\begin{equation}\label{eq:slow}
+ \gamma_2(e^{it z})\le \exp(|t|\sqrt{2\eta}),
+\end{equation}
+and for $|t|\ge v+1$ we have
+\begin{equation}\label{eq:fast}
+ \gamma_2(e^{it z})\le \exp\{C_0(v+1)\log^2(2+|t|)\},
+\end{equation}
 where $C_0$ is absolute.
 \end{lemma}
 \begin{proof}

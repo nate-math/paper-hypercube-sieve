@@ -2,6 +2,19 @@
 
 See the [mathematical review](review.md) and [literature comparison](literature.md) for the independent reconstruction and scope of comparisons with previous work.
 
+## Check the reading editions
+
+From a repository checkout, follow the [reader installation instructions](../README.md#reading-editions)
+and run `make readers`. To recheck the resulting files without rebuilding,
+run `nate-publish verify`. The reading editions stay outside the two source
+archives.
+
+After changing theorem environments or display numbering, compare a linked
+result and an equation in each edition against the print PDF. A link can
+resolve even when the reader gives its target a different number. Check
+the external links in the bibliography as well. The fallback definition of
+`\href` in `main.tex` preserves those links during conversion with Pandoc.
+
 ## Rebuild the article from either archive
 
 Extract the ZIP into a fresh directory. In that directory run the following commands with pdfLaTeX, BibTeX, AMS classes and fonts, mathtools, microtype and hyperref installed.

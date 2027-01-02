@@ -20,6 +20,29 @@ Lean checks the interval theorem and its fixed-power corollary, from residue set
 
 The [research repository](https://github.com/nate-math/proj-hypercube-sieve/tree/main/notes/extensions) preserves the earlier sections on Boolean formulas and first-hit laws, coprime tests and sparse residue trees, together with their proofs, checks and references. The paper and both source packages build independently of that repository.
 
+## Reading editions
+
+[publications.toml](publications.toml) declares [paper/main.tex](paper/main.tex)
+as the publication `main`. Keep that ID when moving or retitling the paper.
+The separate [publication.toml](publication.toml) records claims, proof
+coverage and the contents of the submission archives.
+
+With pdfLaTeX, BibTeX and the TeX packages listed below, install
+`nate-publish` 0.2.0 from the publisher directory of `math-publish`
+(requires repository access). The reader build needs no Lean installation.
+
+```sh
+uv tool install --python 3.12 'git+https://github.com/nate-math/math-publish.git@9bedc68807ddbfaeaa7d83b61af568738a3233f6#subdirectory=publisher'
+make readers
+```
+
+This runs `nate-publish check`, `build` and `verify`. Open
+`build/publications/main/paper.html` offline, or use `paper.pdf` and
+`paper.epub` in the same directory. The checks cover internal links, offline
+resources, EPUB navigation and the digests in `build/publications/manifest.json`.
+The build is local. The hosted library accepts uploads from private
+repositories only.
+
 ## Build
 
 Install GNU Make, Python 3.12, BibTeX, pdfLaTeX (including AMS, mathtools, microtype and hyperref), elan and the [pinned math-publish CLI](https://github.com/nate-math/math-publish/tree/b546c74b86f5f82751de8fd8f434410faedb6d56).
@@ -35,8 +58,9 @@ make hexagon
 
 Edit the TeX directly. `make check` runs the computations. `make verify` also builds and audits the declared Lean proofs. `make release` checks a clean revision and builds both local archives. The arXiv archive contains the print sources and licensing files. The Hexagon archive includes the scripts and the pinned Lean project under `anc/lean/`. Extract it into an empty directory and follow the [rebuild instructions](verification/README.md). No command above submits the paper.
 
-Pull requests and pushes to `main` check the source list and claim metadata
-and compile the PDF. They also run the arithmetic checks.
+The self-hosted Actions jobs run only in private repositories. There,
+pull requests and pushes to `main` check the source list and claim metadata,
+compile the PDF and run the arithmetic checks.
 A push to `main` also runs Lean if it changes files under `lean/`, Python or
 shell scripts under `verification/`, or the Lean settings, formal
 declarations, proof status or assumptions in `publication.toml`. Edits to the
